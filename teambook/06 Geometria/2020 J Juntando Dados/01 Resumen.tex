@@ -1,0 +1,228 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+Se reciben $N$ valores enteros, con
+
+\[
+4\le N\le200,
+\]
+
+y $N$ es par.
+
+Originalmente esos valores estaban agrupados en $N/2$ pares ordenados:
+
+\[
+(x_i,y_i),
+\]
+
+y todos los puntos eran colineales.
+
+Los valores se mezclaron y ahora solo conocemos el multiconjunto de
+las $N$ coordenadas.
+
+Debemos contar cuantos \textbf{multiconjuntos de puntos distintos}
+pueden reconstruirse usando cada valor exactamente la cantidad de veces
+que aparece, de forma que todos los puntos sean colineales.
+
+La respuesta se calcula modulo $10^9+7$.
+
+\textbf{Patron escondido:}
+
+Una vez fijada una recta no horizontal ni vertical:
+
+\[
+y=ax+b,
+\]
+
+cada valor usado como coordenada $x$ tiene como maximo un posible valor
+$y$, y viceversa.
+
+Podemos construir un grafo sobre los \textbf{valores distintos}:
+
+\begin{itemize}
+    \item un nodo por valor;
+    \item una arista dirigida
+    \[
+    x\rightarrow y
+    \]
+    si el punto $(x,y)$ pertenece a la recta y ambos valores existen en
+    la entrada.
+\end{itemize}
+
+Como la recta define una funcion biyectiva entre $x$ e $y$, cada nodo
+tiene indegree y outdegree como maximo $1$.
+
+Por tanto el grafo es una union de:
+
+\[
+\text{caminos y ciclos}.
+\]
+
+La cantidad de veces que usamos cada punto se convierte en una variable
+sobre una arista, y para cada valor $v$ la suma de las multiplicidades
+de las aristas incidentes debe ser exactamente su frecuencia en la
+entrada.
+
+\textbf{Contar una recta fija:}
+
+\textbf{Caminos.}
+
+En un extremo solo existe una posibilidad, por lo que la multiplicidad
+de la primera arista queda forzada.
+
+Despues propagamos:
+
+\[
+x_{next}=cnt[v]-x_{prev}.
+\]
+
+Todo el camino queda determinado de manera unica; o funciona o aporta
+$0$ configuraciones.
+
+\textbf{Puntos fijos.}
+
+Si:
+
+\[
+y(x)=x,
+\]
+
+el punto es $(x,x)$ y consume dos copias del mismo valor.
+
+Por tanto necesitamos:
+
+\[
+cnt[x]\text{ par},
+\]
+
+y la multiplicidad queda fijada en $cnt[x]/2$.
+
+\textbf{Ciclos de longitud 2.}
+
+El unico caso que puede producir varias soluciones es:
+
+\[
+a=-1.
+\]
+
+Si:
+
+\[
+y(A)=B,\qquad y(B)=A,
+\]
+
+y ambos valores aparecen $c$ veces, podemos escoger:
+
+\[
+k
+\]
+
+copias de $(A,B)$ y
+
+\[
+c-k
+\]
+
+copias de $(B,A)$ para cualquier:
+
+\[
+0\le k\le c.
+\]
+
+Ese componente aporta:
+
+\[
+c+1
+\]
+
+configuraciones.
+
+\textbf{Generar solo $O(N^2)$ rectas candidatas:}
+
+Despues de tratar casos degenerados, toda configuracion valida tiene una
+recta unica.
+
+Sea $v_1$ el menor valor distinto de la entrada y $v_2$ el segundo
+menor.
+
+Toda recta valida debe contener:
+
+\begin{itemize}
+    \item algun punto que usa $v_1$ como alguna coordenada;
+    \item algun punto que usa $v_2$ como alguna coordenada.
+\end{itemize}
+
+Enumeramos las posibles posiciones de $v_1$ y $v_2$ dentro de dos
+puntos y elegimos las otras dos coordenadas entre los valores de la
+entrada.
+
+Esto genera solamente:
+
+\[
+O(N^2)
+\]
+
+rectas candidatas.
+
+Cada recta se normaliza en forma entera:
+
+\[
+Ax+By+C=0
+\]
+
+dividiendo por el gcd y fijando un signo canonico, para eliminar
+duplicados.
+
+\textbf{Casos especiales:}
+
+\begin{itemize}
+    \item Si todos los valores son iguales, existe exactamente una
+    configuracion.
+    \item Una recta horizontal $y=c$ existe si $cnt[c]\ge N/2$.
+    Analogamente para una vertical $x=c$.
+    \item Si existen exactamente dos valores y ambos aparecen $N/2$
+    veces, las configuraciones degeneradas deben tratarse juntas para no
+    contar varias veces un unico punto repetido.
+\end{itemize}
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se perdio el emparejamiento entre coordenadas.
+    \item Fijar la figura geometrica convierte el problema en uno
+    algebraico/combinatorio.
+    \item Una recta no vertical define una funcion $y(x)$.
+    \item Cada valor tiene como maximo dos formas de ser usado
+    $\rightarrow$ grafo de grado maximo $2$.
+    \item Grafo de grado maximo $2$ $\rightarrow$ caminos y ciclos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Hay:
+
+\[
+O(N^2)
+\]
+
+rectas candidatas.
+
+Comprobar una recta cuesta:
+
+\[
+O(N).
+\]
+
+Total:
+
+\[
+O(N^3).
+\]
+
+Con $N\le200$ es suficiente.
+
+\textbf{Problemas relacionados:}
+
+Reconstruccion desde margenes, grafos de grado maximo $2$ y conteo de
+soluciones sobre caminos/ciclos.

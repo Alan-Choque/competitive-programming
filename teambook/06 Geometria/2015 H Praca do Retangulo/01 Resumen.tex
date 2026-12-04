@@ -1,0 +1,185 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le3000$ postes historicos, cada uno en un punto $(x_i,y_i)$.
+
+Las calles son horizontales o verticales y ninguna calle contiene mas
+de un poste, por lo que no hay dos postes con la misma coordenada $x$
+ni con la misma coordenada $y$.
+
+Queremos construir una plaza rectangular alineada con los ejes.
+
+Dos postes deben quedar en dos esquinas de la plaza y ningun otro poste
+puede quedar \textbf{dentro} del rectangulo.
+
+Contar cuantas ubicaciones diferentes son posibles.
+
+\textbf{Entrada:}
+
+$N$ y las coordenadas de los $N$ postes.
+
+\textbf{Salida:}
+
+Cantidad de pares de postes que pueden ser esquinas opuestas de una
+plaza cuyo interior no contiene ningun otro poste.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4
+1 7
+4 3
+3 4
+9 1
+
+Salida:
+3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Como no hay dos postes con la misma coordenada $x$ o $y$, cualquier par
+de postes define un unico rectangulo alineado con los ejes y ambos
+postes son esquinas opuestas.
+
+Por tanto, para un par $(i,j)$ solo debemos decidir si existe algun
+poste estrictamente dentro del rectangulo determinado por ambos.
+
+Ordenamos todos los postes por $x$.
+
+Sean:
+
+\[
+y_0,y_1,\ldots,y_{N-1}
+\]
+
+las coordenadas $y$ en ese orden.
+
+Para un par $i<j$, el rectangulo esta vacio si no existe:
+
+\[
+i<k<j
+\]
+
+tal que:
+
+\[
+\min(y_i,y_j)<y_k<\max(y_i,y_j).
+\]
+
+\textbf{Tecnica:}
+
+Barrido cuadratico con records.
+
+Fijamos el extremo izquierdo $i$ y recorremos $j=i+1,i+2,\ldots$.
+
+Mantenemos dos valores:
+
+\begin{itemize}
+    \item \texttt{minAbove}: el menor $y_k>y_i$ visto hasta ahora;
+    \item \texttt{maxBelow}: el mayor $y_k<y_i$ visto hasta ahora.
+\end{itemize}
+
+Si:
+
+\[
+y_j>y_i,
+\]
+
+el par $(i,j)$ es valido exactamente cuando:
+
+\[
+y_j<minAbove.
+\]
+
+En ese caso $y_j$ es un nuevo record minimo entre los puntos que estan
+por encima de $y_i$.
+
+Luego actualizamos:
+
+\[
+minAbove=\min(minAbove,y_j).
+\]
+
+Analogamente, si:
+
+\[
+y_j<y_i,
+\]
+
+el par es valido exactamente cuando:
+
+\[
+y_j>maxBelow,
+\]
+
+es decir, cuando $y_j$ es un nuevo record maximo entre los puntos por
+debajo de $y_i$.
+
+Luego:
+
+\[
+maxBelow=\max(maxBelow,y_j).
+\]
+
+\textbf{Por que funciona:}
+
+Supongamos $y_j>y_i$.
+
+Un poste intermedio invalida el rectangulo si su coordenada $y$ cae en:
+
+\[
+(y_i,y_j).
+\]
+
+Entre todos los puntos intermedios que estan por encima de $y_i$, basta
+con conocer el de menor $y$.
+
+Si ese menor valor ya es menor que $y_j$, existe un punto dentro del
+rectangulo.
+
+Si todos esos valores son mayores que $y_j$, ninguno esta en el
+interior.
+
+El caso $y_j<y_i$ es simetrico.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Puntos con coordenadas $x$ y $y$ todas distintas.
+    \item Se cuentan rectangulos vacios definidos por dos puntos.
+    \item Al ordenar por una coordenada, el problema se vuelve una propiedad
+    de una permutacion en la otra coordenada.
+    \item Para un extremo fijo, solo importa el mejor record arriba y abajo.
+    \item Antes de usar sweep line sofisticado, revisar si $N\le3000$
+    permite $O(N^2)$.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Ordenamiento:
+
+\[
+O(N\log N).
+\]
+
+Barrido:
+
+\[
+O(N^2).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+Con $N\le3000$, hay menos de $4.5\cdot10^6$ pares.
+
+\textbf{Problemas relacionados:}
+
+Empty rectangles, visibility in permutations y conteo mediante record
+minima/maxima.

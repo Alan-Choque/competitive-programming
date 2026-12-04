@@ -1,0 +1,136 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Una calle puede verse como una grilla de $2\times N$ casas,
+con $1\le N\le10^9$.
+
+Walter debe visitar las $2N$ casas exactamente una vez.
+Puede comenzar en cualquier casa y, entre dos visitas consecutivas,
+solo puede moverse a una casa adyacente horizontal, vertical o
+diagonalmente.
+
+Dos recorridos son distintos si cambia el orden de visita.
+
+Contar cuantos recorridos Hamiltonianos orientados existen, modulo
+$10^9+7$.
+
+\textbf{Entrada:}
+
+Un entero $N$.
+
+\textbf{Salida:}
+
+Cantidad de ordenes validos para visitar las $2N$ casas.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4
+
+Salida:
+416
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+El grafo es una franja de ancho constante $2$ y longitud enorme.
+
+Al extender la calle una columna, solo importa una cantidad constante de
+formas en las que el recorrido parcial interactua con la frontera.
+
+Por tanto, el conteo satisface una recurrencia lineal de orden constante.
+
+La secuencia comienza:
+
+\[
+a_1=2,\quad
+a_2=24,\quad
+a_3=96,\quad
+a_4=416,\quad
+a_5=1536.
+\]
+
+A partir de $n\ge6$:
+
+\[
+a_n=
+6a_{n-1}
+-8a_{n-2}
+-8a_{n-3}
++16a_{n-4}.
+\]
+
+Como $N$ puede llegar a $10^9$, no podemos iterar hasta $N$.
+
+\textbf{Tecnica:}
+
+DP de frontera comprimida + recurrencia lineal + Matrix Exponentiation.
+
+Usamos el vector de estado
+
+\[
+V_n=
+\begin{bmatrix}
+a_n\\
+a_{n-1}\\
+a_{n-2}\\
+a_{n-3}
+\end{bmatrix}.
+\]
+
+Entonces:
+
+\[
+V_n=
+\begin{bmatrix}
+6 & -8 & -8 & 16\\
+1 & 0 & 0 & 0\\
+0 & 1 & 0 & 0\\
+0 & 0 & 1 & 0
+\end{bmatrix}
+V_{n-1}.
+\]
+
+Para $N>5$ calculamos
+
+\[
+V_N=T^{N-5}V_5
+\]
+
+con exponenciacion binaria.
+
+Los coeficientes negativos se manejan modulo $10^9+7$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una estructura muy larga pero de ancho constante.
+    \item Se cuentan configuraciones/recorridos sobre una franja.
+    \item El futuro solo depende de como queda conectada una frontera pequena.
+    \item $N$ es del orden de $10^9$, asi que una DP lineal tampoco alcanza.
+    \item Estado constante + longitud enorme suele terminar en matriz.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+La matriz es de $4\times4$:
+
+\[
+O(4^3\log N)=O(\log N)
+\]
+
+tiempo y $O(1)$ memoria.
+
+\textbf{Problemas hermanos:}
+
+2014 F -- Teletransporte y 2022 K -- Kalel, la rana saltarina.
+
+Los tres comparten la alarma mental:
+
+\[
+\text{longitud enorme + estado local pequeno}
+\Longrightarrow
+\text{recurrencia/matriz}.
+\]

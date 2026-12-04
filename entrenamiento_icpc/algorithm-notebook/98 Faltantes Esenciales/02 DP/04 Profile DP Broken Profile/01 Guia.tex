@@ -1,0 +1,73 @@
+\textbf{Que resuelve}
+
+DP sobre grillas donde una dimension es pequena.
+
+Ejemplo:
+
+\[
+H\le 10,
+\qquad
+W\le 10^3.
+\]
+
+No podemos guardar toda la frontera arbitraria, pero una columna tiene solo:
+
+\[
+2^H
+\]
+configuraciones.
+
+Representamos con una mascara que celdas de la frontera ya estan ocupadas.
+
+\textbf{Problema clasico}
+
+Contar tilings de una grilla con dominos $1\times2$.
+
+Estado:
+
+\[
+dp[col][mask].
+\]
+
+La mascara indica que celdas de la columna actual ya vienen ocupadas por dominos horizontales desde la columna anterior.
+
+Generamos todas las formas de completar la columna y producir:
+
+\[
+nextMask.
+\]
+
+\textbf{Complejidad}
+
+Tipicamente:
+
+\[
+O(W\cdot 2^H\cdot transiciones).
+\]
+
+Para $H\le10$ suele ser viable.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item grilla;
+\item una dimension muy pequena;
+\item decisiones locales solo afectan la siguiente columna/fila;
+\item mosaicos, matching local, ocupacion.
+\end{itemize}
+
+\textbf{Profile vs Bitmask DP}
+
+Ambos usan mascaras.
+
+Profile DP usa la mascara como \textbf{frontera} entre una parte procesada y una no procesada.
+
+\textbf{Rotar la grilla}
+
+Si:
+
+\[
+H>W,
+\]
+
+frecuentemente conviene intercambiar dimensiones para que la mascara use la menor.

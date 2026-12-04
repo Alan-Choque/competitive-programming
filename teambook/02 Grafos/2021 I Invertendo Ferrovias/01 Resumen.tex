@@ -1,0 +1,74 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+Temos o grafo completo de $N\le 100$ cidades, mas apenas algumas
+arestas estao inicialmente ativas.
+
+Escolher um lider de uma cidade inverte o estado de todas as arestas
+incidentes nela. Cada lider pode ser escolhido no maximo uma vez.
+
+Contar quantos subconjuntos de lideres fazem com que as arestas ativas
+formem uma arvore.
+
+\textbf{Padrao escondido:}
+
+Se $x_v\in\{0,1\}$ indica se o lider de $v$ foi escolhido, entao o
+estado final de uma aresta $(u,v)$ e
+
+\[
+b_{uv}=a_{uv}\oplus x_u\oplus x_v.
+\]
+
+Escolher todos os vertices ou trocar todos os bits de $x$ produz o
+mesmo grafo final.
+
+A observacao decisiva e estrutural: toda arvore com pelo menos dois
+vertices possui uma folha.
+
+\textbf{Tecnica:}
+
+Suponha que $v$ seja uma folha da arvore final e que seu unico vizinho
+seja $p$.
+
+Fixamos $x_v=0$.
+
+Para todo $u\ne v,p$, queremos $b_{vu}=0$, portanto
+
+\[
+x_u=a_{vu}.
+\]
+
+Para $p$, queremos $b_{vp}=1$, portanto
+
+\[
+x_p=a_{vp}\oplus 1.
+\]
+
+Logo, ao adivinhar o par ordenado $(v,p)$, todo o vetor de operacoes
+fica determinado, a menos do complemento global.
+
+Enumeramos os $O(N^2)$ pares $(v,p)$, reconstruimos o vetor, verificamos
+se o grafo final possui exatamente $N-1$ arestas e e conectado, e
+guardamos apenas vetores canonicos distintos.
+
+Cada vetor canonico representa dois subconjuntos de lideres:
+$x$ e seu complemento.
+
+\textbf{Sinais para reconhecerlo:}
+
+\begin{itemize}
+    \item Operacao em vertice altera todas as arestas incidentes.
+    \item O estado final de uma aresta vira XOR dos estados das pontas.
+    \item Precisamos que o grafo final seja uma arvore.
+    \item Em uma arvore, tentar adivinhar uma folha pode determinar toda a solucao.
+\end{itemize}
+
+\textbf{Complexidade:}
+
+$O(N^3/64)$ usando bitsets para verificar cada candidato.
+Com $N\le100$, e extremamente pequeno.
+
+\textbf{Problemas relacionados:}
+
+Seidel switching, toggles por vertice e reconstrucoes usando folhas.

@@ -1,0 +1,89 @@
+\textbf{Lucas Theorem}
+
+Sea $p$ primo.
+
+Escribimos:
+
+\[
+n=n_0+n_1p+n_2p^2+\cdots
+\]
+
+y:
+
+\[
+k=k_0+k_1p+k_2p^2+\cdots.
+\]
+
+Entonces:
+
+\[
+\binom nk
+\equiv
+\prod_i
+\binom{n_i}{k_i}
+\pmod p.
+\]
+
+\textbf{Ventaja}
+
+Permite calcular:
+
+\[
+\binom nk\bmod p
+\]
+
+aunque:
+
+\[
+n
+\]
+sea gigantesco, siempre que $p$ sea suficientemente pequeño para precalcular factoriales:
+
+\[
+0..p-1.
+\]
+
+\textbf{Complejidad}
+
+Preproceso:
+
+\[
+O(p).
+\]
+
+Consulta:
+
+\[
+O(\log_p n).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item modulo primo pequeño;
+\item $n$ mucho mayor que el modulo;
+\item combinaciones enormes.
+\end{itemize}
+
+\textbf{Caso modulo 2}
+
+La ficha existente de Lucas mod 2 da:
+
+\[
+\binom nk\text{ impar}
+\iff
+k\text{ es submask de }n.
+\]
+
+Esta ficha es la generalizacion.
+
+\textbf{No usar directamente}
+
+Si:
+
+\[
+p
+\]
+es enorme, precalcular hasta $p-1$ puede ser imposible.
+
+Entonces hace falta otra tecnica.

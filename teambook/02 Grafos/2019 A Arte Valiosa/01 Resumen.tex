@@ -1,0 +1,68 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Tenemos una sala rectangular de dimensiones $M \times N$. La entrada esta en $(0,0)$ y la obra en $(M,N)$.
+Hay $K$ sensores; el sensor $i$ esta en $(x_i,y_i)$ y cubre un disco cerrado de radio $s_i$.
+Se pide decidir si existe un camino desde la entrada hasta la obra que permanezca siempre fuera de todos los discos.
+
+\textbf{Entrada:}
+
+$10 \le M,N \le 10^4$, $K \le 1000$, seguido por $(x_i,y_i,s_i)$.
+
+\textbf{Salida:}
+
+Imprimir \texttt{S} si existe un camino seguro y \texttt{N} en caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+10 10 2
+3 7 4
+5 4 4
+
+Salida:
+N
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+No necesitamos construir todos los caminos posibles del ladron. Los discos que se tocan o intersectan forman una sola barrera continua.
+Por eso podemos unir sensores en componentes conexas y preguntar que paredes toca cada componente.
+
+Una componente bloquea el camino desde la esquina inferior izquierda hasta la superior derecha si conecta cualquiera de estos pares de paredes:
+
+\begin{itemize}
+    \item izquierda con derecha;
+    \item abajo con arriba;
+    \item izquierda con abajo;
+    \item derecha con arriba.
+\end{itemize}
+
+\textbf{Tecnica:}
+
+DSU sobre los sensores.
+
+Dos sensores se unen si
+\[
+(x_i-x_j)^2+(y_i-y_j)^2 \le (s_i+s_j)^2.
+\]
+
+Para cada componente guardamos si toca las paredes izquierda, derecha, inferior y superior. Si aparece alguna de las cuatro combinaciones bloqueantes, la respuesta es \texttt{N}.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Obstaculos circulares que pueden solaparse.
+    \item Solo importa si existe algun camino entre dos zonas.
+    \item Un conjunto conectado de obstaculos puede actuar como una pared.
+    \item $K$ alrededor de $10^3$: probar todos los pares de circulos es viable.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(K^2\alpha(K))$ tiempo y $O(K)$ memoria.
+
+\textbf{Problemas hermanos:}
+
+Problemas donde geometria se transforma en conectividad: discos/obstaculos se vuelven vertices y sus intersecciones se vuelven aristas.

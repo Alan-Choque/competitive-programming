@@ -1,0 +1,62 @@
+\textbf{Problema}
+
+Dada una mascara $mask$, queremos recorrer todas las mascaras:
+\[
+sup\supseteq mask
+\]
+dentro de un universo de $N$ bits.
+
+\textbf{Metodo por bits libres}
+
+Sea:
+\[
+FULL=(1<<N)-1,
+\]
+\[
+free=FULL\oplus mask.
+\]
+
+Todo supermask es:
+\[
+mask|sub
+\]
+donde:
+\[
+sub\subseteq free.
+\]
+
+Entonces enumeramos submasks de los bits libres.
+
+\textbf{Complejidad}
+
+\[
+O(2^{N-popcount(mask)}).
+\]
+
+\textbf{Uso}
+
+\begin{itemize}
+\item restricciones donde ciertos bits son obligatorios;
+\item consultas sobre todas las extensiones de un conjunto;
+\item SOS DP sobre supermasks.
+\end{itemize}
+
+\textbf{Transformada sobre supermasks}
+
+Si queremos:
+\[
+F[mask]
+=
+\sum_{sup\supseteq mask}A[sup],
+\]
+podemos usar una zeta transform invertida:
+\begin{verbatim}
+for bit:
+    for mask:
+        if bit NO esta en mask:
+            f[mask] += f[mask | (1<<bit)]
+\end{verbatim}
+
+\textbf{Referencia Maratona}
+
+\textbf{2025 H -- Habilidades especiales} usa relaciones de inclusion entre mascaras, un contexto donde distinguir submasks de supermasks es esencial.

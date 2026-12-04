@@ -1,0 +1,69 @@
+\textbf{Que resuelve}
+
+Lazy Propagation permite actualizar un rango completo sin bajar hasta cada hoja.
+
+Ejemplo:
+\[
+a[l..r] += x
+\]
+y consultar sumas de rangos.
+
+\textbf{Idea}
+
+Si un nodo del Segment Tree esta completamente cubierto por el update:
+\begin{itemize}
+\item actualizamos la informacion agregada del nodo;
+\item guardamos una etiqueta \texttt{lazy};
+\item no descendemos a los hijos todavia.
+\end{itemize}
+
+Cuando necesitemos bajar:
+\begin{itemize}
+\item propagamos la etiqueta a los hijos;
+\item limpiamos el lazy del padre.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Range update:
+\[
+O(\log N).
+\]
+
+Range query:
+\[
+O(\log N).
+\]
+
+\textbf{Tipos de lazy comunes}
+
+\begin{itemize}
+\item sumar $x$ a todo un rango;
+\item asignar todo el rango a $x$;
+\item XOR/flip;
+\item aplicar una permutacion pequena a categorias.
+\end{itemize}
+
+\textbf{Importante}
+
+La forma de combinar lazy depende de la operacion.
+
+No existe una unica plantilla universal para todas las actualizaciones.
+
+\textbf{Referencia Maratona}
+
+\textbf{2017 A -- Acordes intergalacticos}.
+
+Cada nodo guarda:
+\[
+cnt[0..8].
+\]
+
+La actualizacion suma la misma nota modulo 9 a todo el rango.
+
+En vez de modificar hojas, se rota el histograma del nodo y se acumula un lazy de rotacion.
+
+Es un excelente ejemplo de:
+\begin{quote}
+Lazy Propagation no tiene que ser solamente ``sumar un numero''.
+\end{quote}

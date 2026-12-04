@@ -1,0 +1,214 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^4$ rios, cada uno representado por un segmento horizontal
+o vertical.
+
+El territorio del pais es un rectangulo alineado con los ejes.
+
+Para una distancia entera $r$, alrededor de cada rio se preserva el
+rectangulo obtenido al expandir el segmento $r$ unidades hacia todas
+las direcciones.
+
+Solo importa la parte que queda dentro del territorio.
+
+Debemos encontrar el menor entero $r$ tal que la union de todas esas
+zonas preserve al menos $P\%$ del area total del territorio.
+
+Todas las coordenadas estan entre $0$ y $10^5$.
+
+\textbf{Entrada:}
+
+\begin{itemize}
+    \item $N$ segmentos;
+    \item porcentaje $P$, con $1\le P\le100$;
+    \item rectangulo del territorio.
+\end{itemize}
+
+\textbf{Salida:}
+
+El menor entero $r$ que preserva al menos el porcentaje pedido.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+1 1 4 1
+2 2 2 8
+3 2 7 2
+50
+1 1 15 15
+
+Salida:
+5
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Para un valor fijo de $r$, cada rio genera un rectangulo alineado con
+los ejes.
+
+Por tanto el subproblema es:
+
+\[
+\text{area de la union de muchos rectangulos}.
+\]
+
+Ademas, si aumentamos $r$, el area preservada nunca disminuye.
+
+La propiedad:
+
+\[
+area(r)\ge objetivo
+\]
+
+es monotona.
+
+Esto permite buscar el menor $r$ con Binary Search.
+
+\textbf{Tecnica:}
+
+Binary Search on Answer + Sweep Line + Segment Tree.
+
+\textbf{Paso 1: construir los rectangulos.}
+
+Para un segmento con extremos:
+
+\[
+(x_1,y_1),(x_2,y_2),
+\]
+
+su zona para distancia $r$ es:
+
+\[
+[\min(x_1,x_2)-r,\max(x_1,x_2)+r]
+\times
+[\min(y_1,y_2)-r,\max(y_1,y_2)+r].
+\]
+
+La recortamos contra el territorio.
+
+Si despues del recorte tiene area cero, la ignoramos.
+
+\textbf{Paso 2: area de union.}
+
+Para cada rectangulo:
+
+\[
+[x_1,x_2]\times[y_1,y_2]
+\]
+
+creamos dos eventos:
+
+\[
+(x_1,+1,[y_1,y_2])
+\]
+
+y
+
+\[
+(x_2,-1,[y_1,y_2]).
+\]
+
+Barremos los eventos por $x$.
+
+Entre dos coordenadas consecutivas $x_{prev}$ y $x$:
+
+\[
+area
+\mathrel{+}=
+(x-x_{prev})
+\cdot
+coveredY,
+\]
+
+donde \texttt{coveredY} es la longitud total cubierta sobre el eje
+$y$.
+
+Mantenemos \texttt{coveredY} con un Segment Tree sobre coordenadas $y$
+comprimidas.
+
+Cada nodo guarda:
+
+\begin{itemize}
+    \item cuantas coberturas completas activas posee;
+    \item longitud total cubierta de su intervalo.
+\end{itemize}
+
+\textbf{Paso 3: Binary Search.}
+
+El area objetivo es:
+
+\[
+target=
+\frac{P}{100}
+\cdot areaTerritorio.
+\]
+
+Para evitar divisiones usamos:
+
+\[
+100\cdot areaPreservada
+\ge
+P\cdot areaTerritorio.
+\]
+
+Buscamos el menor:
+
+\[
+0\le r\le
+\max(anchoTerritorio,altoTerritorio)
+\]
+
+que cumple la desigualdad.
+
+Ese limite superior siempre basta: expandir cualquier rio por al menos
+la mayor dimension del territorio cubre todo el pais.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una distancia/radio $r$ hace crecer regiones.
+    \item Se pide el menor $r$ que alcanza un porcentaje.
+    \item La factibilidad es monotona $\rightarrow$ Binary Search.
+    \item Para un $r$ fijo aparecen muchos rectangulos superpuestos.
+    \item Area de union de rectangulos alineados $\rightarrow$ sweep line
+    + coordinate compression + Segment Tree.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Cada comprobacion de un $r$ usa:
+
+\[
+O(N\log N)
+\]
+
+para ordenar eventos y mantener la union.
+
+La busqueda binaria realiza:
+
+\[
+O(\log C)
+\]
+
+comprobaciones, donde $C\le10^5$ es la escala de coordenadas.
+
+Total:
+
+\[
+O(N\log N\log C).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Union area of rectangles, sweep line, coverage length Segment Tree y
+Binary Search on Answer.

@@ -1,0 +1,128 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+La empresa forma un arbol jerarquico enraizado en el empleado $1$.
+
+Cada empleado $i$ tiene edad $A_i$, y siempre se cumple que un gerente
+es al menos tan viejo como cualquiera de sus subordinados directos.
+
+Hay $M\le10^5$ fiestas. La fiesta $j$ tiene:
+
+\begin{itemize}
+    \item anfitrion $O_j$;
+    \item intervalo de edades $[L_j,R_j]$.
+\end{itemize}
+
+El anfitrion siempre tiene edad valida.
+
+La fiesta invita al mayor conjunto posible de empleados que:
+
+\begin{itemize}
+    \item tienen edad dentro de $[L_j,R_j]$;
+    \item contienen al anfitrion;
+    \item forman un conjunto conectado mediante relaciones directas
+    gerente--subordinado.
+\end{itemize}
+
+Para cada empleado debemos contar en cuantas fiestas participa.
+
+\textbf{Patron escondido:}
+
+Como las edades no aumentan al bajar por el arbol, desde el anfitrion
+podemos subir mientras la edad siga siendo como maximo $R_j$.
+
+Sea $S_j$ el ancestro mas alto de $O_j$ cuya edad todavia satisface
+
+\[
+A_{S_j}\le R_j.
+\]
+
+Todo el camino entre $S_j$ y $O_j$ esta dentro del intervalo de edades.
+
+Ahora podemos considerar que $S_j$ es el anfitrion.
+
+A partir de ahi, el limite superior deja de importar: todos los
+descendientes de $S_j$ tienen edad como maximo $A_{S_j}\le R_j$.
+
+Por tanto, los invitados de la fiesta $j$ son exactamente:
+
+\[
+\{v:
+v\in subtree(S_j)
+\text{ y }
+A_v\ge L_j
+\}.
+\]
+
+\textbf{Tecnica:}
+
+Binary Lifting + DFS + Fenwick Tree.
+
+\textbf{Paso 1: encontrar $S_j$.}
+
+Precalculamos ancestros binarios.
+
+Para cada fiesta subimos desde $O_j$ todo lo posible manteniendo
+
+\[
+A_{ancestro}\le R_j.
+\]
+
+La fiesta queda asociada al nodo $S_j$ y a su limite inferior $L_j$.
+
+\textbf{Paso 2: contar fiestas activas para cada empleado.}
+
+Hacemos DFS sobre el arbol.
+
+Al entrar al nodo $u$:
+
+\begin{itemize}
+    \item agregamos al Fenwick todos los limites $L_j$ de las fiestas
+    asociadas a $u$;
+    \item consultamos cuantas fiestas activas tienen
+    \[
+    L_j\le A_u.
+    \]
+\end{itemize}
+
+Las fiestas activas son exactamente las asociadas a ancestros del nodo
+actual, por lo que la consulta da directamente cuantas fiestas incluyen
+al empleado $u$.
+
+Al salir de $u$, removemos sus fiestas del Fenwick.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Arbol jerarquico con una propiedad monotona hacia la raiz.
+    \item Cada consulta define primero un ancestro limite.
+    \item Luego la condicion se vuelve ``subarbol + valor por encima de un umbral''.
+    \item Muchas consultas activas a lo largo de un DFS sugieren agregar al entrar y remover al salir.
+    \item Contar valores $\le X$ dinamicamente $\rightarrow$ Fenwick.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Binary lifting:
+
+\[
+O((N+M)\log N).
+\]
+
+DFS + Fenwick:
+
+\[
+O((N+M)\log A_{max}).
+\]
+
+Memoria:
+
+\[
+O(N\log N+M).
+\]
+
+\textbf{Problemas relacionados:}
+
+Offline queries en arbol, binary lifting y Fenwick con eventos
+activar/desactivar durante DFS.

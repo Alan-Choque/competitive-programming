@@ -1,0 +1,207 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^5$ atletas.
+
+Para cada atleta $i$, su habilidad y su cansancio cambian linealmente
+con el tiempo:
+
+\[
+H_i(t)=H_i+H_i^t t,
+\]
+
+\[
+C_i(t)=C_i+C_i^t t.
+\]
+
+Solo nos interesan tiempos:
+
+\[
+t\ge0.
+\]
+
+Un atleta es de oro en un instante si simultaneamente:
+
+\begin{itemize}
+    \item tiene habilidad maxima entre todos los atletas;
+    \item tiene cansancio minimo entre todos los atletas.
+\end{itemize}
+
+Debemos contar cuantos atletas son de oro para algun instante
+$t\ge0$.
+
+Un atleta que solo es de oro exactamente en $t=0$ tambien cuenta.
+
+\textbf{Entrada:}
+
+$N$ y, para cada atleta:
+
+\[
+H_i,\ H_i^t,\ C_i,\ C_i^t.
+\]
+
+Todos los valores estan entre $-10^6$ y $10^6$ y las dos tasas son
+distintas de cero.
+
+\textbf{Salida:}
+
+Cantidad de atletas que reciben inversion.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+3 2 1 2
+2 2 2 2
+1 2 3 2
+
+Salida:
+1
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada atleta define dos rectas en funcion del tiempo.
+
+Para habilidad queremos saber cuando una recta pertenece a la
+\textbf{envolvente superior}:
+
+\[
+H_i(t)=\max_j H_j(t).
+\]
+
+Para cansancio queremos la envolvente inferior:
+
+\[
+C_i(t)=\min_j C_j(t).
+\]
+
+La segunda condicion se convierte tambien en envolvente superior
+negando las rectas:
+
+\[
+-C_i(t)=\max_j(-C_j(t)).
+\]
+
+Por tanto calculamos, para cada atleta, dos intervalos de tiempo:
+
+\begin{itemize}
+    \item intervalo donde su recta de habilidad esta en la envolvente
+    superior;
+    \item intervalo donde su recta de $-cansancio$ esta en la envolvente
+    superior.
+\end{itemize}
+
+El atleta recibe inversion si ambos intervalos se intersectan en algun
+$t\ge0$.
+
+\textbf{Tecnica:}
+
+Convex Hull Trick geometrico de rectas.
+
+Consideremos rectas:
+
+\[
+y=ax+b.
+\]
+
+Ordenamos por pendiente $a$ creciente.
+
+Para pendientes iguales:
+
+\begin{itemize}
+    \item solo conservamos el mayor intercepto $b$;
+    \item si varias rectas son identicas, todas comparten el mismo
+    intervalo de optimalidad.
+\end{itemize}
+
+Al insertar una nueva recta calculamos su interseccion con la ultima
+recta de la envolvente.
+
+Si esa interseccion ocurre \textbf{antes} del instante en que la ultima
+recta comenzaba a ser optima, la ultima recta nunca es maxima y se
+elimina.
+
+Es importante eliminar solo cuando la interseccion es estrictamente
+anterior:
+
+\[
+x_{new}<start_{last}.
+\]
+
+Si son iguales no eliminamos la recta anterior, porque puede ser maxima
+en un unico instante. El enunciado especifica que incluso un atleta de
+oro solamente en $t=0$ debe contarse.
+
+\textbf{Intervalos exactos:}
+
+Las intersecciones son racionales:
+
+\[
+x=
+\frac{b_1-b_2}{a_2-a_1}.
+\]
+
+No usamos \texttt{double}. Guardamos numerador y denominador y
+comparamos fracciones con multiplicacion en \texttt{\_\_int128}.
+
+Despues de construir la envolvente, una recta $k$ es maxima en:
+
+\[
+[start_k,start_{k+1}],
+\]
+
+y la ultima hasta $+\infty$.
+
+Intersectamos cada intervalo con:
+
+\[
+[0,+\infty).
+\]
+
+Finalmente, para cada atleta comprobamos:
+
+\[
+I_H(i)\cap I_C(i)\ne\varnothing.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Varias cantidades cambian linealmente con el tiempo.
+    \item Se pregunta quien puede ser maximo/minimo alguna vez.
+    \item Cada participante es una recta.
+    \item ``Ser el mejor en algun instante'' $\rightarrow$ envolvente de
+    rectas / convex hull trick.
+    \item Dos criterios simultaneos $\rightarrow$ calcular intervalos de
+    optimalidad y intersectarlos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Ordenamos dos conjuntos de $N$ rectas:
+
+\[
+O(N\log N).
+\]
+
+Cada recta entra y sale de la envolvente como maximo una vez:
+
+\[
+O(N)
+\]
+
+despues del ordenamiento.
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Upper/lower envelope of lines, Convex Hull Trick y eventos temporales
+definidos por intersecciones de rectas.

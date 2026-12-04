@@ -1,0 +1,203 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+Una cancion tiene $N\le10^5$ versos. Cada verso esta representado por
+un entero $V_i$.
+
+Bob y Charlie eligen independientemente y de manera uniforme una
+posicion inicial entre $1$ y $N$.
+
+A partir de esas posiciones avanzan simultaneamente verso por verso
+hasta que:
+
+\begin{itemize}
+    \item alguno llega al final de la cancion; o
+    \item los movimientos de ambos dejan de coincidir.
+\end{itemize}
+
+Calcular el numero esperado de versos que bailan sincronizados.
+
+La respuesta debe imprimirse como una fraccion irreducible $P/Q$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4
+1 1 1 1
+
+Salida:
+15/8
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Si Bob comienza en $i$ y Charlie en $j$, la cantidad de versos que
+bailan juntos es exactamente:
+
+\[
+LCP(i,j),
+\]
+
+la longitud del prefijo comun entre los sufijos
+
+\[
+V_i,V_{i+1},\ldots
+\]
+
+y
+
+\[
+V_j,V_{j+1},\ldots.
+\]
+
+Como las $N^2$ parejas $(i,j)$ son equiprobables:
+
+\[
+E=
+\frac{
+\sum_{i=0}^{N-1}
+\sum_{j=0}^{N-1}
+LCP(i,j)
+}{N^2}.
+\]
+
+Por tanto el problema real es calcular la suma de los LCP de
+\textbf{todos los pares de sufijos}.
+
+\textbf{Tecnica:}
+
+Suffix Array + LCP + suma de minimos de subarrays.
+
+Construimos:
+
+\begin{itemize}
+    \item el Suffix Array de la secuencia;
+    \item el arreglo LCP de sufijos adyacentes usando Kasai.
+\end{itemize}
+
+Si dos sufijos ocupan posiciones $a<b$ en el Suffix Array:
+
+\[
+LCP(sa[a],sa[b])
+=
+\min_{k=a}^{b-1} lcp[k].
+\]
+
+Por tanto, para todos los pares de sufijos \textbf{distintos}, debemos
+sumar el minimo de todos los subarrays del arreglo \texttt{lcp}.
+
+Eso es un patron clasico de Monotonic Stack.
+
+\textbf{Suma de minimos de subarrays:}
+
+Recorremos los valores del LCP de izquierda a derecha y mantenemos una
+pila de pares:
+
+\[
+(valor,\ cantidad).
+\]
+
+Para cada nuevo valor $x$ calculamos la suma de los minimos de todos los
+subarrays que terminan en esa posicion.
+
+Mientras el tope tenga valor:
+
+\[
+\ge x,
+\]
+
+fusionamos sus cantidades, porque al extender esos subarrays el nuevo
+minimo pasa a ser $x$.
+
+Esto permite calcular:
+
+\[
+PAIR=
+\sum_{0\le i<j<N}LCP(i,j)
+\]
+
+en $O(N)$ despues de construir el LCP.
+
+\textbf{Pares iguales:}
+
+Para $i=j$:
+
+\[
+LCP(i,i)=N-i.
+\]
+
+Por tanto:
+
+\[
+SELF=
+1+2+\cdots+N
+=
+\frac{N(N+1)}2.
+\]
+
+La suma sobre pares \textbf{ordenados} es:
+
+\[
+TOTAL=
+SELF+2\cdot PAIR.
+\]
+
+La esperanza es:
+
+\[
+\frac{TOTAL}{N^2}.
+\]
+
+Finalmente reducimos la fraccion con:
+
+\[
+g=\gcd(TOTAL,N^2).
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Dos secuencias avanzan hasta la primera diferencia
+    $\rightarrow$ LCP.
+    \item Se pide sumar/comparar LCP entre muchos sufijos
+    $\rightarrow$ Suffix Array + LCP.
+    \item LCP entre dos sufijos no adyacentes es el minimo del intervalo
+    entre ellos en el arreglo LCP.
+    \item Sumar minimos de todos los subarrays
+    $\rightarrow$ Monotonic Stack.
+    \item Esperanza sobre elecciones uniformes
+    $\rightarrow$ sumar todos los resultados y dividir por la cantidad
+    de casos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Suffix Array por doubling:
+
+\[
+O(N\log N).
+\]
+
+Kasai:
+
+\[
+O(N).
+\]
+
+Suma de minimos con monotonic stack:
+
+\[
+O(N).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Suffix Array, LCP, RMQ conceptual y suma de minimos de subarrays.

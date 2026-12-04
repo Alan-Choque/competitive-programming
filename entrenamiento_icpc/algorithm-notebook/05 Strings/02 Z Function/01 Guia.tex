@@ -1,0 +1,68 @@
+\textbf{Que calcula}
+
+La Z-function de una cadena $s$ define:
+\[
+z[i]
+=
+\text{longitud del prefijo mas largo de }s
+\text{ que coincide con }s[i..].
+\]
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{KMP vs Z}
+
+Ambos sirven para pattern matching lineal.
+
+Usualmente:
+\begin{itemize}
+\item Prefix Function es natural para bordes y automata tipo KMP.
+\item Z es natural cuando queremos ``cuanto coincide el prefijo empezando aqui''.
+\end{itemize}
+
+\textbf{Pattern matching}
+
+Construir:
+\[
+pattern + \# + text.
+\]
+
+Si:
+\[
+z[i]=|pattern|,
+\]
+hay una ocurrencia.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item comparar cada sufijo con el prefijo;
+\item periodos;
+\item prefijos repetidos;
+\item matching de un patron;
+\item rotaciones.
+\end{itemize}
+
+\textbf{Idea del intervalo [l,r]}
+
+Mantenemos el segmento mas a la derecha que ya sabemos que coincide con el prefijo.
+
+Si $i\le r$, podemos reutilizar informacion previamente calculada.
+
+Despues extendemos caracter por caracter solo cuando sea necesario.
+
+\textbf{Referencia Maratona}
+
+En problemas de matching ciclico como \textbf{2025 B -- Baralho Alho}, Z puede reemplazar a KMP para localizar rotaciones validas dentro de una secuencia duplicada.
+
+\textbf{Regla mental}
+
+Si para muchas posiciones quieres saber:
+\begin{quote}
+¿cuantos caracteres desde aqui coinciden con el prefijo?
+\end{quote}
+la Z-function es casi exactamente esa respuesta.

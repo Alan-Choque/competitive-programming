@@ -1,0 +1,62 @@
+\textbf{Valuacion p-adica}
+
+\[
+v_p(n)
+\]
+es la cantidad de veces que el primo $p$ divide a $n$.
+
+\textbf{Legendre}
+
+\[
+v_p(n!)
+=
+\sum_{k\ge1}
+\left\lfloor\frac{n}{p^k}\right\rfloor.
+\]
+
+\textbf{Binomial}
+
+\[
+v_p\left(\binom nk\right)
+=
+v_p(n!)
+-
+v_p(k!)
+-
+v_p((n-k)!).
+\]
+
+\textbf{Kummer}
+
+Otra interpretacion:
+\[
+v_p\left(\binom nk\right)
+=
+\text{numero de carries al sumar }k+(n-k)\text{ en base }p.
+\]
+
+Para $p=2$:
+\[
+v_2\left(\binom{a+b}{a}\right)
+=
+popcount(a)+popcount(b)-popcount(a+b).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``cuantas veces divide $2^k$'';
+\item paridad/divisibilidad de factoriales o binomiales;
+\item procesos que dividen repetidamente por 2;
+\item necesitamos potencia maxima de un primo dentro de una combinacion.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2025 K -- Knockout suico} (eliminado del principal por dificultad) convierte las condiciones del torneo en restricciones sobre:
+\[
+v_2\left(\binom{i+j}{i}\right),
+\]
+y usa Kummer/popcount.
+
+La tecnica se conserva porque Legendre/Kummer son patrones generales aunque ese problema completo no sea practico para el equipo actual.

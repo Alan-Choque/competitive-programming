@@ -1,0 +1,65 @@
+\textbf{Que resuelve}
+
+Un MST (Minimum Spanning Tree) conecta todos los vertices de un grafo no dirigido usando costo total minimo.
+
+Tiene exactamente:
+\[
+N-1
+\]
+aristas si el grafo es conexo.
+
+\textbf{Kruskal}
+
+Ordenar todas las aristas por peso creciente.
+
+Recorrerlas en ese orden:
+\begin{itemize}
+\item si los extremos estan en componentes distintas, tomar la arista;
+\item unir las componentes con DSU;
+\item si ya estan conectados, descartarla porque formaria un ciclo.
+\end{itemize}
+
+\textbf{Complejidad}
+
+\[
+O(M\log M)
+\]
+por ordenar las aristas.
+
+Las operaciones DSU son practicamente constantes.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``conectar todas las ciudades'';
+\item ``red de costo total minimo'';
+\item ``elegir N-1 conexiones'' sin necesidad de una raiz;
+\item no importa la distancia individual entre pares, sino el costo total de la red.
+\end{itemize}
+
+\textbf{MST NO es shortest path}
+
+Shortest path minimiza la distancia entre vertices concretos.
+
+MST minimiza la \textbf{suma de las aristas elegidas para conectar todo}.
+
+Una ruta dentro del MST no tiene por que ser el shortest path del grafo original.
+
+\textbf{Cuando usar Kruskal}
+
+Especialmente comodo cuando:
+\begin{itemize}
+\item ya tenemos una lista de aristas;
+\item $M$ no es demasiado grande;
+\item queremos ademas responder cosas offline por orden de peso.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema cuyo nucleo sea un MST clasico limpio. Por eso esta ficha usa un ejemplo artificial.
+
+\textbf{Ejercicio minimo}
+
+Hay $N$ ciudades y $M$ carreteras candidatas con costo. Construir una red que conecte todas las ciudades con costo total minimo.
+
+Pista: Kruskal.

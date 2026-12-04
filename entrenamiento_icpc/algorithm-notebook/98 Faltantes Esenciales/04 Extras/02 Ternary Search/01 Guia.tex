@@ -1,0 +1,81 @@
+\textbf{Que resuelve}
+
+Ternary Search busca el minimo/maximo de una funcion \textbf{unimodal} sobre un intervalo.
+
+Para minimo:
+
+\[
+f
+\]
+primero decrece y luego crece.
+
+No necesitamos que sea monotona.
+
+\textbf{No confundir con Binary Search}
+
+Binary Search:
+
+\[
+check(x)
+\]
+es monotono booleano.
+
+Ternary Search:
+
+\[
+f(x)
+\]
+es unimodal.
+
+\textbf{Reales}
+
+Elegimos:
+
+\[
+m_1=l+\frac{r-l}{3},
+\]
+
+\[
+m_2=r-\frac{r-l}{3}.
+\]
+
+Para minimo:
+
+si:
+
+\[
+f(m_1)<f(m_2),
+\]
+
+descartamos la derecha.
+
+Caso contrario, descartamos izquierda.
+
+\textbf{Iteraciones}
+
+Con:
+
+\[
+100\text{--}200
+\]
+
+iteraciones suele ser suficiente para \texttt{long double}.
+
+\textbf{Enteros}
+
+En dominio discreto, ternary reduce el intervalo hasta ser pequeño y luego probamos todos los valores restantes.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item funcion convexa/unimodal;
+\item distancia/suma de distancias con un solo minimo;
+\item optimizacion continua;
+\item no existe un predicado monotono natural.
+\end{itemize}
+
+\textbf{Trampa}
+
+No usar Ternary solo porque la respuesta es real.
+
+La propiedad necesaria es \textbf{unimodalidad}.

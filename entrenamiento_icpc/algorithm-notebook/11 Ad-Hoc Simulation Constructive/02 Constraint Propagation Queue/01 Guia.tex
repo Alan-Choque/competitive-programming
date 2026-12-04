@@ -1,0 +1,66 @@
+\textbf{Que es}
+
+Tenemos muchas variables/celdas.
+
+Al principio solo algunas decisiones son forzadas.
+
+Cuando fijamos una variable, esa informacion puede hacer que otras tambien queden forzadas.
+
+En vez de revisar todo desde cero despues de cada cambio, usamos una cola.
+
+\textbf{Patron}
+
+\begin{verbatim}
+insertar estados inicialmente forzados
+
+while queue no vacia:
+    sacar u
+    aplicar su consecuencia
+    actualizar vecinos/dependencias
+    si alguno acaba de quedar forzado:
+        insertarlo
+\end{verbatim}
+
+\textbf{Complejidad}
+
+Si cada relacion se procesa pocas veces:
+\[
+O(V+E)
+\]
+o cercano a lineal.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item sudoku/puzzle/constraints locales;
+\item celda con una sola posibilidad;
+\item grado restante = 1;
+\item una asignacion elimina opciones en vecinos;
+\item queremos repetir ``mientras exista una decision forzada''.
+\end{itemize}
+
+\textbf{Relacion con Toposort}
+
+Kahn tambien es propagacion:
+un nodo con indegree 0 queda disponible y su eliminacion reduce indegrees.
+
+Pero este patron es mas general: la condicion de ``forzado'' puede ser cualquier contador/mascara.
+
+\textbf{Referencia Maratona}
+
+\textbf{2015 D -- Quebra-cabeca}.
+
+El nucleo reusable es exactamente:
+\begin{quote}
+mantener las posiciones que ya pueden determinarse y propagar su informacion con una cola.
+\end{quote}
+
+\textbf{Trampa comun}
+
+Hacer:
+\[
+O(N)
+\]
+escaneos completos hasta que no cambie nada.
+
+Si cada cambio afecta localmente, una cola suele convertirlo en procesamiento incremental.

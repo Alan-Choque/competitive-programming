@@ -1,0 +1,70 @@
+\textbf{Rating estimado: 1000}
+
+\textbf{Enunciado resumido:}
+
+Se recibe una cadena con todos los eventos de un partido de Fastminton. Hay dos jugadores, izquierda y derecha. El partido termina cuando uno gana 2 games.
+
+Un game termina cuando un jugador llega a 10 puntos, o cuando tiene al menos 5 puntos y una ventaja de al menos 2.
+
+Los eventos son:
+\begin{itemize}
+    \item \texttt{S}: gana el punto quien estaba sacando.
+    \item \texttt{R}: gana el punto quien estaba recibiendo.
+    \item \texttt{Q}: imprimir el marcador actual.
+\end{itemize}
+
+Quien gana un punto pasa a sacar el siguiente. El jugador izquierdo comienza sacando el primer game y el ganador de un game comienza sacando el siguiente.
+
+\textbf{Entrada:}
+
+Una cadena formada por los caracteres \texttt{S}, \texttt{R} y \texttt{Q}.
+
+\textbf{Salida:}
+
+Por cada \texttt{Q}, imprimir el marcador con el formato pedido. Si la partida termino, marcar al ganador con \texttt{(winner)}.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+SRSSQSSSSQRRSSQ
+
+Salida:
+0 (1) - 0 (3*)
+0 (0) - 1 (2*)
+0 - 2 (winner)
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+El historial completo no importa. Para procesar el siguiente evento solo necesitamos un estado pequeno:
+\begin{itemize}
+    \item games ganados por cada jugador;
+    \item puntos del game actual;
+    \item quien esta sacando;
+    \item si la partida ya termino.
+\end{itemize}
+
+Es una maquina de estados: cada caracter transforma el estado actual de manera determinista.
+
+\textbf{Tecnica:}
+
+Simulacion directa / maquina de estados.
+
+Para \texttt{S}, el ganador es el servidor. Para \texttt{R}, el ganador es el otro jugador. Despues de cada punto actualizamos el servidor y comprobamos si el game termino. Si termina, incrementamos el numero de games, reiniciamos los puntos y dejamos sacando al ganador del game.
+
+\textbf{Senales para reconocerlo:}
+\begin{itemize}
+    \item El enunciado tiene muchas reglas pequenas, pero no hay decisiones que optimizar.
+    \item Los eventos llegan en orden cronologico.
+    \item El siguiente paso depende solo de unas pocas variables del estado actual.
+    \item No hace falta guardar el historial completo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(|S|)$ tiempo y $O(1)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+2021 E -- Escada Rolante tambien es una simulacion, pero alli conviene saltar entre eventos y periodos de actividad en vez de representar cada segundo.

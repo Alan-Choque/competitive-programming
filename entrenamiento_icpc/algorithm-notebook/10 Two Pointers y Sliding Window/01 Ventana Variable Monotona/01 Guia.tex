@@ -1,0 +1,73 @@
+\textbf{Patron}
+
+Tenemos una ventana:
+\[
+[l,r].
+\]
+
+Movemos $r$ hacia la derecha.
+
+Si la ventana deja de cumplir la condicion, movemos $l$ hasta volver a ser valida.
+
+Cada puntero avanza como maximo $N$ veces.
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{Ejemplo clasico}
+
+Todos los valores:
+\[
+a_i\ge0.
+\]
+
+Buscar el subarray mas largo con:
+\[
+sum\le X.
+\]
+
+Mientras:
+\[
+sum>X,
+\]
+quitar:
+\[
+a[l]
+\]
+y aumentar $l$.
+
+\textbf{Por que funciona con no negativos}
+
+Al aumentar $r$, la suma nunca disminuye.
+
+Si una ventana es demasiado grande en suma, cualquier ventana con el mismo $l$ y un $r$ aun mayor tambien sera invalida.
+
+Existe monotonicidad.
+
+\textbf{Cuidado con valores negativos}
+
+Si hay negativos:
+\[
+[10,-100,10]
+\]
+puede ocurrir que una ventana invalida se vuelva valida simplemente extendiendo $r$.
+
+Mover $l$ greedymente puede perder la solucion.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item subarray contiguo;
+\item ``maximo largo con...'' / ``minimo largo con...'';
+\item condicion monotona al extender/contraer;
+\item todos los valores no negativos para restricciones de suma.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal que sea un sliding window numerico puro.
+
+La referencia mas cercana es \textbf{2020 L -- Lavaspar}, donde el estado de una ventana se mantiene con frecuencias.

@@ -1,0 +1,105 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Tenemos una secuencia de numeros hexadecimales y una permutacion de
+los $16$ digitos.
+
+Siguiendo ese orden, eliminamos completamente un digito por paso.
+Despues de cada eliminacion sumamos los numeros resultantes.
+
+Entre las $16!$ permutaciones debemos obtener:
+
+\begin{itemize}
+    \item el total minimo;
+    \item el total maximo;
+    \item la suma de todos los totales modulo $10^9+7$.
+\end{itemize}
+
+\textbf{Entrada:}
+
+$N\le63$ numeros, cada uno con hasta $9$ digitos hexadecimales.
+
+\textbf{Salida:}
+
+Minimo, maximo y suma global, escritos en hexadecimal.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+1
+fffffffff
+
+Salida:
+0 effffffff1 15dac189
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Aunque existen $16!$ ordenes, despues de varios pasos el valor depende
+solo del \textbf{conjunto de digitos eliminados}, no del orden usado
+para llegar a ese conjunto.
+
+Por tanto, el espacio real tiene solamente
+
+\[
+2^{16}
+\]
+
+estados.
+
+\textbf{Tecnica:}
+
+DP sobre subconjuntos.
+
+Sea $sum[mask]$ la suma de los numeros luego de eliminar todos los
+digitos contenidos en $mask$.
+
+Para minimo y maximo:
+
+\[
+dpMin[mask\cup\{d\}]
+=
+\min(dpMin[mask\cup\{d\}],dpMin[mask]+sum[mask\cup\{d\}]).
+\]
+
+Analogamente para el maximo.
+
+Para sumar los totales de todas las permutaciones, un conjunto de $k$
+digitos aparece como prefijo en exactamente
+
+\[
+k!(16-k)!
+\]
+
+permutaciones.
+
+Entonces cada mascara aporta
+
+\[
+sum[mask]\cdot k!\cdot(16-k)!.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Aparecen todas las permutaciones de un conjunto pequeno.
+    \item El estado depende del conjunto elegido, no del orden interno.
+    \item Un factorial enorme puede esconder un $2^K$ manejable.
+    \item Se acumula costo mientras se van agregando/eliminando elementos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(2^{16}NL+16\cdot2^{16}),
+\]
+
+donde $L\le9$ es la longitud maxima de un numero.
+
+\textbf{Problemas relacionados:}
+
+Subset DP, caminos minimo/maximo en el DAG de subconjuntos y conteo de
+permutaciones por prefijos.
+

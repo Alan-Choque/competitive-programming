@@ -1,0 +1,61 @@
+\textbf{Problema}
+
+Dado un conjunto de $N$ puntos, encontrar la distancia minima entre dos puntos distintos.
+
+Fuerza bruta:
+
+\[
+O(N^2).
+\]
+
+Closest Pair con Divide \& Conquer:
+
+\[
+O(N\log N).
+\]
+
+\textbf{Idea}
+
+\begin{enumerate}
+\item ordenar puntos por $x$;
+\item dividir en dos mitades;
+\item resolver cada mitad;
+\item sea $d$ la mejor distancia encontrada;
+\item solo considerar puntos a distancia horizontal menor que $d$ de la linea central;
+\item ordenar/mezclar esos candidatos por $y$;
+\item cada punto necesita compararse con solo una cantidad constante de siguientes candidatos.
+\end{enumerate}
+
+\textbf{Por que pocos vecinos}
+
+Por empaquetamiento geometrico: si ya sabemos que dentro de cada mitad no existen pares mas cercanos que $d$, no pueden acumularse demasiados puntos dentro de un rectangulo $d\times2d$.
+
+\textbf{Complejidad}
+
+\[
+O(N\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item par de puntos mas cercano;
+\item $N$ hasta $10^5$/$2\cdot10^5$;
+\item $O(N^2)$ imposible.
+\end{itemize}
+
+\textbf{Distancia al cuadrado}
+
+Si las coordenadas son enteras, comparar:
+
+\[
+dx^2+dy^2
+\]
+
+evita \texttt{sqrt}.
+
+\textbf{Relacion con Sweep Line}
+
+Tambien existe una solucion $O(N\log N)$ con sweep + set ordenado por $y$.
+
+La plantilla de divide-and-conquer evita depender de comparaciones floating para mantener la ventana activa.

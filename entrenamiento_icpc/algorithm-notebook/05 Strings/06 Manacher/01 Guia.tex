@@ -1,0 +1,68 @@
+\textbf{Que resuelve}
+
+Manacher calcula el radio palindromico alrededor de \textbf{todos los centros} en tiempo lineal.
+
+Obtiene:
+\begin{itemize}
+\item palindromos de longitud impar;
+\item palindromos de longitud par.
+\end{itemize}
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{Que guarda}
+
+Para impar:
+\[
+d_1[i]
+=
+\text{cantidad de caracteres desde el centro incluyendo }i.
+\]
+
+El palindromo tiene longitud:
+\[
+2d_1[i]-1.
+\]
+
+Para par:
+\[
+d_2[i]
+=
+\text{radio del palindromo centrado entre }i-1\text{ e }i.
+\]
+
+Longitud:
+\[
+2d_2[i].
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item palindromo substring, no subsequence;
+\item necesitamos informacion de todos los centros;
+\item longest palindromic substring;
+\item contar palindromos.
+\end{itemize}
+
+\textbf{NO confundir}
+
+\textbf{Palindromic substring}: elementos contiguos $\Rightarrow$ Manacher.
+
+\textbf{Palindromic subsequence}: podemos saltar caracteres $\Rightarrow$ normalmente Interval DP.
+
+\textbf{Referencia Maratona}
+
+\textbf{2015 K -- Palindromo} es de subsecuencia palindromica, por eso usa Interval DP y NO Manacher.
+
+Esa referencia sirve precisamente para reconocer la diferencia.
+
+\textbf{Ejercicio minimo}
+
+Encontrar la longitud del substring palindromico mas largo en una cadena de longitud $10^6$.
+
+Pista: Manacher $O(N)$.

@@ -1,0 +1,126 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Tenemos un poligono convexo con $2N$ vertices, con $2\le N\le100$.
+
+Debemos agregar $N-2$ diagonales no cruzadas para dividir el poligono
+en exactamente $N-1$ cuadrilateros.
+
+El costo es la suma de las longitudes de las diagonales agregadas.
+
+Encontrar el costo minimo.
+
+\textbf{Entrada:}
+
+$N$ y las coordenadas de los $2N$ vertices del poligono en orden
+antihorario.
+
+\textbf{Salida:}
+
+Costo minimo con cuatro decimales.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2
+6044.4737 2567.9978
+5752.5635 3226.5140
+5148.8242 3802.9292
+4598.8042 4036.8000
+
+Salida:
+0.0000
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Como el poligono es convexo, cualquier diagonal entre dos vertices esta
+completamente dentro del poligono.
+
+Una cuadrangulacion no tiene cruces, por lo que cada diagonal divide el
+problema en subpoligonos independientes.
+
+Esto sugiere DP por intervalos.
+
+\textbf{Tecnica:}
+
+Sea
+
+\[
+dp[i][j]
+\]
+
+el costo minimo para cuadrangular el subpoligono formado por los
+vertices consecutivos $i,i+1,\ldots,j$, sin cobrar la arista frontera
+$(i,j)$.
+
+Solo los intervalos con cantidad par de vertices son validos.
+
+Para un intervalo $[i,j]$, consideramos el cuadrilatero que contiene la
+arista frontera $(i,j)$:
+
+\[
+(i,a,b,j),
+\qquad i<a<b<j.
+\]
+
+Esto separa el intervalo en tres subproblemas:
+
+\[
+[i,a],\quad[a,b],\quad[b,j].
+\]
+
+Los tres deben tener cantidad par de vertices, por lo que
+
+\[
+a-i,\quad b-a,\quad j-b
+\]
+
+deben ser impares.
+
+La transicion es
+
+\[
+dp[i][j]
+=
+\min_{a,b}
+\left(
+dp[i][a]+dp[a][b]+dp[b][j]
++c(i,a)+c(a,b)+c(b,j)
+\right),
+\]
+
+donde $c(x,y)$ vale $0$ si $(x,y)$ ya es lado original del poligono y
+la distancia Euclidiana en caso contrario.
+
+Base:
+
+\[
+dp[i][i+1]=0.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Poligono convexo.
+    \item Cortes/diagonales no pueden cruzarse.
+    \item Una diagonal divide el problema en intervalos independientes.
+    \item Se pide minimo costo de una diseccion.
+    \item Paridad del numero de vertices restringe las transiciones.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Con $V=2N\le200$, la implementacion directa considera aproximadamente
+$O(V^4)$ combinaciones en el peor analisis asintotico, pero las
+restricciones de paridad reducen mucho el numero real de transiciones
+(para $V=200$, alrededor de $8.4$ millones).
+
+Memoria $O(V^2)$.
+
+\textbf{Problemas relacionados:}
+
+Interval DP sobre poligonos, triangulacion/cuadrangulacion minima y
+disecciones no cruzadas.

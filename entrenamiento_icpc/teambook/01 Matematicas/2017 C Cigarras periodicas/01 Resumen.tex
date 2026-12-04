@@ -1,0 +1,78 @@
+\textbf{Rating estimado:} 1400
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N$ poblaciones con periodos $C_1,\ldots,C_N$. Todas coinciden cada
+
+\[
+M=\operatorname{lcm}(C_1,\ldots,C_N)
+\]
+
+iteraciones.
+
+Debemos elegir el periodo $P$ de una poblacion extra para que
+
+\[
+T=\operatorname{lcm}(M,P)
+\]
+
+sea lo mayor posible sin superar un limite $L$. Si varios valores de $P$ producen el mismo mejor $T$, se pide el menor $P$.
+
+\textbf{Entrada:}
+
+$2\le N\le10^4$, $L\le10^6$ y los $N$ periodos iniciales.
+
+\textbf{Salida:}
+
+El menor periodo $P$ que maximiza la coincidencia total $T\le L$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 512
+3 14
+
+Salida:
+72
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cuando varios procesos periodicos deben coincidir, el instante comun es su \textbf{mcm}.
+El problema no necesita simular generaciones: solo comparar valores de mcm.
+
+\textbf{Tecnica:}
+
+Primero calculamos
+
+\[
+M=\operatorname{lcm}(C_1,\ldots,C_N).
+\]
+
+Como cualquier periodo valido debe satisfacer $P\le T\le L$, basta probar $P=1,2,\ldots,L$.
+Para cada candidato calculamos
+
+\[
+T=\operatorname{lcm}(M,P)
+=\frac{M}{\gcd(M,P)}P.
+\]
+
+Si $T\le L$ y mejora el mejor valor conocido, guardamos $P$. Al recorrer $P$ de menor a mayor, el desempate por menor periodo queda resuelto automaticamente.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Varios ciclos o eventos periodicos deben coincidir.
+    \item Se pregunta cada cuanto todos ocurren simultaneamente.
+    \item Aparece un limite pequeno/moderado, aqui $L\le10^6$.
+    \item La operacion natural entre periodos es mcm y el gcd permite calcularlo con seguridad.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N\log L + L\log L)$.
+
+\textbf{Problemas hermanos:}
+
+Problemas de sincronizacion de ciclos, relojes y eventos periodicos.

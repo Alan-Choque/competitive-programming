@@ -1,0 +1,87 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+El sistema de metro tiene $N$ estaciones y $N-1$ tuneles, y entre cualquier par de estaciones
+existe exactamente un camino. Por tanto, el sistema es un arbol.
+
+Una linea de metro es el camino unico entre dos estaciones terminales.
+Cada consulta da dos lineas, $(A,B)$ y $(C,D)$, y pide cuantas estaciones pertenecen a ambos
+caminos.
+
+\textbf{Entrada:}
+
+$5 \le N \le 10^5$, $1 \le Q \le 20000$.
+Luego $N-1$ aristas del arbol y $Q$ consultas con cuatro extremos distintos.
+
+\textbf{Salida:}
+
+Para cada consulta, la cantidad de vertices de la interseccion de los dos caminos.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+5 1
+1 5
+2 5
+5 3
+5 4
+1 2 3 4
+
+Respuesta: 1
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Interseccion de dos caminos en un arbol.
+
+La interseccion de dos caminos simples en un arbol es vacia o tambien es un camino simple.
+Por tanto, basta encontrar los dos extremos de esa interseccion y calcular su distancia.
+
+\textbf{Tecnica:}
+
+LCA + distancias en arbol.
+
+Preprocesamos profundidad y Binary Lifting para responder LCA en $O(\log N)$.
+La distancia entre dos vertices es
+
+\[
+d(u,v)=dep[u]+dep[v]-2dep[\operatorname{lca}(u,v)].
+\]
+
+Un vertice $x$ pertenece al camino $(u,v)$ si
+
+\[
+d(u,x)+d(x,v)=d(u,v).
+\]
+
+Los extremos de la interseccion aparecen entre un conjunto constante de candidatos:
+los cuatro extremos y los LCA de todos los pares relevantes.
+Filtramos los candidatos que pertenecen simultaneamente a ambos caminos.
+
+Si no queda ninguno, la interseccion es vacia. Si quedan vertices validos, la respuesta es
+
+\[
+1 + \max d(x,y)
+\]
+
+entre los candidatos validos, porque la interseccion es un camino y queremos contar vertices.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item El grafo tiene camino unico entre cualquier par: es un arbol.
+    \item Hay muchas consultas sobre caminos entre vertices.
+    \item Se pide longitud, interseccion o pertenencia de caminos.
+    \item LCA permite convertir preguntas de camino en distancias.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Preprocesamiento $O(N\log N)$.
+Cada consulta usa una cantidad constante de operaciones LCA, por lo que cuesta $O(\log N)$.
+
+\textbf{Problema hermano:}
+
+2022 L -- Listando caminos tediosos: otra vez las aristas de un arbol se analizan a traves
+de los caminos que las atraviesan.

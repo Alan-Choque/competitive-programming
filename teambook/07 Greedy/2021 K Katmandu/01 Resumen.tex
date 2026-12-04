@@ -1,0 +1,118 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+Un vuelo dura $D$ minutos.
+
+Para estar descansado necesitamos dormir durante al menos $T$ minutos
+consecutivos sin interrupcion.
+
+Se sirven $M\le1000$ comidas en los tiempos:
+
+\[
+y_1<y_2<\cdots<y_M.
+\]
+
+Para recibir una comida debemos estar despiertos exactamente en el
+instante en que se sirve.
+
+Comer es instantaneo.
+
+Debemos decidir si existe algun intervalo de $T$ minutos consecutivos
+para dormir sin perder ninguna comida.
+
+\textbf{Entrada:}
+
+\[
+1\le T,D\le10^5,
+\qquad
+0\le M\le1000.
+\]
+
+Luego los tiempos de las comidas, ya ordenados.
+
+\textbf{Salida:}
+
+\texttt{Y} si es posible descansar y comer todas las comidas, o
+\texttt{N} en caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 10 3
+2
+4
+7
+
+Salida:
+N
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Las comidas son los unicos instantes en los que estamos obligados a
+estar despiertos.
+
+Entre dos comidas consecutivas podemos dormir libremente.
+
+Tambien podemos dormir:
+
+\begin{itemize}
+    \item desde el comienzo del vuelo hasta la primera comida;
+    \item desde la ultima comida hasta el final del vuelo.
+\end{itemize}
+
+Como comer es instantaneo, podemos comenzar a dormir exactamente despues
+de una comida servida en el tiempo $y_i$, y despertarnos exactamente
+en el instante de la siguiente comida.
+
+Por tanto solo necesitamos buscar un hueco de longitud al menos $T$.
+
+\textbf{Tecnica:}
+
+Greedy / scan de gaps.
+
+Agregamos dos tiempos artificiales:
+
+\[
+y_0=0,
+\qquad
+y_{M+1}=D.
+\]
+
+La respuesta es \texttt{Y} si existe algun:
+
+\[
+0\le i\le M
+\]
+
+tal que:
+
+\[
+y_{i+1}-y_i\ge T.
+\]
+
+No hace falta simular minutos ni construir horarios de sueño.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Hay instantes puntuales obligatorios.
+    \item Entre eventos no ocurre nada relevante.
+    \item Se busca un intervalo continuo de longitud minima.
+    \item Revisar solamente los huecos entre eventos consecutivos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(M)
+\]
+
+tiempo y $O(1)$ memoria adicional si procesamos los tiempos al vuelo.
+
+\textbf{Problemas relacionados:}
+
+Busqueda de huecos, scheduling de eventos puntuales y gaps entre
+intervalos/instantes obligatorios.

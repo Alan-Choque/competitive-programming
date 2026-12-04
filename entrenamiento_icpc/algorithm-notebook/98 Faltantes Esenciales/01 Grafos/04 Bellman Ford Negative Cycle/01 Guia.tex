@@ -1,0 +1,68 @@
+\textbf{Que resuelve}
+
+Shortest paths desde una fuente cuando pueden existir aristas de peso negativo.
+
+Dijkstra no funciona correctamente con pesos negativos.
+
+Bellman--Ford permite:
+
+\begin{itemize}
+\item distancias minimas;
+\item detectar ciclo negativo alcanzable desde la fuente.
+\end{itemize}
+
+\textbf{Idea}
+
+Relajar todas las aristas:
+
+\[
+N-1
+\]
+veces.
+
+Un camino simple usa como maximo:
+
+\[
+N-1
+\]
+aristas.
+
+Si en una iteracion adicional podemos mejorar alguna distancia, existe un ciclo negativo alcanzable.
+
+\textbf{Complejidad}
+
+\[
+O(NM).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item pesos negativos;
+\item detectar arbitraje/ciclo de ganancia;
+\item restricciones de diferencias;
+\item $N,M$ suficientemente pequenos para $NM$.
+\end{itemize}
+
+\textbf{Comparacion}
+
+\begin{itemize}
+\item pesos 1: BFS;
+\item pesos 0/1: 0-1 BFS;
+\item pesos no negativos: Dijkstra;
+\item negativos: Bellman--Ford;
+\item all-pairs con N pequeno: Floyd--Warshall.
+\end{itemize}
+
+\textbf{Ciclo negativo en cualquier componente}
+
+Si queremos detectar ciclo negativo en todo el grafo, podemos:
+
+\begin{itemize}
+\item agregar una superfuente con aristas 0 a todos;
+\item o inicializar todas las distancias en 0.
+\end{itemize}
+
+\textbf{Error comun}
+
+Relajar desde un nodo con distancia INF sin comprobarlo puede provocar overflow.

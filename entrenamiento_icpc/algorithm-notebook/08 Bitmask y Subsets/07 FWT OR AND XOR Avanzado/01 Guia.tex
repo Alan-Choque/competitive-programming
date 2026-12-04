@@ -1,0 +1,74 @@
+\textbf{Fast Walsh--Hadamard Transform}
+
+FWT acelera convoluciones donde el indice combinado usa:
+\begin{itemize}
+\item XOR;
+\item OR;
+\item AND.
+\end{itemize}
+
+Por ejemplo, XOR convolution:
+\[
+C[k]
+=
+\sum_{i\oplus j=k}
+A[i]B[j].
+\]
+
+Directo:
+\[
+O(4^N)
+\]
+si los arreglos tienen tamaño $2^N$.
+
+FWT:
+\[
+O(N2^N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item combinar dos mascaras por XOR/OR/AND;
+\item contar pares cuyo XOR es una mascara dada;
+\item convolucion sobre el hipercubo;
+\item arreglos indexados por masks.
+\end{itemize}
+
+\textbf{XOR transform}
+
+Para cada par $(u,v)$:
+\[
+(u,v)\to(u+v,u-v).
+\]
+
+Para invertir, aplicar la misma transformacion y dividir entre:
+\[
+2^N.
+\]
+
+Bajo modulo primo, multiplicar por el inverso modular correspondiente.
+
+\textbf{OR transform}
+
+Para cada bit:
+\[
+f[mask\cup\{bit\}] += f[mask]
+\]
+cuando el bit no esta.
+
+La inversa usa resta.
+
+\textbf{AND transform}
+
+Simetrico sobre el bit presente hacia el ausente.
+
+\textbf{Nivel}
+
+Esta ficha es \textbf{avanzada}. No debe competir por espacio mental con Bitmask DP/SOS.
+
+Usarla cuando el operador XOR/OR/AND aparece literalmente en la forma de combinar dos estados.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema de Maratona que sea una FWT pura y limpia. La incluimos como biblioteca avanzada porque completa el conjunto de transformadas sobre mascaras.

@@ -1,0 +1,108 @@
+\textbf{Rating estimado:} 900
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ competidores, cada uno con una puntuacion.
+
+Deben clasificarse al menos $K$ competidores a la siguiente fase.
+
+Sin embargo, si existe empate en la ultima posicion de clasificacion,
+todos los competidores empatados con esa puntuacion tambien avanzan.
+
+Determinar cuantos competidores se clasifican realmente.
+
+\textbf{Entrada:}
+
+\[
+1\le N\le1000,
+\qquad
+1\le K\le N.
+\]
+
+Luego se dan las $N$ puntuaciones, cada una entre $1$ y $1000$.
+
+\textbf{Salida:}
+
+Cantidad total de clasificados.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+10
+3
+1
+2
+3
+4
+5
+5
+4
+3
+2
+1
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+No debemos seleccionar exactamente $K$ personas.
+
+Primero encontramos cual seria la puntuacion de corte si se
+clasificaran los mejores $K$.
+
+Sea $T$ la $K$-esima mayor puntuacion.
+
+Entonces todos los competidores con:
+
+\[
+score_i\ge T
+\]
+
+deben clasificarse.
+
+El empate queda resuelto automaticamente al contar todos los valores
+iguales al umbral.
+
+\textbf{Tecnica:}
+
+Sorting + threshold.
+
+\begin{enumerate}
+    \item Ordenamos las puntuaciones de mayor a menor.
+    \item Tomamos:
+    \[
+    T=score[K-1].
+    \]
+    \item Contamos cuantas puntuaciones son mayores o iguales a $T$.
+\end{enumerate}
+
+Como las puntuaciones estan entre $1$ y $1000$, tambien podria
+resolverse con un arreglo de frecuencias, pero ordenar es mas directo.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se deben elegir los mejores $K$, pero los empates en el limite
+    tambien cuentan.
+    \item La respuesta depende del valor del elemento en la posicion $K$,
+    no solamente de $K$.
+    \item ``Top K con empate'' $\rightarrow$ encontrar umbral y contar
+    todos los elementos que lo alcanzan.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N\log N)
+\]
+
+tiempo y $O(N)$ memoria.
+
+Con counting sort/frecuencias puede hacerse en $O(N+1000)$.
+
+\textbf{Problemas relacionados:}
+
+Ranking con empates, cutoff score y seleccion por umbral.

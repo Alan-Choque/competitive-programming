@@ -1,0 +1,71 @@
+\textbf{Que resuelve}
+
+Coordinate Compression reemplaza valores enormes por sus posiciones relativas ordenadas.
+
+Ejemplo:
+\[
+[1000000000,5,100,5]
+\]
+
+Valores distintos ordenados:
+\[
+[5,100,1000000000].
+\]
+
+Mapeo:
+\[
+5\to0,\quad100\to1,\quad1000000000\to2.
+\]
+
+\textbf{Que preserva}
+
+Preserva:
+\begin{itemize}
+\item igualdad;
+\item orden;
+\item comparaciones $<$/$>$.
+\end{itemize}
+
+No preserva diferencias numericas reales.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item valores llegan a $10^9$/$10^{18}$;
+\item solo hay $N$ valores relevantes;
+\item queremos usar Fenwick/Segment Tree indexado por valor;
+\item sweep line.
+\end{itemize}
+
+\textbf{Patron}
+
+\begin{verbatim}
+vals = a
+sort(vals)
+erase unique
+
+compressed(x) =
+lower_bound(vals, x) - vals.begin()
+\end{verbatim}
+
+\textbf{Complejidad}
+
+\[
+O(N\log N).
+\]
+
+\textbf{Referencia Maratona}
+
+Aparece implicitamente en muchas soluciones que convierten coordenadas o valores arbitrarios a indices para Fenwick/Segment Tree.
+
+Es especialmente natural junto a conteo de inversiones y order statistics.
+
+\textbf{Error comun}
+
+Comprimir coordenadas y luego usar:
+\[
+compressed[y]-compressed[x]
+\]
+como si fuera la distancia original.
+
+Eso es incorrecto: compression conserva orden, no distancia.

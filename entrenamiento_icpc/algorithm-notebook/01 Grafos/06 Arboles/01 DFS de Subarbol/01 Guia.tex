@@ -1,0 +1,63 @@
+\textbf{Que resuelve}
+
+La forma mas basica de DP/recorrido en arboles.
+
+Enraizamos el arbol y para cada vertice $u$ procesamos sus hijos.
+
+Sirve para calcular:
+\begin{itemize}
+\item tamano de subarbol;
+\item suma de valores;
+\item cantidad de hojas;
+\item profundidad;
+\item maxima profundidad descendente;
+\item contribuciones por arista.
+\end{itemize}
+
+\textbf{Patron}
+
+Si $v$ es hijo de $u$:
+\[
+sub[u] = valor[u] + \sum sub[v].
+\]
+
+Cada arista $(u,v)$ separa el arbol en:
+\begin{itemize}
+\item subarbol de $v$;
+\item resto del arbol.
+\end{itemize}
+
+Muchos problemas ``por arista'' se resuelven mirando esta particion.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``todos los elementos debajo de un nodo'';
+\item ``recursos deben pasar por la arista hacia el padre'';
+\item ``remover una arista divide el arbol'';
+\item ``combinar informacion de los hijos''.
+\end{itemize}
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2017 I -- Imposto Real}.
+
+Todo el oro de un subarbol debe cruzar la arista hacia su padre. Si el subarbol contiene $S_v$ unidades y el vehiculo soporta $C$:
+\[
+\left\lceil \frac{S_v}{C}\right\rceil
+\]
+viajes deben cruzar esa arista.
+
+La solucion no planifica rutas completas; calcula la contribucion obligatoria de cada arista a partir de la suma del subarbol.
+
+\textbf{Ejercicio minimo}
+
+Cada nodo tiene un peso. Para cada arista, imprimir la suma de pesos del lado que no contiene la raiz.
+
+Pista: esa suma es exactamente el valor de subarbol del hijo.

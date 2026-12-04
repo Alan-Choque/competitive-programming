@@ -1,0 +1,72 @@
+\textbf{Que resuelve}
+
+Shortest Path desde una fuente en grafos con pesos \textbf{no negativos}.
+
+\textbf{Complejidad}
+
+Con lista de adyacencia y \texttt{priority\_queue}:
+\[
+O((N+M)\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``costo minimo'', ``tiempo minimo'', ``distancia minima'';
+\item grafo ponderado;
+\item todos los pesos son positivos o cero.
+\end{itemize}
+
+\textbf{Idea}
+
+Mantener la mejor distancia conocida:
+\[
+dist[v] = \min(dist[v], dist[u]+w).
+\]
+
+El heap extrae primero la distancia candidata mas pequena.
+
+Como pueden quedar entradas antiguas en el heap:
+\begin{verbatim}
+if (d != dist[u]) continue;
+\end{verbatim}
+
+\textbf{Versiones importantes}
+
+\textbf{Multi-source Dijkstra}
+
+Insertar varias fuentes con distancia 0.
+
+Util cuando buscamos distancia minima al recurso/terminal/origen mas cercano en un grafo ponderado.
+
+\textbf{Dijkstra hasta un objetivo}
+
+Si solo interesa un destino $t$, podemos terminar cuando $t$ es extraido correctamente del heap.
+
+\textbf{Dijkstra sobre grafo implicito}
+
+No es necesario construir todas las aristas si podemos generar vecinos al sacar un estado.
+
+\textbf{Cuando NO usarlo}
+
+\begin{itemize}
+\item Aristas negativas.
+\item Todos los pesos son 1 $\Rightarrow$ BFS.
+\item Solo 0/1 $\Rightarrow$ 0-1 BFS.
+\end{itemize}
+
+\textbf{Errores comunes}
+
+\begin{itemize}
+\item usar \texttt{int} para distancias grandes;
+\item olvidar entradas viejas del heap;
+\item marcar un nodo ``visitado'' demasiado pronto;
+\item aplicar Dijkstra con pesos negativos.
+\end{itemize}
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item \textbf{2015 A -- Mania de Par}: Dijkstra con una dimension adicional de estado.
+\item \textbf{2016 C -- Containers}: cada configuracion completa es un vertice del grafo implicito.
+\end{itemize}

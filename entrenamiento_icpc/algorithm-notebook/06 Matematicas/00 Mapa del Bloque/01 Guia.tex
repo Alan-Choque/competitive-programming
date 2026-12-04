@@ -1,0 +1,64 @@
+\textbf{Mapa rapido: Matematicas para competencia}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Senal del problema} & \textbf{Tecnica candidata} \\
+\hline
+Divisor comun / coprimos & GCD / Euclides \\
+Periodos que deben coincidir & LCM \\
+Resolver $ax+by=gcd(a,b)$ & Euclides Extendido \\
+Resolver $ax\equiv 1\pmod m$ & Inverso modular \\
+Exponente enorme modulo $m$ & Binary Exponentiation \\
+Muchos primos hasta $N$ & Sieve / SPF \\
+Factorizar muchos numeros pequenos & SPF \\
+Factorizar un solo numero hasta $10^{12}$ aprox. & Trial Division \\
+Factorizar 64 bits grandes & Miller--Rabin + Pollard Rho [avanzado] \\
+Contar divisores / suma de divisores & Factorizacion prima \\
+Congruencias simultaneas & CRT \\
+Binomiales modulo primo & Factoriales + inversos \\
+Binomial con $n$ enorme & Lucas / Kummer segun la pregunta \\
+Paridad de binomiales & Lucas modulo 2 \\
+Coprimalidad dentro de sumas masivas & Mobius / Inclusion--Exclusion \\
+Restricciones XOR / paridad & Gaussian Elimination GF(2) / Linear Basis \\
+Convolucion de dos secuencias & NTT / FFT \\
+Modulo $B-1$ o $B+1$ en base $B$ & Suma de digitos / suma alternada \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿Aparecen divisores, multiplos, coprimos?
+    -> factorizar / gcd / inclusion-exclusion
+
+¿Aparecen periodos?
+    -> gcd/lcm
+
+¿Aparece a^b mod m con b enorme?
+    -> binary exponentiation
+
+¿Muchas combinaciones C(n,k)?
+    -> factoriales + inversos si n < MOD
+    -> Lucas si n >= MOD y MOD primo pequeno
+
+¿Paridad/XOR?
+    -> GF(2), bits, Lucas mod 2
+
+¿Necesitamos multiplicar polinomios o correlacionar desplazamientos?
+    -> NTT/FFT
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2014 I -- RSA: factorizacion + Euclides extendido + inverso modular + modpow.
+\item 2015 L -- Loteria: base lineal sobre GF(2).
+\item 2018 M -- Modificando SAT: Gaussian Elimination sobre GF(2).
+\item 2019 L -- Lanzando Monedas: Lucas modulo 2.
+\item 2020 N -- Numeros Multiplicados: factorizacion de 64 bits.
+\item 2021 C -- Criando Multiplos: divisibilidad usando $B\equiv -1\pmod{B+1}$.
+\item 2024 I -- Ingredients that may Harm You: Inclusion--Exclusion sobre factores primos.
+\item 2023 K -- k pra Mais k pra Menos [avanzado]: NTT / Taylor Shift.
+\end{itemize}

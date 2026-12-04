@@ -1,0 +1,88 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Tenemos un arbol con $N\le 10^5$ vertices. Cada vertice $i$ tiene un
+valor $v_i$.
+
+Para cada vertice $u$, debemos considerar el unico camino desde el
+vertice $1$ hasta $u$ y elegir la mayor cantidad posible de vertices
+cuyos valores formen una secuencia estrictamente creciente.
+
+Se pide esa cantidad para todos los vertices $2,\ldots,N$.
+
+\textbf{Entrada:}
+
+Se da $N$, luego $N-1$ aristas mediante los valores $p_2,\ldots,p_N$,
+donde existe una arista entre $i$ y $p_i$, y finalmente los valores
+$v_1,\ldots,v_N$.
+
+\textbf{Salida:}
+
+Para cada vertice $2,\ldots,N$, la longitud de la LIS sobre el camino
+$1\rightarrow u$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5
+1 1 3 3
+5 7 7 6 8
+
+Salida:
+2 2 2 3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Como el grafo es un arbol, para cada vertice existe un unico camino
+desde la raiz.
+
+Por tanto, el problema es calcular la LIS de la secuencia de valores
+sobre cada camino raiz--vertice.
+
+La dificultad es compartir informacion entre caminos sin recomputar una
+LIS completa para cada nodo.
+
+\textbf{Tecnica:}
+
+DFS + paciencia de LIS con rollback.
+
+Durante un DFS desde la raiz mantenemos el vector
+
+\[
+tails[k] = \text{menor valor posible del ultimo elemento de una
+subsecuencia creciente de longitud } k+1.
+\]
+
+Al entrar a un vertice con valor $x$:
+
+\begin{itemize}
+    \item encontramos con \texttt{lower\_bound} la primera posicion
+    $p$ tal que $tails[p]\ge x$;
+    \item reemplazamos esa posicion por $x$, o agregamos $x$ si no existe;
+    \item el tamano actual de \texttt{tails} es la respuesta del vertice.
+\end{itemize}
+
+Antes de volver del DFS restauramos exactamente el cambio realizado.
+De esta forma cada rama ve solamente los valores de su propio camino
+desde la raiz.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Para cada nodo se pregunta algo sobre el camino raiz--nodo.
+    \item El grafo es un arbol, por lo que ese camino es unico.
+    \item La propiedad sobre el camino es una LIS/LDS.
+    \item Una estructura global puede mantenerse al entrar y revertirse al salir del DFS.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N\log N)$ tiempo y $O(N)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+DFS con rollback, LIS sobre caminos de arbol y estructuras persistentes
+sobre recorridos raiz--vertice.

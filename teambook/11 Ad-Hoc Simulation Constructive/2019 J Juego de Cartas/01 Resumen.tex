@@ -1,0 +1,252 @@
+\textbf{Rating estimado:} 1300
+
+\textbf{Enunciado resumido:}
+
+Hay:
+
+\[
+2\le N\le13
+\]
+
+jugadores sentados en circulo.
+
+Cada jugador recibe cuatro cartas normales.
+
+Los valores normales siguen el orden:
+
+\[
+\texttt{A23456789DQJK}
+\]
+
+de menor a mayor.
+
+Ademas existe un unico comodin.
+
+El jugador $K$ recibe inicialmente el comodin y empieza el juego.
+
+En cada turno, el jugador actual pasa exactamente una carta al jugador
+de su derecha. Ese jugador sera el siguiente en jugar.
+
+Un jugador gana si tiene exactamente cuatro cartas y las cuatro tienen
+el mismo valor.
+
+El juego termina en cuanto exista al menos un jugador ganador. Si hay
+varios, gana el de menor indice.
+
+\textbf{Regla determinista para elegir la carta:}
+
+\begin{itemize}
+    \item El comodin no puede pasarse inmediatamente despues de haberlo
+    recibido.
+    \item Siempre que sea legal, el jugador pasa el comodin.
+    \item Si no puede o no posee el comodin, pasa una carta normal de la
+    frecuencia minima en su mano.
+    \item Si hay empate, pasa la carta de menor valor segun:
+    \[
+    \texttt{A23456789DQJK}.
+    \]
+\end{itemize}
+
+Debemos determinar quien gana.
+
+\textbf{Que se pide realmente:}
+
+No hay decisiones que optimizar.
+
+Las reglas determinan completamente la siguiente accion a partir del
+estado actual.
+
+Por tanto el problema es una:
+
+\[
+\boxed{\text{maquina de estados determinista}}
+\]
+
+y la dificultad esta en representar exactamente el estado minimo
+necesario.
+
+\textbf{Estado minimo:}
+
+Para cada jugador guardamos:
+
+\[
+cnt[i][v]
+\]
+
+= cantidad de cartas normales del valor $v$.
+
+El comodin es unico, asi que no necesitamos guardarlo dentro de cada
+mano. Basta almacenar:
+
+\[
+jokerOwner
+\]
+
+= jugador que lo tiene actualmente.
+
+Tambien necesitamos un booleano:
+
+\[
+blocked
+\]
+
+que indica si el propietario actual acaba de recibir el comodin y, por
+tanto, no puede pasarlo en su siguiente turno.
+
+Finalmente:
+
+\[
+current
+\]
+
+es el jugador cuyo turno corresponde.
+
+\textbf{Detalle clave del comodin:}
+
+Cuando un jugador recibe el comodin:
+
+\[
+blocked=true.
+\]
+
+En su siguiente turno no puede pasarlo, asi que debe pasar una carta
+normal y luego:
+
+\[
+blocked=false.
+\]
+
+La proxima vez que ese mismo jugador tenga turno, si todavia conserva el
+comodin, ahora si esta obligado a pasarlo.
+
+Cuando lo pasa al siguiente jugador:
+
+\[
+jokerOwner=next,
+\qquad
+blocked=true.
+\]
+
+Este unico booleano evita tener que recordar toda la historia.
+
+\textbf{Como elegir una carta normal:}
+
+Entre los valores con frecuencia positiva buscamos:
+
+\[
+\min cnt[current][v].
+\]
+
+Si varios tienen la misma frecuencia, elegimos el primero en el orden:
+
+\[
+\texttt{A23456789DQJK}.
+\]
+
+Entonces:
+
+\[
+cnt[current][v]--,
+\]
+
+\[
+cnt[next][v]++.
+\]
+
+\textbf{Comprobar ganador:}
+
+Hay que comprobar si ya existe un ganador \textbf{antes del primer
+movimiento}.
+
+Despues de cada carta transferida volvemos a comprobar.
+
+Un jugador es ganador si:
+
+\begin{itemize}
+    \item tiene exactamente cuatro cartas totales;
+    \item no esta cargando una quinta carta por el turno;
+    \item las cuatro cartas normales tienen el mismo valor.
+\end{itemize}
+
+Como revisamos jugadores desde el indice $1$ hasta $N$, si varios estan
+ganando devolvemos automaticamente el menor indice.
+
+\textbf{Tecnica principal:}
+
+Simulacion determinista / maquina de estados.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Todas las acciones estan completamente especificadas.
+    \item No se pide maximizar ni contar posibilidades.
+    \item Existe una regla de excepcion que depende solamente de lo que
+    ocurrio en el turno anterior.
+    \item En estos casos conviene buscar el \textbf{estado minimo} que
+    hace que la siguiente accion sea unica.
+\end{itemize}
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Varios procesos se pasan un token circularmente.
+
+El token no puede reenviarse inmediatamente despues de recibirlo y,
+cuando no se envia el token, el proceso transmite el tipo de mensaje que
+menos posee.
+
+Queremos conocer que proceso llega primero a una configuracion objetivo.
+
+La solucion vuelve a ser una simulacion con:
+
+\[
+propietario\ del\ token
++
+flag\ de\ bloqueo
++
+conteos.
+\]
+
+\textbf{Trampa comun:}
+
+Confundir la carta normal \texttt{J} con el comodin.
+
+Son objetos distintos.
+
+Otra trampa es interpretar ``no puede pasarse justo despues de haberlo
+recibido'' como una prohibicion permanente durante toda una vuelta. Solo
+bloquea el \textbf{primer turno} del nuevo propietario.
+
+Tambien es facil olvidar comprobar si ya existe un ganador antes del
+primer movimiento.
+
+\textbf{Complejidad:}
+
+Cada turno inspecciona como maximo:
+
+\[
+13
+\]
+
+valores de cartas y hasta:
+
+\[
+N\le13
+\]
+
+jugadores para comprobar victoria.
+
+Por tanto el costo por turno es constante para los limites del problema.
+
+\textbf{Que debo aprender:}
+
+En simulaciones con muchas reglas verbales, no codificar directamente
+cada frase.
+
+Primero identifica que informacion del pasado afecta realmente al
+futuro.
+
+Aqui toda la historia del comodin se resume en:
+
+\[
+(jokerOwner,\ blocked).
+\]

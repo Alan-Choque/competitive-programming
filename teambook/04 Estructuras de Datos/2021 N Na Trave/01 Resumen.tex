@@ -1,0 +1,112 @@
+\textbf{Rating estimado:} 1700
+
+\textbf{Enunciado resumido:}
+
+Hay $Y\le3\cdot10^5$ anos.
+
+En el ano $y$, las primeras $x_y$ posiciones se clasificaron.
+
+Para cada excompetidor conocemos:
+
+\begin{itemize}
+    \item $a_i$: su ultimo ano de competencia;
+    \item $p_i$: su posicion en ese ano;
+    \item $f_i$: cuantos anos posteriores siguio observando resultados.
+\end{itemize}
+
+Si en su ultimo ano ya se clasifico, nunca se considera desafortunado.
+
+Si no se clasifico, queremos contar cuantos anos entre
+
+\[
+a_i+1,\ldots,a_i+f_i
+\]
+
+tuvieron
+
+\[
+x_y\ge p_i.
+\]
+
+\textbf{Patron escondido:}
+
+Cada persona pide una consulta bidimensional:
+
+\begin{itemize}
+    \item el ano debe pertenecer a un intervalo;
+    \item el valor $x_y$ debe ser al menos un umbral $p_i$.
+\end{itemize}
+
+Eso es un problema offline de ``rango + threshold''.
+
+\textbf{Tecnica:}
+
+Sweep line por valor + Fenwick Tree sobre anos.
+
+Creamos los anos como puntos:
+
+\[
+(x_y,\ y).
+\]
+
+Los ordenamos por $x_y$ de mayor a menor.
+
+Tambien ordenamos las consultas de competidores por $p_i$ de mayor a
+menor.
+
+Mientras procesamos una consulta con umbral $p$ activamos en el Fenwick
+todos los anos que cumplen
+
+\[
+x_y\ge p.
+\]
+
+Entonces una consulta de rango sobre el Fenwick devuelve cuantos anos
+validos existen entre:
+
+\[
+[a_i+1,\ a_i+f_i].
+\]
+
+Antes de crear la consulta verificamos el ultimo ano:
+
+\[
+p_i\le x_{a_i}
+\]
+
+significa que el competidor se clasifico y su respuesta es
+directamente $0$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Muchas consultas preguntan ``cuantos valores de un intervalo son $\ge K$''.
+    \item No hay actualizaciones reales sobre el arreglo.
+    \item Las consultas pueden reordenarse offline.
+    \item Ordenar elementos y consultas por el umbral convierte la condicion de valor en activaciones.
+    \item Luego solo queda contar posiciones activas en un rango con Fenwick.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Ordenamientos:
+
+\[
+O((Y+N)\log(Y+N)).
+\]
+
+Fenwick:
+
+\[
+O((Y+N)\log Y).
+\]
+
+Memoria:
+
+\[
+O(Y+N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Offline range counting, 2D dominance y Fenwick sweep line.

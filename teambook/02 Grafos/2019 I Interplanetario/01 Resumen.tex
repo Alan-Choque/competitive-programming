@@ -1,0 +1,63 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Tenemos un grafo no dirigido de $N\le 400$ planetas con aristas ponderadas. Cada planeta tiene una temperatura.
+Cada consulta pide la distancia minima de $A$ a $B$, pero los vertices \emph{intermedios} del camino solo pueden tener una de las $K$ temperaturas distintas mas frias ($T=0$) o una de las $K$ mas calientes ($T=1$).
+Los extremos $A$ y $B$ no estan restringidos.
+
+\textbf{Entrada:}
+
+$N\le400$, las temperaturas, las rutas ponderadas y hasta $10^5$ consultas $(A,B,K,T)$.
+
+\textbf{Salida:}
+
+Para cada consulta, la menor distancia posible o $-1$ si no existe ruta valida.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+6 5
+5 10 20 10 10 8
+1 2 5
+2 3 5
+3 4 5
+4 5 5
+5 6 5
+...
+
+Para K=2 temperaturas mas calientes,
+la distancia de 1 a 6 es 25.
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Floyd-Warshall agrega vertices intermedios uno por uno. Esa es exactamente la restriccion de las consultas: conforme habilitamos mas niveles de temperatura, aparecen mas vertices que pueden ser usados como intermediarios.
+
+Por tanto, procesamos las consultas offline en el mismo orden en que Floyd habilita los vertices.
+
+\textbf{Tecnica:}
+
+Offline Floyd-Warshall dos veces.
+
+\begin{enumerate}
+    \item Ordenamos las temperaturas distintas de menor a mayor y agrupamos todos los planetas con la misma temperatura.
+    \item Ordenamos las consultas frias por $K$.
+    \item Antes de responder una consulta con valor $K$, incorporamos como intermediarios todos los vertices pertenecientes a las primeras $K$ temperaturas distintas y ejecutamos las relajaciones de Floyd para esos vertices.
+    \item Repetimos desde cero en orden descendente para las consultas de temperaturas calientes.
+\end{enumerate}
+
+Agrupar temperaturas iguales es importante: ``las $K$ mas frias'' se refiere a $K$ valores de temperatura distintos, no a $K$ planetas.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item $N$ alrededor de 400 y muchas consultas de caminos minimos.
+    \item Las consultas restringen que vertices pueden aparecer como intermediarios.
+    \item Las restricciones forman prefijos de algun orden (temperatura, nivel, tiempo, costo, etc.).
+    \item Floyd puede procesarse incrementalmente y las consultas pueden ordenarse offline.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N^3 + Q\log Q)$ por cada direccion de temperatura; en total sigue siendo $O(N^3+Q\log Q)$ asintoticamente, con dos pasadas de Floyd.

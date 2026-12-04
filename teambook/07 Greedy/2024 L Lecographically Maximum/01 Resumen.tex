@@ -1,0 +1,140 @@
+\textbf{Rating estimado:} 900
+
+\textbf{Enunciado resumido:}
+
+Tenemos una lista:
+
+\[
+a_1,a_2,\ldots,a_N,
+\qquad
+N\le10^5,
+\]
+
+con:
+
+\[
+0\le a_i\le10^9.
+\]
+
+Una operacion permite elegir:
+
+\[
+i,j,k
+\]
+
+e intercambiar solamente el bit $k$ de $a_i$ con el bit $k$ de $a_j$.
+
+Podemos hacer cualquier cantidad de operaciones.
+
+Debemos obtener la lista lexicograficamente maxima posible.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4
+8 4 2 1
+
+Salida:
+15 0 0 0
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Las operaciones sobre bits diferentes son completamente independientes.
+
+Fijemos un bit $k$.
+
+Una operacion solo intercambia dos valores:
+
+\[
+0\leftrightarrow1
+\]
+
+en ese bit entre posiciones.
+
+Por tanto, lo unico que permanece invariante es la cantidad total de
+unos en ese bit.
+
+Sea:
+
+\[
+cnt_k=
+\#\{i:\text{el bit }k\text{ de }a_i\text{ es }1\}.
+\]
+
+Como podemos intercambiar bits entre cualquier par de posiciones,
+podemos colocar esos $cnt_k$ unos en \textbf{cualquier} conjunto de
+$cnt_k$ posiciones.
+
+\textbf{Tecnica:}
+
+Greedy independiente por bit.
+
+Para maximizar lexicograficamente la lista, todo recurso disponible debe
+ir lo mas a la izquierda posible.
+
+Por tanto, para cada bit $k$:
+
+\begin{itemize}
+    \item contamos cuantos unos existen;
+    \item colocamos ese bit en:
+    \[
+    a'_1,a'_2,\ldots,a'_{cnt_k};
+    \]
+    \item las demas posiciones reciben $0$ en ese bit.
+\end{itemize}
+
+Eso maximiza primero $a'_1$.
+
+Una vez maximizado $a'_1$, los unos restantes de cada bit se colocan lo
+mas a la izquierda posible, maximizando $a'_2$, y asi sucesivamente.
+
+No hay conflicto entre bits porque cada bit puede intercambiarse
+independientemente.
+
+\textbf{Ejemplo:}
+
+Para:
+
+\[
+[12,15,1,20]
+\]
+
+los conteos de bits hacen que la salida sea:
+
+\[
+[31,13,4,0].
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item La operacion actua sobre un bit de forma independiente.
+    \item Los bits pueden moverse libremente entre posiciones.
+    \item Buscar primero que magnitudes se conservan: aqui, la cantidad de
+    unos por bit.
+    \item Lexicograficamente maximo $\rightarrow$ mover cada recurso
+    disponible a las primeras posiciones.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Hay como maximo unos $31$ bits relevantes.
+
+Tiempo:
+
+\[
+O(31N).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Greedy por bits, invariantes de operaciones y construccion
+lexicograficamente maxima con recursos independientes.

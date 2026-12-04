@@ -1,0 +1,132 @@
+\textbf{Rating estimado:} 900
+
+\textbf{Enunciado resumido:}
+
+Se da:
+
+\begin{itemize}
+    \item una mensaje cifrada $C$;
+    \item una palabra conocida \emph{crib} $P$.
+\end{itemize}
+
+La maquina Enigma tenia una propiedad importante: una letra nunca era
+cifrada como ella misma.
+
+Por tanto, si colocamos el crib comenzando en una posicion $i$, esa
+alineacion solo puede ser valida si:
+
+\[
+C[i+j]\ne P[j]
+\]
+
+para todo $j$ del crib.
+
+Debemos contar cuantas posiciones iniciales cumplen esa condicion.
+
+La mensaje tiene longitud como maximo $10^4$.
+
+\textbf{Entrada:}
+
+Dos strings de letras mayusculas:
+
+\begin{itemize}
+    \item mensaje cifrada $C$;
+    \item crib $P$, con $|P|\le|C|$.
+\end{itemize}
+
+\textbf{Salida:}
+
+Cantidad de alineaciones posibles.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+FDMLCRDMRALF
+ARMADA
+
+Salida:
+2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+No necesitamos descifrar la mensaje ni modelar la maquina Enigma.
+
+La unica informacion util del enunciado es:
+
+\[
+\text{una letra nunca se transforma en ella misma}.
+\]
+
+Entonces una alineacion queda descartada apenas encontramos una posicion
+donde coinciden los caracteres:
+
+\[
+C[i+j]=P[j].
+\]
+
+\textbf{Tecnica:}
+
+Sliding alignment / brute force acotado.
+
+Probamos todos los posibles inicios:
+
+\[
+0\le i\le |C|-|P|.
+\]
+
+Para cada uno recorremos el crib hasta:
+
+\begin{itemize}
+    \item encontrar una coincidencia, en cuyo caso descartamos la
+    alineacion inmediatamente; o
+    \item terminar el crib sin coincidencias, en cuyo caso contamos una
+    posicion valida.
+\end{itemize}
+
+El peor caso hace:
+
+\[
+(|C|-|P|+1)|P|
+\]
+
+comparaciones.
+
+Para $|C|\le10^4$, este producto alcanza como maximo aproximadamente
+
+\[
+2.5\cdot10^7,
+\]
+
+que entra comodamente.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una historia compleja aporta una unica propiedad simple.
+    \item Se prueba un patron en todas las alineaciones posibles.
+    \item Una alineacion se invalida con una sola coincidencia.
+    \item Antes de buscar KMP/Hashing, revisar si las restricciones
+    permiten comparar directamente.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O((|C|-|P|+1)|P|)
+\]
+
+tiempo y
+
+\[
+O(1)
+\]
+
+memoria adicional.
+
+\textbf{Nota para el teambook:}
+
+Historicamente este problema se clasifica como \emph{ad-hoc}; lo
+guardamos en Strings porque su patron competitivo es una alineacion de
+dos cadenas y sirve como recordatorio de no sobredimensionar la tecnica.

@@ -1,0 +1,44 @@
+\textbf{Teorema Max-Flow Min-Cut}
+
+El valor del flujo maximo de $S$ a $T$ es igual a la capacidad minima de un corte que separa $S$ de $T$.
+
+Un corte divide los vertices en:
+\[
+A\cup B=V,\quad S\in A,\quad T\in B.
+\]
+
+Su capacidad es la suma de capacidades de aristas dirigidas de $A$ hacia $B$.
+
+\textbf{Por que importa}
+
+Muchos problemas que parecen de ``eliminar lo minimo para desconectar'' son en realidad Min Cut.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item destruir aristas/recursos con costo minimo para separar dos zonas;
+\item elegir entre dos estados con penalidades de separacion;
+\item vertex cover bipartito;
+\item closure problems;
+\item algunas optimizaciones booleanas/submodulares.
+\end{itemize}
+
+\textbf{Recuperar el corte despues de Dinic}
+
+Despues del max flow:
+\begin{itemize}
+\item ejecutar BFS/DFS desde $S$ usando solo aristas residuales con capacidad positiva;
+\item los vertices alcanzables forman el lado $A$;
+\item los no alcanzables forman $B$.
+\end{itemize}
+
+La plantilla Dinic de este notebook ya incluye:
+\begin{verbatim}
+minCutSide(s)
+\end{verbatim}
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 G -- Gasolina} usa Max Flow como check de factibilidad.
+
+El problema \textbf{2021 J -- Jogo Duro} era una aplicacion mucho mas avanzada de Min-Cut multi-label, pero fue eliminado del teambook principal por dificultad. Se conserva como ejemplo de hasta donde puede llegar la tecnica, no como plantilla a memorizar.

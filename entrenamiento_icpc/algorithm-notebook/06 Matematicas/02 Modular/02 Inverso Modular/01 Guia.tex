@@ -1,0 +1,62 @@
+\textbf{Que es}
+
+El inverso de $a$ modulo $m$ es un numero $a^{-1}$ tal que:
+\[
+a\cdot a^{-1}\equiv1\pmod m.
+\]
+
+Existe si y solo si:
+\[
+gcd(a,m)=1.
+\]
+
+\textbf{Metodo 1: Euclides Extendido}
+
+Funciona para cualquier modulo cuando son coprimos.
+
+\textbf{Metodo 2: Fermat}
+
+Si $MOD$ es primo y:
+\[
+a\not\equiv0\pmod{MOD},
+\]
+entonces:
+\[
+a^{-1}\equiv a^{MOD-2}\pmod{MOD}.
+\]
+
+Usar binary exponentiation.
+
+\textbf{Cuando aparece}
+
+\begin{itemize}
+\item dividir bajo modulo;
+\item probabilidades modulo primo;
+\item combinatoria:
+\[
+\binom nk=\frac{n!}{k!(n-k)!};
+\]
+\item normalizar una fraccion modular.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 B -- Brincando piedras} calcula una probabilidad modular:
+\[
+\frac{win}{total}
+\equiv win\cdot total^{-1}\pmod{10^9+7}.
+\]
+
+\textbf{Error comun}
+
+No existe ``division entera'' bajo modulo.
+
+Nunca hacer:
+\begin{verbatim}
+a / b % MOD
+\end{verbatim}
+
+cuando matematicamente queremos:
+\[
+a\cdot b^{-1}\pmod{MOD}.
+\]

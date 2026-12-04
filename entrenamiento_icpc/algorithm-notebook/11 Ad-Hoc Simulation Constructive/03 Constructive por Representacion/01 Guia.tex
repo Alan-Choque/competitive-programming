@@ -1,0 +1,52 @@
+\textbf{Que es}
+
+En problemas constructive no buscamos necesariamente minimo/maximo.
+
+Debemos producir \textbf{alguna} estructura que cumpla las reglas.
+
+Una estrategia poderosa es encontrar una representacion matematica del objetivo.
+
+\textbf{Ejemplos de representaciones}
+
+\begin{itemize}
+\item suma de potencias de dos;
+\item descomposicion Fibonacci;
+\item factorizacion prima;
+\item bloques de longitudes especiales;
+\item representacion por bits.
+\end{itemize}
+
+Luego cada termino de la representacion se convierte en un bloque de la construccion.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``imprima cualquier respuesta valida'';
+\item el tamaño objetivo es enorme;
+\item las operaciones permitidas multiplican/suman longitudes de forma estructurada;
+\item aparece Fibonacci, potencias, divisores, etc.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2021 G -- Garantindo o Treino}.
+
+El problema se resuelve mediante una construccion basada en estructura Fibonacci. La leccion reusable es buscar una representacion del numero objetivo y convertir cada parte en bloques de la respuesta.
+
+\textbf{Ejemplo generico: Zeckendorf}
+
+Todo entero positivo puede escribirse como suma de numeros Fibonacci no consecutivos.
+
+Un greedy tomando el Fibonacci mas grande que no exceda al resto produce una descomposicion valida.
+
+\textbf{No confundir}
+
+La descomposicion matematica puede ser greedy, pero el objetivo principal del problema es construir una respuesta, no optimizar un valor.
+
+\textbf{Regla mental}
+
+Si el tamaño de la respuesta parece seguir una recurrencia:
+\[
+F_n=F_{n-1}+F_{n-2},
+\]
+buscar si podemos invertir esa recurrencia para construir.

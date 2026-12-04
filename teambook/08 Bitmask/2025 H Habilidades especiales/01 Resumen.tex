@@ -1,0 +1,209 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Hay:
+
+\[
+N\le10^5
+\]
+
+alumnos y:
+
+\[
+K\le20
+\]
+
+habilidades posibles.
+
+Cada alumno domina un subconjunto de esas habilidades, representado por
+una cadena binaria de longitud $K$.
+
+Una equipo esta formado por exactamente tres alumnos distintos.
+
+Las habilidades de la equipo son la union de las habilidades de sus
+tres integrantes, es decir, el OR de sus tres mascaras.
+
+Para cada uno de:
+
+\[
+M\le5\cdot10^4
+\]
+
+subconjuntos especiales $E$, debemos contar cuantas equipos de tres
+alumnos tienen union \textbf{exactamente} igual a $E$.
+
+\textbf{Ejemplo:}
+
+Si tres estudiantes tienen:
+
+\[
+010,\quad100,\quad010,
+\]
+
+su union es:
+
+\[
+110.
+\]
+
+\textbf{Patron escondido:}
+
+Representamos las habilidades de cada estudiante mediante una mascara
+de $K$ bits.
+
+Queremos contar triples:
+
+\[
+a,b,c
+\]
+
+tales que:
+
+\[
+mask_a\;|\;mask_b\;|\;mask_c=E.
+\]
+
+Contar directamente para cada $E$ seria demasiado caro.
+
+La transformacion clave es contar primero triples cuyo OR esta
+\textbf{contenido} en una mascara.
+
+\textbf{Paso 1: frecuencias exactas.}
+
+Definimos:
+
+\[
+freq[S]
+=
+\#\text{alumnos cuya mascara es exactamente }S.
+\]
+
+\textbf{Paso 2: SOS DP / Zeta Transform.}
+
+Calculamos:
+
+\[
+sub[S]
+=
+\sum_{T\subseteq S}freq[T].
+\]
+
+Entonces:
+
+\[
+sub[S]
+\]
+
+es la cantidad de alumnos que no poseen ninguna habilidad fuera de
+$S$.
+
+\textbf{Paso 3: triples cuyo OR esta contenido en S.}
+
+Una equipo tiene OR contenido en $S$ si y solo si sus tres integrantes
+pertenecen a esos $sub[S]$ alumnos.
+
+Por tanto:
+
+\[
+contained[S]
+=
+\binom{sub[S]}3.
+\]
+
+\textbf{Paso 4: obtener OR exactamente igual a S.}
+
+Si:
+
+\[
+exact[T]
+\]
+
+es la cantidad de equipos cuyo OR es exactamente $T$, entonces:
+
+\[
+contained[S]
+=
+\sum_{T\subseteq S} exact[T].
+\]
+
+Es decir, \texttt{contained} es la Zeta Transform de \texttt{exact}.
+
+Para recuperar \texttt{exact}, aplicamos la transformada inversa:
+\textbf{Mobius inversion}.
+
+En forma in-place:
+
+\[
+\text{para cada bit }b:
+\]
+
+\[
+\text{para cada }S\text{ que contiene }b:
+\qquad
+exact[S]
+\mathrel{-}=
+exact[S\setminus\{b\}].
+\]
+
+Al terminar, cada consulta se responde directamente con:
+
+\[
+exact[E].
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item $K\le20$ y cada objeto es un subconjunto.
+    \item La combinacion de varios objetos usa OR/uniones.
+    \item Hay muchas consultas para mascaras diferentes.
+    \item ``Cuantos objetos tienen mask subconjunto de S''
+    $\rightarrow$ SOS DP.
+    \item ``OR exactamente S'' puede obtenerse a partir de
+    ``OR contenido en S'' usando inversion de Mobius.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea:
+
+\[
+U=2^K.
+\]
+
+La Zeta Transform y su inversa cuestan:
+
+\[
+O(K2^K).
+\]
+
+Lectura de alumnos y consultas:
+
+\[
+O(N+M).
+\]
+
+Cada consulta despues del precalculo:
+
+\[
+O(1).
+\]
+
+Memoria:
+
+\[
+O(2^K).
+\]
+
+\textbf{Que debo aprender:}
+
+Este es uno de los patrones mas importantes de SOS DP:
+
+\[
+\text{OR exacto}
+\longrightarrow
+\text{contar primero OR contenido}
+\longrightarrow
+\text{Mobius inversion}.
+\]

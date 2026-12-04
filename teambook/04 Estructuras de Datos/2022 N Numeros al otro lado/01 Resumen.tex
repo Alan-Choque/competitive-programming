@@ -1,0 +1,156 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N\le10^5$ cartas en una fila.
+
+La carta $i$ tiene:
+
+\begin{itemize}
+    \item valor frontal $A_i$;
+    \item valor trasero $B_i$.
+\end{itemize}
+
+Primero debemos recoger exactamente $K$ cartas. En cada paso solo
+podemos tomar la carta mas a la izquierda o la mas a la derecha de las
+que quedan sobre la mesa.
+
+Despues elegimos exactamente $L$ de las $K$ cartas recogidas y las
+volteamos.
+
+La puntuacion es:
+
+\[
+\sum A_i
++
+\sum_{\text{$L$ cartas volteadas}} B_i.
+\]
+
+Maximizar la puntuacion.
+
+\textbf{Entrada:}
+
+\[
+1\le L\le K\le N\le10^5,
+\]
+
+los arreglos $A$, $B$ y los valores $K,L$.
+
+\textbf{Salida:}
+
+Puntuacion maxima posible.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5
+9 7 2 2 9
+5 2 2 3 1
+2 1
+
+Salida:
+23
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Tomar $K$ cartas solamente desde los extremos tiene una estructura muy
+rigida.
+
+Si tomamos $x$ cartas desde la izquierda, necesariamente tomamos
+
+\[
+K-x
+\]
+
+desde la derecha.
+
+Por tanto solo existen:
+
+\[
+K+1
+\]
+
+conjuntos posibles.
+
+Para un conjunto fijo de $K$ cartas, la mejor eleccion de las $L$
+cartas a voltear es simplemente tomar los $L$ mayores valores $B$ del
+conjunto.
+
+Entonces debemos recorrer los $K+1$ conjuntos y mantener dinamicamente:
+
+\begin{itemize}
+    \item la suma de los valores $A$ seleccionados;
+    \item la suma de los $L$ mayores valores $B$ seleccionados.
+\end{itemize}
+
+\textbf{Tecnica:}
+
+Sliding Window conceptual + dos multisets.
+
+Mantenemos:
+
+\begin{itemize}
+    \item \texttt{high}: exactamente los $L$ mayores valores $B$;
+    \item \texttt{low}: el resto;
+    \item \texttt{sumHigh}: suma de los elementos de \texttt{high}.
+\end{itemize}
+
+La invariante es:
+
+\[
+|high|=L
+\]
+
+y todo elemento de \texttt{high} es mayor o igual que cualquier
+elemento de \texttt{low}.
+
+Para pasar de escoger $x$ cartas de la izquierda a escoger $x+1$:
+
+\begin{itemize}
+    \item removemos una carta del extremo derecho seleccionado;
+    \item agregamos la siguiente carta del extremo izquierdo.
+\end{itemize}
+
+Cada insercion/eliminacion reajusta los dos multisets moviendo elementos
+entre ellos hasta restaurar la invariante.
+
+Para cada estado:
+
+\[
+score=
+sumA+sumHigh.
+\]
+
+Tomamos el maximo sobre los $K+1$ estados.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se eligen elementos solamente desde los dos extremos.
+    \item Elegir exactamente $K$ reduce las posibilidades a ``$x$ de la
+    izquierda y $K-x$ de la derecha''.
+    \item Entre los elegidos hay que mantener los mejores $L$ valores.
+    \item El conjunto cambia por una insercion y una eliminacion.
+    \item Mantener suma de Top-$L$ dinamico $\rightarrow$ dos multisets.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Hay $K+1$ estados y cada transicion hace una insercion y una eliminacion:
+
+\[
+O(K\log K).
+\]
+
+Memoria:
+
+\[
+O(K).
+\]
+
+\textbf{Problemas relacionados:}
+
+Top-$K$ dinamico, dos multisets, median maintenance y selecciones desde
+los extremos.

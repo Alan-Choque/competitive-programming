@@ -1,0 +1,75 @@
+\textbf{Patron potente}
+
+Contar subarrays con:
+\[
+\text{exactamente }K
+\]
+puede ser dificil de mantener directamente.
+
+Si podemos contar:
+\[
+atMost(K),
+\]
+entonces:
+\[
+exactly(K)
+=
+atMost(K)-atMost(K-1).
+\]
+
+\textbf{Ejemplo}
+
+Exactamente $K$ valores distintos:
+\[
+exactlyDistinct(K)
+=
+atMostDistinct(K)
+-
+atMostDistinct(K-1).
+\]
+
+\textbf{Por que funciona}
+
+El conjunto:
+\[
+\{\text{subarrays con }\le K\}
+\]
+contiene:
+\[
+\{\text{subarrays con }\le K-1\}.
+\]
+
+La diferencia son exactamente los que tienen $K$.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item exactamente K distintos;
+\item exactamente K elementos ``malos'';
+\item exactamente K unos;
+\item existe una version facil ``a lo sumo K''.
+\end{itemize}
+
+\textbf{Generalizacion}
+
+Tambien:
+\[
+exactly(K)
+=
+atLeast(K)-atLeast(K+1)
+\]
+si esa funcion es mas facil.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal que use esta resta de ventanas directamente.
+
+Se incluye porque es uno de los patrones mas reutilizables de sliding window.
+
+\textbf{Regla mental}
+
+``Exactamente K'':
+antes de construir una estructura complicada, preguntar:
+\begin{quote}
+¿puedo calcular ``a lo sumo K''?
+\end{quote}

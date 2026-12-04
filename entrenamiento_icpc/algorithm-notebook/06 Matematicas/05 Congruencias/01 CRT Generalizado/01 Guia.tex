@@ -1,0 +1,66 @@
+\textbf{Chinese Remainder Theorem}
+
+Queremos satisfacer:
+\[
+x\equiv r_1\pmod{m_1},
+\]
+\[
+x\equiv r_2\pmod{m_2}.
+\]
+
+\textbf{Caso coprimo}
+
+Si:
+\[
+gcd(m_1,m_2)=1,
+\]
+siempre existe una unica solucion modulo:
+\[
+m_1m_2.
+\]
+
+\textbf{Caso generalizado}
+
+Sea:
+\[
+g=gcd(m_1,m_2).
+\]
+
+Existe solucion si y solo si:
+\[
+r_2-r_1\equiv0\pmod g.
+\]
+
+Si existe, la solucion es unica modulo:
+\[
+lcm(m_1,m_2).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item varias periodicidades deben cumplirse simultaneamente;
+\item cada componente produce una congruencia para una misma variable global;
+\item relojes/ciclos/fases.
+\end{itemize}
+
+\textbf{Overflow}
+
+Los modulos combinados pueden crecer muy rapido.
+
+Usar:
+\[
+\texttt{\_\_int128}
+\]
+para productos intermedios y, si el problema permite detenerse al superar un limite, hacerlo.
+
+\textbf{Referencia Maratona}
+
+\textbf{2025 B -- Baralho Alho} (eliminado del principal por dificultad) producia una congruencia por ciclo de la permutacion y luego combinaba todas mediante CRT generalizado.
+
+Aunque el problema completo no quede en el teambook principal, CRT si merece una plantilla generica.
+
+\textbf{Regla mental}
+
+``Una misma cantidad $k$ debe tener ciertos residuos modulo distintos periodos''
+$\Rightarrow$ CRT.

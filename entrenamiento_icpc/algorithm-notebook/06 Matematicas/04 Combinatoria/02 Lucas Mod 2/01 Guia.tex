@@ -1,0 +1,69 @@
+\textbf{Lucas modulo 2}
+
+Una propiedad extremadamente util:
+
+\[
+\binom nk
+\text{ es impar}
+\iff
+k\text{ es submask de }n.
+\]
+
+Equivalente:
+\[
+(k\ \&\ \sim n)=0.
+\]
+
+\textbf{Por que}
+
+Lucas dice que modulo 2:
+\[
+\binom nk
+\equiv
+\prod_i
+\binom{n_i}{k_i}
+\pmod2,
+\]
+donde $n_i,k_i$ son bits.
+
+Cada factor vale 1 solo si:
+\[
+k_i\le n_i.
+\]
+
+\textbf{Cantidad de binomiales impares en la fila n}
+
+Cada bit 1 de $n$ puede elegirse o no en $k$.
+
+Si:
+\[
+b=popcount(n),
+\]
+hay:
+\[
+2^b
+\]
+valores de $k$ con binomial impar.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item paridad de $\binom nk$;
+\item triangulo de Pascal modulo 2;
+\item $n$ enorme;
+\item submasks.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2019 L -- Lanzando Monedas}.
+
+La respuesta termina siendo la cantidad de coeficientes impares en la fila $N$ de Pascal:
+\[
+2^{popcount(N)}.
+\]
+
+\textbf{Regla mental}
+
+Binomial + solo importa par/impar
+$\Rightarrow$ mirar representacion binaria antes de hacer DP/combinatoria pesada.

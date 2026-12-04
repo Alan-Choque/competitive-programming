@@ -1,0 +1,74 @@
+\textbf{Que resuelve}
+
+Li Chao Tree mantiene rectas:
+
+\[
+y=mx+b
+\]
+
+y responde minimo/maximo en un valor $x$.
+
+A diferencia del CHT monotono, no necesitamos que:
+
+\begin{itemize}
+\item las pendientes lleguen ordenadas;
+\item las consultas $x$ lleguen ordenadas.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Si el dominio de $x$ es:
+
+\[
+[L,R],
+\]
+
+cada insercion/query cuesta:
+
+\[
+O(\log(R-L)).
+\]
+
+\textbf{Idea}
+
+Cada nodo representa un intervalo de $x$.
+
+Guardamos una recta que es buena al menos en una parte central del intervalo.
+
+Al insertar una nueva recta:
+
+\begin{itemize}
+\item comparamos en el punto medio;
+\item dejamos en el nodo la recta mejor en el medio;
+\item la otra recta solo puede seguir siendo util en uno de los lados;
+\item descendemos a ese lado.
+\end{itemize}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item transicion DP reducible a:
+\[
+m_jx_i+b_j;
+\]
+\item pendientes sin orden;
+\item queries sin orden;
+\item dominio numerico de $x$ conocido.
+\end{itemize}
+
+\textbf{CHT vs Li Chao}
+
+\begin{itemize}
+\item monotonicidad fuerte $\Rightarrow$ CHT con deque, mas corto/rapido;
+\item sin monotonicidad $\Rightarrow$ Li Chao.
+\end{itemize}
+
+\textbf{Version discreta}
+
+Si solo consultamos ciertos valores $x_i$, podemos comprimirlos y construir Li Chao sobre ese conjunto.
+
+\textbf{Referencia Maratona}
+
+La referencia conceptual es nuevamente \textbf{2016 J -- Jogos Olimpicos}: cuando una optimizacion se reduce a escoger la mejor recta.
+
+Li Chao se incluye como version mas robusta cuando la monotonicidad requerida por una deque no existe.

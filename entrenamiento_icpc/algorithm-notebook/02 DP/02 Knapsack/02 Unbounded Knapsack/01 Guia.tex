@@ -1,0 +1,58 @@
+\textbf{Que cambia}
+
+En Unbounded Knapsack cada tipo de objeto puede usarse cualquier cantidad de veces.
+
+La formula parece igual:
+\[
+dp[c]=\max(dp[c],dp[c-w_i]+v_i).
+\]
+
+Pero el orden cambia.
+
+\textbf{Orden}
+
+Para permitir reutilizar el mismo objeto:
+\[
+c=w_i,w_i+1,\ldots,W.
+\]
+
+Recorrer hacia arriba permite que el estado recien actualizado vuelva a usarse.
+
+\textbf{Regla que hay que memorizar}
+
+\begin{verbatim}
+0/1 Knapsack:
+    capacidad DESCENDENTE
+
+Unbounded Knapsack:
+    capacidad ASCENDENTE
+\end{verbatim}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item monedas ilimitadas;
+\item tipos de objetos reutilizables;
+\item ``puede elegirse cualquier cantidad de veces''.
+\end{itemize}
+
+\textbf{Version contar formas}
+
+Si queremos contar maneras de formar suma $S$:
+\[
+dp[0]=1.
+\]
+
+Luego la direccion/orden de loops determina si:
+\begin{itemize}
+\item importa el orden de las monedas;
+\item solo importa el multiconjunto.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No hay un ejemplo principal limpio conservado. Se incluye por ser una diferencia de implementacion que produce muchos Wrong Answers.
+
+\textbf{Ejercicio minimo}
+
+Monedas de valores dados, cada tipo ilimitado. Obtener valor maximo/numero de formas para suma $W$.

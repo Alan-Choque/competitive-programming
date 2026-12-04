@@ -1,0 +1,62 @@
+\textbf{Que resuelve}
+
+PBDS \texttt{tree} puede funcionar como un set ordenado con order statistics.
+
+Operaciones principales:
+\begin{itemize}
+\item insertar/eliminar;
+\item buscar;
+\item encontrar el elemento con indice $k$;
+\item contar cuantos elementos son menores que $x$.
+\end{itemize}
+
+\textbf{Funciones}
+
+\begin{verbatim}
+find_by_order(k)
+\end{verbatim}
+
+Devuelve iterador al elemento 0-indexado numero $k$.
+
+\begin{verbatim}
+order_of_key(x)
+\end{verbatim}
+
+Devuelve cuantos elementos son estrictamente menores que $x$.
+
+\textbf{Complejidad}
+
+Todas estas operaciones:
+\[
+O(\log N).
+\]
+
+\textbf{Problema con duplicados}
+
+\texttt{ordered\_set<int>} no permite duplicados.
+
+Para multiset ordenado, usar pares:
+\[
+(value,id).
+\]
+
+El \texttt{id} hace cada elemento unico.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item insertar/eliminar dinamicamente;
+\item preguntar k-esimo;
+\item rank de un elemento;
+\item cantidad menor que x.
+\end{itemize}
+
+\textbf{Portabilidad}
+
+PBDS es una extension de GCC, no parte del estandar C++.
+
+En ICPC/Codeforces con GNU C++ normalmente esta disponible, pero verificar el entorno.
+
+\textbf{Referencia Maratona}
+
+No hay una ficha principal que dependa especificamente de PBDS. Se incluye como plantilla generica porque reemplaza implementaciones mas largas de order statistics en muchos problemas.

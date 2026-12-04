@@ -1,0 +1,68 @@
+\textbf{Que resuelve}
+
+Maximum Bipartite Matching.
+
+Tenemos dos conjuntos:
+\[
+L,\ R,
+\]
+y aristas solo entre ambos lados.
+
+Queremos seleccionar la mayor cantidad de aristas sin compartir vertices.
+
+\textbf{Kuhn}
+
+Para cada vertice del lado izquierdo, intentamos encontrar un camino aumentante mediante DFS.
+
+\textbf{Complejidad}
+
+Version simple:
+\[
+O(VE).
+\]
+
+En grafos pequenos/medianos suele ser suficiente y es muy facil de programar.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item personas $\leftrightarrow$ trabajos;
+\item estudiantes $\leftrightarrow$ proyectos;
+\item maquinas $\leftrightarrow$ tareas;
+\item cada elemento puede elegir uno del otro conjunto;
+\item maximizar cantidad de parejas compatibles.
+\end{itemize}
+
+\textbf{Camino aumentante}
+
+Un camino alterna:
+\begin{itemize}
+\item arista no usada;
+\item arista usada;
+\item arista no usada;
+\item ...
+\end{itemize}
+
+Si comienza y termina en vertices libres, invertir el estado de sus aristas aumenta el matching en 1.
+
+\textbf{Cuando usar Kuhn}
+
+\begin{itemize}
+\item $N$ hasta unos miles;
+\item grafo no demasiado denso;
+\item queremos una plantilla muy corta.
+\end{itemize}
+
+\textbf{Cuando preferir Hopcroft-Karp}
+
+Si el grafo bipartito es grande y Kuhn puede ser lento.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal de matching bipartito puro. La ficha se mantiene porque el patron es fundamental.
+
+\textbf{Ejercicio minimo}
+
+Hay $N$ estudiantes y $M$ proyectos. Cada estudiante acepta algunos proyectos. Cada estudiante y proyecto puede usarse como maximo una vez. Maximizar asignaciones.
+
+Pista: bipartite matching.

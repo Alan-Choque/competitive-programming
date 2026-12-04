@@ -1,0 +1,51 @@
+\textbf{Mapa rapido: DP avanzada y estados especiales}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+$N\le 20$ y el estado depende del conjunto usado & Bitmask DP \\
+Necesitamos informacion sobre todos los submasks/supermasks & SOS DP \\
+Numero enorme procesado digito a digito & Digit DP \\
+Muchisimos pasos y transicion lineal fija & Matrix Exponentiation \\
+Se pide esperanza / numero esperado de pasos & Expected Value DP \\
+Intervalos con beneficio sin solaparse & Weighted Interval Scheduling \\
+DP sobre un arbol & Tree DP (ver bloque Grafos) \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿N <= 20 y "quienes ya fueron usados" importa?
+    -> Bitmask DP
+
+¿Necesito sumar/maximizar sobre todos los submasks?
+    -> SOS DP
+
+¿El limite numerico tiene 18, 100 o mas digitos?
+    -> Digit DP
+
+¿N puede ser 1e9/1e18 y hay pocos estados?
+    -> Matrix Exponentiation
+
+¿La pregunta dice "valor esperado", "en promedio"?
+    -> Expected DP
+
+¿Hay intervalos (inicio, fin, beneficio)?
+    -> Weighted Interval Scheduling
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2016 E -- Estatistica Hexa: DP sobre $2^{16}$ subconjuntos.
+\item 2018 F -- Festival: Weighted Interval Scheduling + bitmask de categorias.
+\item 2014 F -- Teletransporte: Matrix Exponentiation.
+\item 2019 K -- Keep Calm y Vende Globos: recurrencia lineal + Matrix Exponentiation.
+\item 2020 A -- Album de Figurinhas: Expected Value DP.
+\item 2022 B -- Brincando piedras [avanzado]: Digit DP binaria + XOR.
+\item 2025 H -- Habilidades especiales: transformadas sobre subconjuntos / SOS-Mobius.
+\end{itemize}

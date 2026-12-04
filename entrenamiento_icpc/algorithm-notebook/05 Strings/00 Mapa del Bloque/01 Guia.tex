@@ -1,0 +1,62 @@
+\textbf{Mapa rapido: Strings}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+Buscar un patron exacto en un texto & KMP / Prefix Function / Z \\
+Bordes, periodos, prefijo = sufijo & Prefix Function / Z \\
+Comparar muchas substrings & Rolling Hash \\
+Diccionario de palabras/prefijos & Trie \\
+Muchos patrones contra un texto & Aho--Corasick \\
+Palindromos centrados en cada posicion & Manacher \\
+Ordenar todos los sufijos & Suffix Array \\
+LCP entre sufijos vecinos & Kasai / LCP Array \\
+Todas las substrings distintas / estados de substrings & Suffix Automaton \\
+Matching por desplazamientos masivos & FFT/NTT (ver Matematicas) \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿Un patron dentro de un texto?
+    -> KMP / Z
+
+¿Muchos patrones?
+    -> Trie + Aho-Corasick
+
+¿Comparar substrings rapidamente?
+    -> Rolling Hash
+
+¿Palindromos?
+    -> Manacher si queremos radios de todos los centros
+    -> DP si el problema es de subsecuencias palindromicas
+
+¿Todas las substrings/sufijos?
+    -> Suffix Array / Suffix Automaton
+
+¿Necesito LCP entre sufijos?
+    -> Suffix Array + Kasai
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2020 C -- Concatenando Times: prefijos/sufijos + Rolling Hash.
+\item 2020 L -- Lavaspar: Sliding Window + frecuencias/anagramas.
+\item 2021 B -- Belas Palavras [avanzado]: Suffix Automaton.
+\item 2024 C -- Couple of BipBop [avanzado]: Suffix Array + LCP + Monotonic Stack.
+\item 2017 L -- Laboratorio de Biotecnologia [avanzado]: matching masivo mediante NTT/autocorrelacion.
+\end{itemize}
+
+\textbf{Regla mental}
+
+Antes de usar una estructura pesada, preguntar:
+\begin{quote}
+¿Solo necesito buscar un patron o comparar substrings?
+\end{quote}
+
+Muchas veces KMP, Z o Hash son suficientes y mucho mas cortos que Suffix Array/Automaton.

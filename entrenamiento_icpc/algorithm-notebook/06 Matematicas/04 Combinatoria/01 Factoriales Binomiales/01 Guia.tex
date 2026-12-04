@@ -1,0 +1,70 @@
+\textbf{Binomial}
+
+\[
+\binom nk
+=
+\frac{n!}{k!(n-k)!}.
+\]
+
+Si trabajamos modulo un primo $MOD$ y:
+\[
+n<MOD,
+\]
+precalculamos:
+
+\[
+fact[i]=i!,
+\]
+\[
+ifac[i]=(i!)^{-1}.
+\]
+
+Entonces:
+\[
+\binom nk
+=
+fact[n]\cdot ifac[k]\cdot ifac[n-k]
+\pmod{MOD}.
+\]
+
+\textbf{Complejidad}
+
+Preproceso:
+\[
+O(N+\log MOD).
+\]
+
+Cada consulta:
+\[
+O(1).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas consultas $\binom nk$;
+\item contar formas de elegir posiciones;
+\item intercalar secuencias;
+\item combinaciones modulo primo.
+\end{itemize}
+
+\textbf{Si n >= MOD}
+
+La formula con factoriales normales puede fallar porque:
+\[
+fact[n]\equiv0\pmod{MOD}.
+\]
+
+Entonces considerar:
+\begin{itemize}
+\item Lucas;
+\item exponentes de primos;
+\item factorial modulo primo sin factores $p$;
+\item otra combinatoria especifica.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2015 G -- Guardioes Curiosos} usa binomiales dentro de una DP sobre secuencias de Pruefer.
+
+\textbf{2016 E -- Estatistica Hexa} usa factoriales para contar cuantos ordenes producen un mismo conjunto como prefijo.

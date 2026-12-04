@@ -1,0 +1,84 @@
+\textbf{Rating estimado:} 1700
+
+\textbf{Enunciado resumido:}
+
+Hay dos anclas fijas sobre el eje $x$:
+
+\[
+A=(X_A,0),\qquad B=(X_B,0),\qquad 0<X_A<X_B.
+\]
+
+Tambien hay $N\le100$ puntos por encima del eje $x$.
+
+Para conectar un punto $P$ debemos dibujar los segmentos $AP$ y $BP$.
+Queremos escoger la mayor cantidad posible de puntos de forma que todos
+los segmentos dibujados solo se intersecten en las propias anclas.
+
+No hay dos puntos colineales con $A$ ni con $B$.
+
+\textbf{Patron escondido:}
+
+Ordenamos los puntos angularmente alrededor de $A$.
+
+Luego los ordenamos alrededor de $B$, midiendo el angulo desde la
+direccion hacia la izquierda. Equivalentemente usamos los vectores
+
+\[
+(X_B-X_i,Y_i).
+\]
+
+Dos puntos son compatibles si y solo si aparecen en el mismo orden en
+ambos ordenamientos. Si su orden relativo se invierte, una de las
+conexiones cruzadas se intersecta en el interior.
+
+Por tanto queremos el mayor subconjunto que conserve el orden entre dos
+permutaciones.
+
+Eso es una LIS.
+
+\textbf{Tecnica:}
+
+Orden angular + Longest Increasing Subsequence.
+
+Para ordenar alrededor de un ancla no necesitamos \texttt{atan2}.
+Como todos los puntos tienen $y>0$, para vectores $u$ y $v$:
+
+\[
+u\times v>0
+\]
+
+significa que $u$ aparece antes angularmente que $v$.
+
+Despues de ordenar alrededor de $B$, asignamos a cada punto su rango
+$rank_B$.
+
+Recorremos los puntos en el orden de $A$ y formamos:
+
+\[
+rank_B[p_1],rank_B[p_2],\ldots,rank_B[p_N].
+\]
+
+La respuesta es la longitud de la LIS estrictamente creciente.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Segmentos salen desde dos anclas fijas.
+    \item Se quiere evitar cruces.
+    \item Los cruces dependen del orden relativo alrededor de las anclas.
+    \item Dos ordenamientos de los mismos objetos.
+    \item Maximo subconjunto que preserva ambos ordenes $\rightarrow$ LIS.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N\log N).
+\]
+
+Con $N\le100$, incluso una LIS $O(N^2)$ seria suficiente.
+
+\textbf{Problemas relacionados:}
+
+Non-crossing connections, permutation LIS y orden angular con producto
+cruzado.

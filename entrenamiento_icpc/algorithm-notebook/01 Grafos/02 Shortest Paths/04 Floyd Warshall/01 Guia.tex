@@ -1,0 +1,74 @@
+\textbf{Que resuelve}
+
+Floyd-Warshall calcula shortest paths entre \textbf{todos los pares} de vertices.
+
+\textbf{Complejidad}
+
+\[
+O(N^3)
+\]
+tiempo y
+\[
+O(N^2)
+\]
+memoria.
+
+Normalmente se considera cuando $N$ esta alrededor de 300--500 o menos, dependiendo del tiempo limite.
+
+\textbf{Transicion}
+
+Despues de permitir los primeros $k$ vertices como intermediarios:
+\[
+d[i][j] = \min(d[i][j], d[i][k]+d[k][j]).
+\]
+
+\textbf{Interpretacion importante}
+
+La fuerza de Floyd no es solo ``todos los pares''.
+
+Su DP significa:
+\begin{quote}
+vamos habilitando vertices intermedios uno por uno.
+\end{quote}
+
+Esa interpretacion permite resolver consultas offline con restricciones sobre que vertices intermedios estan permitidos.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $N$ pequeno y muchas consultas entre pares;
+\item se entrega una matriz de costos/distancias;
+\item las consultas habilitan grupos de vertices intermediarios progresivamente;
+\item necesitamos cierre transitivo ponderado.
+\end{itemize}
+
+\textbf{Inicializacion}
+
+\begin{itemize}
+\item $d[i][i]=0$;
+\item arista existente: su peso;
+\item sin arista: INF;
+\item si hay aristas multiples, guardar el minimo.
+\end{itemize}
+
+\textbf{Aristas negativas}
+
+Floyd permite pesos negativos si no existen ciclos negativos relevantes.
+
+Un ciclo negativo puede detectarse si al final:
+\[
+d[i][i]<0.
+\]
+
+\textbf{Cuando NO usarlo}
+
+Con $N=10^5$, imposible.
+
+Si solo necesitamos caminos desde una fuente, BFS/Dijkstra suele ser mucho mejor.
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item \textbf{2019 I -- Interplanetario}: procesa consultas offline habilitando temperaturas como vertices intermedios, exactamente siguiendo el orden conceptual de Floyd.
+\item \textbf{2023 M -- Malha Aerea}: la matriz entregada debe satisfacer desigualdad triangular; revisar triples tiene una estructura cercana a Floyd.
+\end{itemize}

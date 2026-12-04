@@ -1,0 +1,102 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+Se define una sucesion de fracciones continuas:
+
+\[
+p_0=1
+\]
+
+y
+
+\[
+p_n=\frac{1}{1+p_{n-1}}.
+\]
+
+Dado $N$, con $1\le N\le40$, encontrar el numerador de $p_N$ cuando la
+fraccion esta reducida.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+10
+
+Salida:
+89
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Si
+
+\[
+p_n=\frac{a_n}{b_n},
+\]
+
+entonces
+
+\[
+p_{n+1}
+=
+\frac{1}{1+\frac{a_n}{b_n}}
+=
+\frac{b_n}{a_n+b_n}.
+\]
+
+Por tanto:
+
+\[
+a_{n+1}=b_n,
+\qquad
+b_{n+1}=a_n+b_n.
+\]
+
+Empezando con
+
+\[
+(a_0,b_0)=(1,1),
+\]
+
+aparece inmediatamente Fibonacci:
+
+\[
+a_n=F_{n+1},
+\qquad
+b_n=F_{n+2}.
+\]
+
+\textbf{Tecnica:}
+
+DP de Fibonacci con dos variables.
+
+Solo necesitamos mantener el numerador y denominador actuales:
+
+\[
+(a,b)\gets(b,a+b).
+\]
+
+Despues de $N$ iteraciones imprimimos $a$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Fraccion definida recursivamente.
+    \item Al escribir numerador y denominador por separado aparece
+    $(a,b)\rightarrow(b,a+b)$.
+    \item Esa transicion es exactamente Fibonacci.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N)
+\]
+
+tiempo y $O(1)$ memoria.
+
+\textbf{Nota:}
+
+Aunque es muy facil, no es simulacion ad-hoc: es una recurrencia corta
+y reusable, por eso la conservamos dentro del bloque DP.

@@ -1,0 +1,81 @@
+\textbf{Nim}
+
+Tenemos varias pilas.
+
+En un turno se elige una pila y se reduce su tamaño.
+
+En Nim normal:
+
+\[
+position\ losing
+\iff
+a_1\oplus a_2\oplus\cdots\oplus a_k=0.
+\]
+
+Si el XOR es distinto de 0:
+
+\[
+winning.
+\]
+
+\textbf{Sprague--Grundy}
+
+Todo juego:
+
+\begin{itemize}
+\item imparcial;
+\item finito;
+\item sin azar;
+\item normal play: quien no puede mover pierde
+\end{itemize}
+
+puede asociar a cada estado un numero Grundy.
+
+\[
+grundy(s)
+=
+mex\{grundy(t):s\to t\}.
+\]
+
+\textbf{mex}
+
+Minimum EXcluded:
+
+\[
+mex\{0,1,3\}=2.
+\]
+
+\textbf{Suma de juegos}
+
+Si tenemos componentes independientes:
+
+\[
+G
+=
+g_1\oplus g_2\oplus\cdots\oplus g_k.
+\]
+
+Posicion perdedora si:
+
+\[
+G=0.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item dos jugadores alternan;
+\item mismas jugadas disponibles para ambos;
+\item no hay informacion oculta ni azar;
+\item posicion se divide en componentes independientes.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 B -- Bolinhas de Gude}.
+
+Es una referencia directa de Sprague--Grundy. Esta ficha era un faltante real del notebook.
+
+\textbf{Trampa}
+
+SG no aplica directamente a juegos partidistas donde cada jugador tiene movimientos distintos.

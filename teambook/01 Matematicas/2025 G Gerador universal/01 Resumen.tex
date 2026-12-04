@@ -1,0 +1,51 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Se desea producir una cadena binaria $C$ de longitud $N$. Se elige un unico patron binario $B$ de 8 bits. Una operacion coloca $B$ en cualquier posicion (incluso parcialmente fuera de $C$) y hace XOR con las posiciones que se superponen.
+
+Elegir el patron $B$ que permita generar $C$ usando la menor cantidad de operaciones. En empate, elegir el menor $B$ como numero binario.
+
+\textbf{Entrada:}
+
+$8\le N\le4096$ y una cadena binaria $C$.
+
+\textbf{Salida:}
+
+El mejor patron de 8 bits y el minimo numero de operaciones.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+9
+101001111
+
+Respuesta: 00111101 2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada posicion donde aplicamos $B$ es una variable binaria: aplicar dos veces se cancela. Para un $B$ fijo tenemos un sistema lineal bandado sobre GF(2), pero la banda solo mide 8.
+
+\textbf{Tecnica:}
+
+Probar los 255 patrones no nulos de 8 bits (y tratar aparte $B=0$).
+
+Para un patron fijo, sea $l$ la posicion de su primer bit 1. Las operaciones que empiezan suficientemente a la izquierda son como maximo $7-l$ variables libres. Enumeramos esas variables ($\le 2^7$ posibilidades).
+
+Una vez fijado ese borde, recorremos $C$ de izquierda a derecha. En cada posicion hay una unica operacion nueva capaz de corregir el bit actual, por lo que su uso queda determinado greedymente.
+
+Como solo necesitamos recordar las ultimas 7 decisiones, toda la transicion se implementa con una mascara pequena y paridad.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Operaciones XOR repetibles: cada operacion solo importa modulo 2.
+    \item Patron de longitud constante muy pequena.
+    \item Sistema lineal con ancho de banda pequeno.
+    \item Fijar unas pocas variables de frontera puede volver determinista el resto.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Como el patron tiene exactamente 8 bits, la constante es fija. Una implementacion directa queda en aproximadamente $O(4^7N)$ operaciones simples, suficiente para $N\le4096$.

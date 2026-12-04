@@ -1,0 +1,73 @@
+\textbf{Que resuelve}
+
+Euler Tour linealiza un arbol.
+
+En un DFS guardamos:
+\[
+tin[u] = \text{momento de entrada},
+\]
+\[
+tout[u] = \text{ultimo indice de su subarbol}.
+\]
+
+Con una numeracion preorder, todos los vertices del subarbol de $u$ quedan en un intervalo continuo:
+\[
+[tin[u], tout[u]].
+\]
+
+\textbf{Consecuencia}
+
+Una consulta de subarbol se convierte en una consulta de rango.
+
+Ejemplos:
+\begin{itemize}
+\item sumar valores del subarbol;
+\item actualizar todo un subarbol;
+\item contar elementos activos dentro del subarbol.
+\end{itemize}
+
+Luego podemos usar:
+\begin{itemize}
+\item Prefix Sum si no hay updates;
+\item Fenwick;
+\item Segment Tree;
+\item Lazy Segment Tree.
+\end{itemize}
+
+\textbf{Ancestro con tin/tout}
+
+$u$ es ancestro de $v$ si:
+\[
+tin[u]\le tin[v]
+\quad\text{y}\quad
+tout[v]\le tout[u].
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas consultas de subarbol;
+\item ``activar/desactivar nodos dentro de una jerarquia'';
+\item queremos usar una estructura de rangos sobre un arbol.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Construccion:
+\[
+O(N).
+\]
+
+Luego el costo depende de la estructura usada sobre el arreglo linealizado.
+
+\textbf{Referencia Maratona}
+
+\textbf{2021 M -- Monarquia em Vertigem} usa orden de recorrido/subarboles como parte del procesamiento offline.
+
+Aunque no sea una ficha de Euler Tour puro, representa bien la idea de transformar estructura jerarquica en orden lineal.
+
+\textbf{Ejercicio minimo}
+
+Hay updates puntuales sobre nodos y consultas de suma de todo el subarbol de $u$.
+
+Pista: Euler Tour + Fenwick.

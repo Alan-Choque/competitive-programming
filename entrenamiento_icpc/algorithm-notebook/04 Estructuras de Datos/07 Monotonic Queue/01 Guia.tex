@@ -1,0 +1,45 @@
+\textbf{Que resuelve}
+
+Monotonic Queue mantiene el minimo o maximo de una ventana deslizante en $O(1)$ amortizado por movimiento.
+
+Para minimo, la deque guarda indices con valores crecientes.
+
+\textbf{Al avanzar i}
+
+\begin{enumerate}
+\item Quitar del frente indices que ya salieron de la ventana.
+\item Mientras el fondo tenga valor $\ge a[i]$, quitarlo.
+\item Insertar $i$.
+\item El frente es el minimo actual.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item min/max de cada ventana de tamano K;
+\item DP depende del min/max de los ultimos K estados;
+\item ventana contigua que se desplaza una posicion por vez.
+\end{itemize}
+
+\textbf{Referencia cruzada}
+
+En:
+\begin{verbatim}
+02 DP/
+  05 Optimizacion de Transiciones/
+  02 Sliding Window Min Max DP/
+\end{verbatim}
+
+ya mostramos como convertir:
+\[
+dp[i]=cost[i]+\min_{j\in[i-K,i-1]}dp[j]
+\]
+de $O(NK)$ a $O(N)$ usando monotonic deque.
+
+No duplicamos esa DP aqui; esta ficha guarda la estructura generica.

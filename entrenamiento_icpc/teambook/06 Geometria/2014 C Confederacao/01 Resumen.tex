@@ -1,0 +1,158 @@
+\textbf{Rating estimado:} 1300
+
+\textbf{Enunciado resumido:}
+
+Se dan $M\le500$ planos en el espacio:
+
+\[
+A_ix+B_iy+C_iz=D_i,
+\]
+
+y $N\le10^4$ planetas representados por puntos $(x,y,z)$.
+
+Ningun planeta pertenece a ninguno de los planos.
+
+Los planos dividen el espacio en regiones. Debemos determinar cuantos
+planetas hay en la region que contiene la mayor cantidad de planetas.
+
+\textbf{Entrada:}
+
+$M$, $N$, luego los $M$ planos y los $N$ puntos.
+
+\textbf{Salida:}
+
+Cantidad maxima de planetas dentro de una misma region.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 5
+1 0 0 1
+2 0 0 8
+0 1 0
+2 2 2
+3 3 3
+5 5 5
+2 18 4
+
+Salida:
+3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Para saber en que region esta un planeta no necesitamos construir
+geometricamente las regiones.
+
+Un plano divide el espacio en exactamente dos semiespacios.
+
+Para el plano
+
+\[
+Ax+By+Cz=D,
+\]
+
+calculamos:
+
+\[
+V=Ax+By+Cz-D.
+\]
+
+Como ningun planeta esta sobre un plano:
+
+\[
+V\ne0.
+\]
+
+Solo importa su signo:
+
+\[
+V>0
+\quad\text{o}\quad
+V<0.
+\]
+
+Dos planetas estan en la misma region si y solo si quedan del mismo lado
+de \textbf{todos} los planos.
+
+Por tanto, cada planeta queda identificado por una firma binaria de
+$M$ bits.
+
+\textbf{Tecnica:}
+
+Bitmask grande / hashing de firmas geometricas.
+
+Para cada planeta construimos:
+
+\[
+signature[j]=
+\begin{cases}
+1,&A_jx+B_jy+C_jz>D_j,\\
+0,&A_jx+B_jy+C_jz<D_j.
+\end{cases}
+\]
+
+Como $M\le500$, la firma ocupa solo:
+
+\[
+\left\lceil\frac{500}{64}\right\rceil=8
+\]
+
+enteros de 64 bits.
+
+Usamos esa firma como clave de un hash map y contamos cuantos planetas
+tienen exactamente la misma.
+
+La mayor frecuencia es la respuesta.
+
+\textbf{Por que funciona:}
+
+Para cualquier conjunto de hiperplanos, una celda de la particion queda
+caracterizada por el lado elegido respecto de cada plano.
+
+Si dos puntos tienen la misma secuencia de signos, el segmento que los
+une no cruza ninguno de los planos; por tanto pertenecen a la misma
+region.
+
+Si difieren en al menos un signo, ese plano los separa y no pueden
+pertenecer a la misma region.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Muchos planos/rectas dividen el espacio en regiones.
+    \item Solo se pregunta si varios puntos pertenecen a la misma region.
+    \item No hace falta construir la subdivision geometrica.
+    \item La posicion relativa a cada plano es solo positiva/negativa.
+    \item ``M condiciones binarias por objeto'' $\rightarrow$ firma de bits.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Evaluamos todos los planos para todos los planetas:
+
+\[
+O(NM).
+\]
+
+Con los limites:
+
+\[
+10^4\cdot500=5\cdot10^6
+\]
+
+evaluaciones.
+
+Memoria:
+
+\[
+O(NM/64)
+\]
+
+para las firmas almacenadas en el hash map.
+
+\textbf{Problemas relacionados:}
+
+Clasificacion por semiespacios, sign vectors, bitset hashing y
+compresion de estados geometricos.

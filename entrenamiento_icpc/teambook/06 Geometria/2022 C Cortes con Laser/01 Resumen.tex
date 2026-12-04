@@ -1,0 +1,234 @@
+\textbf{Rating estimado:} 1300
+
+\textbf{Enunciado resumido:}
+
+El laser realiza $N\le10^4$ cortes consecutivos, todos horizontales o
+verticales, y termina en el mismo punto donde comenzo.
+
+Todos los vertices de los cortes tienen coordenadas enteras entre $1$ y
+$1000$.
+
+Los cortes pueden dividir la hoja en varias piezas.
+
+Debemos ignorar la pieza exterior, es decir, la que contiene los bordes
+de la hoja, y encontrar el area de la mayor pieza interior.
+
+\textbf{Entrada:}
+
+El punto inicial:
+
+\[
+(X_0,Y_0)
+\]
+
+y despues los $N$ puntos finales:
+
+\[
+(X_1,Y_1),\ldots,(X_N,Y_N),
+\]
+
+con:
+
+\[
+(X_N,Y_N)=(X_0,Y_0).
+\]
+
+Cada segmento consecutivo es horizontal o vertical.
+
+\textbf{Salida:}
+
+Area de la mayor region cerrada por los cortes.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+8
+2 1
+7 1
+7 4
+3 4
+3 2
+5 2
+5 6
+2 6
+2 1
+
+Salida:
+17
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Las coordenadas llegan solamente hasta:
+
+\[
+1000.
+\]
+
+Ese limite cambia completamente el problema.
+
+Todos los cortes se encuentran sobre lineas de la cuadricula entera.
+Por tanto, cada pieza esta formada por cuadrados unitarios.
+
+No necesitamos construir explicitamente un poligono ni encontrar todas
+las intersecciones de segmentos.
+
+Podemos interpretar cada cuadrado unitario como una celda de una grilla
+y cada corte como una \textbf{pared} que impide pasar entre dos celdas
+vecinas.
+
+Entonces cada pieza de madera es simplemente una componente conexa de
+celdas.
+
+\textbf{Tecnica:}
+
+Grid Flood Fill / BFS con paredes.
+
+Creamos un marco artificial:
+
+\[
+[0,1001]\times[0,1001].
+\]
+
+Como todos los cortes tienen coordenadas entre $1$ y $1000$, ninguno
+toca ese marco.
+
+Las celdas son:
+
+\[
+(x,y),
+\qquad
+0\le x,y\le1000,
+\]
+
+y representan el cuadrado:
+
+\[
+[x,x+1]\times[y,y+1].
+\]
+
+\textbf{Paredes verticales.}
+
+Un corte vertical sobre:
+
+\[
+x=X,
+\qquad
+y\in[y_1,y_2]
+\]
+
+marca, para cada entero:
+
+\[
+y=\min(y_1,y_2),\ldots,\max(y_1,y_2)-1,
+\]
+
+una pared entre las celdas:
+
+\[
+(X-1,y)
+\quad\text{y}\quad
+(X,y).
+\]
+
+\textbf{Paredes horizontales.}
+
+Analogamente, un corte:
+
+\[
+y=Y,
+\qquad
+x\in[x_1,x_2]
+\]
+
+bloquea el paso entre:
+
+\[
+(x,Y-1)
+\quad\text{y}\quad
+(x,Y).
+\]
+
+\textbf{Encontrar el exterior.}
+
+La celda $(0,0)$ pertenece con seguridad a la pieza exterior, porque
+todos los cortes estan dentro del marco artificial.
+
+Hacemos BFS desde $(0,0)$ respetando las paredes.
+
+Todas las celdas alcanzadas pertenecen a la pieza que contiene los
+bordes de la hoja y deben descartarse.
+
+\textbf{Encontrar las piezas interiores.}
+
+Despues recorremos todas las celdas todavia no visitadas.
+
+Cada nuevo BFS encuentra una pieza interior.
+
+Como cada celda tiene area:
+
+\[
+1,
+\]
+
+el numero de celdas de la componente es exactamente su area.
+
+Tomamos el maximo.
+
+\textbf{Por que tambien funciona con cruces:}
+
+Un segmento horizontal y uno vertical pueden cruzarse en el interior.
+
+Como ambos estan sobre lineas enteras, el cruce ocurre en un punto de la
+cuadricula.
+
+Marcar las paredes unitarias de ambos segmentos ya representa
+correctamente las cuatro regiones alrededor de ese cruce; no hace falta
+insertar explicitamente un nuevo vertice.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Geometria ortogonal con coordenadas enteras pequenas.
+    \item Segmentos actuan como paredes.
+    \item Se piden regiones/piezas, no el perimetro de un poligono concreto.
+    \item Coordenadas maximas alrededor de $10^3$ permiten rasterizar en
+    aproximadamente $10^6$ celdas.
+    \item Antes de usar sweep line o planar graphs, revisar si una grilla
+    directa entra.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Marcar los cortes cuesta como maximo:
+
+\[
+O(10^3N)
+\]
+
+en el analisis bruto, aunque en la practica cada segmento tiene longitud
+como maximo $999$.
+
+El Flood Fill visita:
+
+\[
+1001^2\approx10^6
+\]
+
+celdas una sola vez:
+
+\[
+O(10^6).
+\]
+
+Memoria:
+
+\[
+O(10^6).
+\]
+
+\textbf{Problemas relacionados:}
+
+Flood Fill con paredes, planar regions en grillas ortogonales y
+rasterizacion de geometria discreta.

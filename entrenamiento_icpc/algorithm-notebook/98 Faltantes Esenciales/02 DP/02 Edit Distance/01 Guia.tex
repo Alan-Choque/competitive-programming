@@ -1,0 +1,80 @@
+\textbf{Que resuelve}
+
+Minimo numero de operaciones para transformar string $A$ en $B$ usando:
+
+\begin{itemize}
+\item insertar;
+\item borrar;
+\item reemplazar.
+\end{itemize}
+
+Cada operacion cuesta 1 en la version clasica.
+
+\textbf{Estado}
+
+\[
+dp[i][j]
+=
+\text{costo minimo para transformar }A[0..i-1]\text{ en }B[0..j-1].
+\]
+
+Bases:
+
+\[
+dp[i][0]=i,
+\qquad
+dp[0][j]=j.
+\]
+
+Si:
+
+\[
+A[i-1]=B[j-1],
+\]
+
+\[
+dp[i][j]=dp[i-1][j-1].
+\]
+
+Si no:
+
+\[
+dp[i][j]
+=
+1+
+\min
+\begin{cases}
+dp[i-1][j] & \text{borrar},\\
+dp[i][j-1] & \text{insertar},\\
+dp[i-1][j-1] & \text{reemplazar}.
+\end{cases}
+\]
+
+\textbf{Complejidad}
+
+\[
+O(NM).
+\]
+
+Memoria comprimible a:
+
+\[
+O(M).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item transformar una secuencia en otra;
+\item insertar/eliminar/reemplazar;
+\item similitud entre strings;
+\item costo minimo de alineamiento.
+\end{itemize}
+
+\textbf{Variantes}
+
+\begin{itemize}
+\item costos distintos;
+\item Damerau: permitir transposicion;
+\item banded DP si sabemos que la distancia es pequena.
+\end{itemize}

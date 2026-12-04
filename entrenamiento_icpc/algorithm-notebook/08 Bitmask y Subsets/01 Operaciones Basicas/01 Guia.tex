@@ -1,0 +1,105 @@
+\textbf{Representacion}
+
+Para $N$ elementos numerados $0..N-1$, una mascara entera representa un subconjunto.
+
+El bit $i$ encendido significa:
+\[
+i\in S.
+\]
+
+\textbf{Operaciones esenciales}
+
+Comprobar:
+\begin{verbatim}
+(mask >> i) & 1
+\end{verbatim}
+
+Agregar:
+\begin{verbatim}
+mask |= (1LL << i);
+\end{verbatim}
+
+Eliminar:
+\begin{verbatim}
+mask &= ~(1LL << i);
+\end{verbatim}
+
+Alternar:
+\begin{verbatim}
+mask ^= (1LL << i);
+\end{verbatim}
+
+Union:
+\[
+A\cup B \leftrightarrow A|B.
+\]
+
+Interseccion:
+\[
+A\cap B \leftrightarrow A\&B.
+\]
+
+Diferencia:
+\[
+A\setminus B \leftrightarrow A\&\sim B.
+\]
+
+\textbf{Cantidad de bits}
+
+\begin{verbatim}
+__builtin_popcount(mask)
+__builtin_popcountll(mask)
+\end{verbatim}
+
+\textbf{Bit menos significativo encendido}
+
+\[
+lowbit(x)=x\&(-x).
+\]
+
+Indice:
+\begin{verbatim}
+__builtin_ctzll(x)
+\end{verbatim}
+
+\textbf{Eliminar el bit menos significativo}
+
+\begin{verbatim}
+x &= x - 1;
+\end{verbatim}
+
+Esto permite iterar solo sobre bits encendidos:
+\begin{verbatim}
+while (x) {
+    int b = __builtin_ctzll(x);
+    x &= x - 1;
+}
+\end{verbatim}
+
+\textbf{Complemento dentro de N bits}
+
+No usar directamente:
+\[
+\sim mask
+\]
+porque enciende todos los bits superiores.
+
+Usar:
+\[
+FULL=(1<<N)-1,
+\]
+\[
+complement=FULL\oplus mask.
+\]
+
+\textbf{Limites}
+
+\begin{itemize}
+\item \texttt{int}: normalmente hasta 30 bits seguros para shifts positivos.
+\item \texttt{long long}: hasta 63 bits utiles.
+\item Para DP $2^N$, normalmente $N$ es mucho menor por memoria/tiempo.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2025 C -- Collatz polinomial} explota una representacion binaria compacta: coeficientes 0/1 pueden almacenarse como bits.

@@ -1,0 +1,79 @@
+\textbf{Patron}
+
+Una DP puede ser correcta pero demasiado lenta porque cada estado suma muchos estados anteriores.
+
+Ejemplo:
+\[
+dp[i]=\sum_{j=L_i}^{R_i} dp[j].
+\]
+
+Si calculamos la suma recorriendo todo el rango:
+\[
+O(N^2).
+\]
+
+Si usamos prefix sums:
+\[
+pref[i]=dp[0]+dp[1]+\cdots+dp[i],
+\]
+entonces:
+\[
+dp[i]=pref[R_i]-pref[L_i-1].
+\]
+
+Cada transicion pasa a $O(1)$.
+
+\textbf{Complejidad}
+
+De:
+\[
+O(NK)
+\]
+a:
+\[
+O(N)
+\]
+cuando el rango de dependencia es continuo.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item transicion contiene una suma de un intervalo;
+\item todos los estados de un rango aportan de la misma manera;
+\item ``cualquiera de las ultimas K posiciones''.
+\end{itemize}
+
+\textbf{Ventana fija}
+
+Si:
+\[
+dp[i]=\sum_{j=i-K}^{i-1}dp[j],
+\]
+podemos mantener una sliding window:
+\begin{itemize}
+\item agregar el nuevo estado;
+\item quitar el que sale de la ventana.
+\end{itemize}
+
+No siempre necesitamos un arreglo de prefijos completo.
+
+\textbf{Referencia Maratona}
+
+\textbf{2020 A -- Album de Figurinhas}.
+
+La esperanza $E[r]$ depende del promedio de un intervalo de estados anteriores.
+
+Sin optimizacion costaria aproximadamente:
+\[
+O(N(B-A+1)).
+\]
+
+Usando prefix sums:
+\[
+O(N).
+\]
+
+\textbf{Alarma mental}
+
+DP correcta pero TLE por una suma continua
+$\Rightarrow$ intentar Prefix Sum.

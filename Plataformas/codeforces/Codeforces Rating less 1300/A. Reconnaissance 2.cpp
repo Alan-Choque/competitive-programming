@@ -1,0 +1,52 @@
+/**
+ * Author: Alan Choque / lounger
+ * Task: A. Reconnaissance 2
+ * Date: 3/9/2026 12:46:09 PM
+ * "Code beyond limits, Road to World Finals."
+ */
+#include <algorithm>
+#include<bits/stdc++.h>
+
+using namespace std;
+
+#define ll long long
+#define pb push_back
+#define mp make_pair
+#define ff first
+#define ss second
+#define vi vector<int>
+#define vl vector<ll>
+#define pii pair<int, int>
+#define pll pair<ll, ll>
+#define vii vector<pii>
+#define vll vector<pll>
+#define vvi vector<vi>
+#define vvl vector<vl>
+#define in(v) for(auto &i : v) cin >> i;
+#define out for(auto &i : v) cout << i << " ";
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+#define fore(i, n) for(int i = 0; i < n; i++)
+#define foree(i, n) for(int i = n - 1; i >= 0; i--)
+#define forei(it, v) for(auto it = v.begin(); it != v.end(); it++)  
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int t;
+    cin >> t;
+    vi a(t);
+    vii ord;
+    in(a);
+    int mini = abs(a[0] - a[t -1]);
+    ord.pb({0, t - 1});
+    fore(i, t -1){
+        int xd = abs(a[i] - a[i+1]);
+        if(xd < mini){
+            mini = xd;
+            ord.pb({i, i + 1});
+        }
+    }
+    cout << ord[ord.size()- 1].ff + 1 << " " << ord[ord.size() - 1].ss + 1;
+
+}

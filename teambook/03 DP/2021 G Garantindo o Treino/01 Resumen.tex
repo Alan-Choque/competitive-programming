@@ -1,0 +1,154 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Debemos construir una cadena formada por ejercicios de tipo \texttt{A}
+y \texttt{B}. El ultimo ejercicio siempre debe ser \texttt{B}.
+
+Despues de un ejercicio \texttt{B}, Juan debe ejecutar el siguiente
+ejercicio.
+
+Despues de un ejercicio \texttt{A}, puede:
+
+\begin{itemize}
+    \item ejecutar el siguiente ejercicio; o
+    \item saltarlo y continuar con el ejercicio posterior.
+\end{itemize}
+
+Dado $N$, con $2\le N\le10^{15}$, queremos una sesion que tenga
+exactamente $N$ maneras diferentes de completarse.
+
+Si existen varias, imprimir la lexicograficamente menor.
+Si no existe ninguna, imprimir \texttt{IMPOSSIBLE}.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4
+
+Salida:
+ABAB
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Sea $f_i$ la cantidad de maneras de completar la sesion comenzando en
+la posicion $i$.
+
+Si el ejercicio es \texttt{B}:
+
+\[
+f_i=f_{i+1}.
+\]
+
+Si es \texttt{A}:
+
+\[
+f_i=f_{i+1}+f_{i+2}.
+\]
+
+Cada bloque maximal de $r$ letras \texttt{A} seguido de una
+\texttt{B} multiplica la cantidad de maneras por
+
+\[
+F_{r+2},
+\]
+
+donde
+
+\[
+F_1=F_2=1.
+\]
+
+Por ejemplo:
+
+\[
+AB \Rightarrow 2,
+\qquad
+AAB \Rightarrow 3,
+\qquad
+AAAAB \Rightarrow 8.
+\]
+
+Por tanto, si los bloques de letras \texttt{A} tienen longitudes
+$r_1,r_2,\ldots,r_t$, la cantidad total de maneras es
+
+\[
+\prod_{i=1}^{t}F_{r_i+2}.
+\]
+
+El problema se convierte en factorizar $N$ como producto de numeros de
+Fibonacci mayores que $1$.
+
+\textbf{Tecnica:}
+
+DP/memoizacion sobre divisores de $N$.
+
+Generamos todos los Fibonacci
+
+\[
+F_k\le10^{15},
+\qquad k\ge3.
+\]
+
+Definimos \texttt{possible(x)}:
+
+\begin{itemize}
+    \item \texttt{possible(1)=true};
+    \item para cada Fibonacci $f$ que divide a $x$, intentamos
+    \texttt{possible(x/f)}.
+\end{itemize}
+
+Los estados son divisores alcanzables de $N$, asi que la cantidad real
+de estados es pequena.
+
+\textbf{Construccion lexicograficamente minima:}
+
+Como \texttt{A < B}, una cadena con un bloque inicial de \texttt{A}
+mas largo es lexicograficamente menor.
+
+Por eso, en cada paso elegimos el Fibonacci \textbf{mas grande} que:
+
+\begin{itemize}
+    \item divide al valor restante; y
+    \item deja un cociente representable.
+\end{itemize}
+
+Si elegimos $F_k$, agregamos
+
+\[
+A^{k-2}B
+\]
+
+a la respuesta.
+
+Esto tambien ordena los bloques desde los mas largos hacia los mas
+cortos, que es exactamente el orden lexicograficamente minimo.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una cadena de decisiones genera una recurrencia Fibonacci.
+    \item Se pide invertir el proceso: construir una cadena con exactamente $N$ resultados.
+    \item Los bloques independientes multiplican la cantidad de maneras.
+    \item $N$ enorme pero con estructura multiplicativa: pensar en divisores/factorizacion de estados.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Hay menos de $75$ Fibonacci relevantes.
+
+Con memoizacion:
+
+\[
+O(D\cdot F)
+\]
+
+donde $D$ es la cantidad de divisores/estados alcanzados y $F$ la
+cantidad de Fibonacci considerados.
+
+\textbf{Problemas relacionados:}
+
+DP inversa, representaciones multiplicativas y construcciones
+lexicograficamente minimas.

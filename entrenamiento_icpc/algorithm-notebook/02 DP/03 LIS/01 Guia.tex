@@ -1,0 +1,81 @@
+\textbf{Que resuelve}
+
+LIS = Longest Increasing Subsequence.
+
+Dada una secuencia:
+\[
+a_1,a_2,\ldots,a_N,
+\]
+buscar la subsecuencia estrictamente creciente mas larga.
+
+No necesita ser contigua.
+
+\textbf{Version O(N^2)}
+
+\[
+dp[i]=1+\max_{j<i,\ a_j<a_i} dp[j].
+\]
+
+Sirve para:
+\[
+N\lesssim5000
+\]
+dependiendo del limite.
+
+\textbf{Version O(N log N)}
+
+Mantener:
+\[
+tails[k] =
+\text{menor valor final posible de una subsecuencia creciente de longitud }k+1.
+\]
+
+Para cada $x$:
+\begin{itemize}
+\item encontrar con \texttt{lower\_bound} la primera posicion $\ge x$;
+\item reemplazarla por $x$;
+\item si no existe, agregar $x$.
+\end{itemize}
+
+El tamano de \texttt{tails} es la LIS.
+
+\textbf{Estricto vs no decreciente}
+
+\begin{itemize}
+\item estrictamente creciente: \texttt{lower\_bound};
+\item no decreciente: \texttt{upper\_bound}.
+\end{itemize}
+
+Este detalle causa muchos WA.
+
+\textbf{Complejidad}
+
+\[
+O(N\log N).
+\]
+
+\textbf{Versiones importantes}
+
+\begin{itemize}
+\item reconstruir una LIS;
+\item LIS con pesos;
+\item LIS 2D;
+\item LIS sobre camino de arbol con rollback.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2023 C -- Caminhada na Montanha}.
+
+Para cada nodo se necesita LIS sobre el camino raiz--nodo.
+
+La estructura \texttt{tails} se mantiene durante DFS y cada cambio se revierte al salir.
+
+\textbf{Otra referencia}
+
+\textbf{2017 H -- Hipercampo} usa un ordenamiento geometrico que luego reduce una relacion 2D a LIS.
+
+\textbf{Alarma mental}
+
+``Seleccionar elementos manteniendo el orden original y exigir crecimiento''
+$\Rightarrow$ LIS.

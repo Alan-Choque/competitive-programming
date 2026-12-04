@@ -1,0 +1,101 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le100$ naves.
+
+En cada nave existen cuatro botones $A,B,C,D$. Cada boton lleva
+deterministicamente a alguna nave, y varios botones pueden llevar al
+mismo destino.
+
+Dados una nave inicial $S$, una nave final $T$ y una cantidad
+$L<2^{30}$ de viajes, contar cuantas secuencias distintas de
+exactamente $L$ botones llevan de $S$ a $T$.
+
+La respuesta se imprime modulo $10^4$.
+
+\textbf{Entrada:}
+
+$N$, $L$, $S$, $T$ y para cada nave los cuatro destinos de sus botones.
+
+\textbf{Salida:}
+
+Cantidad de secuencias de longitud exactamente $L$ que terminan en $T$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 2
+3 1
+1 2 2 2
+2 1 3 2
+2 2 3 1
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Si $A_{ij}$ es la cantidad de botones de la nave $i$ que llevan a la
+nave $j$, entonces
+
+\[
+(A^L)_{ST}
+\]
+
+es exactamente la cantidad de secuencias de $L$ movimientos de $S$ a
+$T$.
+
+Es un DP de caminos:
+
+\[
+dp_{\ell+1}[v]
+=
+\sum_u dp_\ell[u]\cdot A_{uv},
+\]
+
+pero $L$ es demasiado grande para avanzar capa por capa.
+
+\textbf{Tecnica:}
+
+Exponenciacion binaria de matrices.
+
+Construimos la matriz de transicion $A$ de tamano $N\times N$.
+Si dos o mas botones desde una misma nave llevan al mismo destino, el
+valor correspondiente de la matriz es $2$, $3$ o $4$.
+
+Calculamos
+
+\[
+A^L \pmod{10000}
+\]
+
+con binary exponentiation.
+
+Para $L=0$, $A^0=I$, por lo que la respuesta es $1$ si $S=T$ y $0$ en
+caso contrario.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide contar secuencias de exactamente $L$ transiciones.
+    \item El estado siguiente depende solo del estado actual.
+    \item Hay pocos estados, pero $L$ es enorme.
+    \item Una recurrencia lineal de transicion fija sugiere matriz.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N^3\log L).
+\]
+
+Con $N\le100$ y $\log L<30$ es suficiente.
+
+\textbf{Problemas hermanos:}
+
+2019 K -- Keep Calm y Vende Globos y 2022 K -- Kalel, la rana
+saltarina: en ambos reaparece la idea de un numero enorme de pasos pero
+un estado local pequeno.

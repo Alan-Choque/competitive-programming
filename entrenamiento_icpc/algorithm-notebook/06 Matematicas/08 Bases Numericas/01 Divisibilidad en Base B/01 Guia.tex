@@ -1,0 +1,68 @@
+\textbf{Idea}
+
+Si un numero esta escrito en base $B$:
+\[
+N=d_0B^{k}+d_1B^{k-1}+\cdots+d_k.
+\]
+
+Al trabajar modulo $B-1$:
+\[
+B\equiv1\pmod{B-1}.
+\]
+
+Entonces:
+\[
+N\equiv d_0+d_1+\cdots+d_k\pmod{B-1}.
+\]
+
+Es la generalizacion de la regla de divisibilidad por 9 en base 10.
+
+\textbf{Modulo B+1}
+
+\[
+B\equiv-1\pmod{B+1}.
+\]
+
+Entonces las potencias alternan:
+\[
+1,-1,1,-1,\ldots
+\]
+
+y:
+\[
+N
+\equiv
+\text{suma alternada de digitos}
+\pmod{B+1}.
+\]
+
+Generaliza la regla de divisibilidad por 11 en decimal.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item numero demasiado grande para convertirlo a entero;
+\item numero dado por digitos en base $B$;
+\item modulo $B-1$ o $B+1$;
+\item cambiar un solo digito para corregir divisibilidad.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2021 C -- Criando Multiplos}.
+
+Se permite disminuir un solo digito para hacer el numero divisible por:
+\[
+B+1.
+\]
+
+Usando:
+\[
+B\equiv-1,
+\]
+el residuo se convierte en una suma alternada y cada posicion puede analizarse en $O(1)$.
+
+\textbf{Regla mental}
+
+Base $B$ + modulo cercano a $B$
+$\Rightarrow$ sustituir $B$ por su residuo antes de hacer cualquier calculo pesado.

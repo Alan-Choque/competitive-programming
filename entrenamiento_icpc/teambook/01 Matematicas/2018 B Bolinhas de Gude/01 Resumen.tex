@@ -1,0 +1,80 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ bolitas en posiciones $(l_i,c_i)$ de un tablero.
+En un turno se elige una bolita y se disminuye una coordenada o ambas
+por la misma cantidad positiva.
+El jugador que mueve alguna bolita a $(0,0)$ gana inmediatamente.
+Determinar si el primer jugador puede ganar con juego optimo.
+
+\textbf{Entrada:}
+
+$1\le N\le1000$ y para cada bolita $1\le l_i,c_i\le100$.
+
+\textbf{Salida:}
+
+\texttt{Y} si el primer jugador puede forzar la victoria, o \texttt{N} en caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+1
+1 2
+
+Salida:
+N
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada bolita es un juego imparcial independiente.
+Mientras ninguna bolita permita ganar inmediatamente, la posicion completa
+es la suma disjunta de esos juegos.
+
+Si una bolita esta en $(x,x)$, el jugador actual puede moverla directamente
+a $(0,0)$ y gana de inmediato.
+
+Para los demas estados, evitamos movimientos que dejan una bolita con
+alguna coordenada cero o con coordenadas iguales, porque entregarian al
+oponente una victoria inmediata.
+
+\textbf{Tecnica:}
+
+Teorema de Sprague-Grundy.
+
+Para cada estado seguro $(a,b)$ calculamos
+
+\[
+g(a,b)=\operatorname{mex}\{g(\text{estado alcanzable})\}.
+\]
+
+Como las coordenadas son como maximo $100$, se pueden memorizar todos los
+estados posibles.
+
+Para varias bolitas, el Grundy total es
+
+\[
+G=g_1\oplus g_2\oplus\cdots\oplus g_N.
+\]
+
+Si $G\neq0$, el primer jugador tiene estrategia ganadora.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Dos jugadores, informacion perfecta y sin azar.
+    \item Ambos tienen exactamente los mismos movimientos disponibles.
+    \item Existen varios componentes independientes y en cada turno se modifica solo uno.
+    \item Se pregunta solamente quien gana con juego optimo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Precalculo sobre $O(100^2)$ estados; luego $O(N)$ para combinar las bolitas.
+
+\textbf{Problema hermano:}
+
+2022 B -- Brincando piedras: nuevamente la suma de juegos independientes
+se reduce a XOR/Nim, aunque alli aparece ademas probabilidad.

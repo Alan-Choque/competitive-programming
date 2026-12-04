@@ -1,0 +1,76 @@
+\textbf{Que resuelve}
+
+Un Persistent Segment Tree conserva versiones anteriores de la estructura.
+
+Cada update crea una nueva raiz.
+
+En vez de copiar todo el arbol, solo copiamos los nodos del camino modificado:
+\[
+O(\log N)
+\]
+nodos nuevos por version.
+
+\textbf{Caso clasico: k-esimo en subarreglo}
+
+Construimos una version por prefijo:
+\[
+root[i]
+=
+\text{frecuencias de }a[1..i].
+\]
+
+Para consultar $[l,r]$:
+restamos implicitamente:
+\[
+root[r]-root[l-1].
+\]
+
+En cada nivel sabemos cuantos elementos del intervalo caen en la mitad izquierda.
+
+Eso permite bajar hacia el k-esimo.
+
+\textbf{Complejidad}
+
+Construccion:
+\[
+O(N\log V).
+\]
+
+K-esimo:
+\[
+O(\log V).
+\]
+
+Memoria:
+\[
+O(N\log V).
+\]
+
+$V$ es el numero de valores distintos despues de compression.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas consultas k-esimo en subarreglos;
+\item versiones historicas;
+\item necesitamos ``estado despues de los primeros i elementos'';
+\item order statistics en rangos estaticos.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2016 B -- Batata Quente [avanzado]}.
+
+Despues de reducir el functional graph a un arreglo de valores $a_i$, cada consulta de rango necesita localizar donde la cantidad de valores $\le X$ cruza la mitad.
+
+Se utiliza Persistent Segment Tree sobre prefijos para order statistics.
+
+\textbf{Advertencia}
+
+Es una estructura avanzada. Si existe una solucion offline mas simple o los limites permiten otra tecnica, preferirla.
+
+Se conserva porque su patron de:
+\[
+root[r]-root[l-1]
+\]
+es extremadamente reusable.

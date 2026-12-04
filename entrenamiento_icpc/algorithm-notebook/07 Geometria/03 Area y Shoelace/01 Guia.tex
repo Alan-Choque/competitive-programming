@@ -1,0 +1,58 @@
+\textbf{Area de triangulo}
+
+Doble area:
+\[
+2A=|cross(A,B,C)|.
+\]
+
+Trabajar con doble area evita fracciones.
+
+\textbf{Shoelace}
+
+Para poligono simple con vertices en orden:
+\[
+P_0,P_1,\ldots,P_{N-1},
+\]
+el doble del area orientada es:
+\[
+S=
+\sum_{i=0}^{N-1}
+(x_i y_{i+1}-y_i x_{i+1}),
+\]
+con indices modulo $N$.
+
+Area:
+\[
+A=\frac{|S|}{2}.
+\]
+
+\textbf{Orientacion del poligono}
+
+\begin{itemize}
+\item $S>0$: antihorario;
+\item $S<0$: horario.
+\end{itemize}
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item area de poligono;
+\item orientacion global;
+\item triangulacion por abanico;
+\item trabajar con areas exactas .0/.5 para coordenadas enteras.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 G -- Geometria Triangular} calcula pesos de triangulos mediante producto cruzado y trabaja con doble area para evitar floating point.
+
+\textbf{Regla mental}
+
+Coordenadas enteras + area:
+mantener \textbf{doble area entera} hasta la salida.

@@ -1,0 +1,68 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Tenemos un tablero $N\times N$. Se recorren sus celdas en espiral empezando en $(1,1)$: derecha, abajo, izquierda, arriba, y se repite el patron hasta llenar el tablero.
+
+Dado $B$, se pide la fila y columna de la celda visitada en la posicion $B$ del recorrido.
+
+\textbf{Entrada:}
+
+Dos enteros $N$ y $B$, con $1\le N\le 2^{30}$ y $1\le B\le N^2$.
+
+\textbf{Salida:}
+
+Las coordenadas $(L,C)$ de la celda que recibe el grano numero $B$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+8 53
+
+Salida:
+4 6
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La espiral esta formada por capas cuadradas concentricas. No debemos simular las $N^2$ posiciones; basta descubrir en que capa cae $B$ y luego calcular su desplazamiento dentro del perimetro de esa capa.
+
+\textbf{Tecnica:}
+
+Capas + aritmetica.
+
+Para una capa $t$ indexada desde $0$, el lado del cuadrado restante es
+
+\[
+s=N-2t.
+\]
+
+La cantidad de celdas visitadas antes de comenzar esa capa es
+
+\[
+N^2-s^2.
+\]
+
+Buscamos la mayor capa $t$ tal que
+
+\[
+N^2-(N-2t)^2 < B.
+\]
+
+Esto puede hacerse con busqueda binaria en $O(\log N)$.
+
+Una vez encontrada la capa, convertimos $B$ a un offset desde su esquina superior izquierda y determinamos si cae en el lado superior, derecho, inferior o izquierdo.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Recorrido determinista en espiral o por capas.
+    \item $N$ es demasiado grande para construir la matriz.
+    \item Solo preguntan por una posicion concreta del recorrido.
+    \item El numero de elementos por capa tiene una formula simple.
+\end{itemize}
+
+\textbf{Complejidad:} $O(\log N)$ tiempo y $O(1)$ memoria.
+
+\textbf{Idea reutilizable:} ante espirales gigantes, pensar primero en ``cuantas posiciones hay antes de esta capa'' y solo despues ubicar el offset dentro del borde.

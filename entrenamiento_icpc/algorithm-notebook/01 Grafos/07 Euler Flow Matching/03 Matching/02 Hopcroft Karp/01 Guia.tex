@@ -1,0 +1,47 @@
+\textbf{Que resuelve}
+
+Maximum Bipartite Matching, igual que Kuhn, pero mas eficiente en grafos grandes.
+
+\textbf{Complejidad}
+
+\[
+O(E\sqrt V).
+\]
+
+\textbf{Idea}
+
+Kuhn busca un camino aumentante por vez.
+
+Hopcroft-Karp:
+\begin{enumerate}
+\item BFS encuentra la longitud minima de los caminos aumentantes actuales.
+\item DFS encuentra varios caminos aumentantes vertex-disjoint de esa misma longitud.
+\end{enumerate}
+
+Asi aumentamos muchas parejas por fase.
+
+\textbf{Alarmas}
+
+Las mismas que en matching bipartito:
+\begin{itemize}
+\item dos conjuntos;
+\item compatibilidades;
+\item cada vertice se usa como maximo una vez;
+\item maximizar numero de parejas.
+\end{itemize}
+
+La diferencia es principalmente de limites:
+\begin{itemize}
+\item Kuhn: simple y suficiente para muchos casos.
+\item Hopcroft-Karp: preferir si $V,E$ llegan a $10^5$ o mas.
+\end{itemize}
+
+\textbf{No confundir con Hungarian}
+
+Hopcroft-Karp maximiza \textbf{cantidad} de parejas en un grafo sin pesos.
+
+Hungarian optimiza \textbf{costo/beneficio} de una asignacion uno-a-uno.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema puro de Hopcroft-Karp. Se incluye por ser plantilla estandar de Regional/ICPC.

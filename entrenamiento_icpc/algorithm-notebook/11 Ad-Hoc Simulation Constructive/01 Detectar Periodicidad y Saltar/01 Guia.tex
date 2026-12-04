@@ -1,0 +1,85 @@
+\textbf{Patron}
+
+Tenemos una transicion determinista:
+\[
+state_{t+1}=f(state_t).
+\]
+
+Si el conjunto de estados posibles es finito, eventualmente un estado se repite.
+
+Desde ese momento aparece un ciclo.
+
+\textbf{Estructura}
+
+\[
+\text{prefijo no ciclico}
++
+\text{ciclo}.
+\]
+
+Si detectamos:
+\[
+state_a=state_b,
+\]
+entonces el periodo es:
+\[
+L=b-a.
+\]
+
+Para llegar a un tiempo enorme $T$ podemos saltar:
+\[
+\left\lfloor\frac{T-a}{L}\right\rfloor
+\]
+ciclos completos.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $T$ hasta $10^{18}$;
+\item el estado es pequeno;
+\item proceso totalmente determinista;
+\item toggles, automatas, simulaciones modulo algo.
+\end{itemize}
+
+\textbf{Como guardar estados}
+
+Si el estado cabe en entero:
+\[
+unordered\_map<State,time>.
+\]
+
+Si es un vector pequeño:
+\begin{itemize}
+\item codificarlo;
+\item usar map/unordered\_map con hash;
+\item o Floyd si solo necesitamos ciclo y no metadata acumulada.
+\end{itemize}
+
+\textbf{Floyd}
+
+Tortoise and Hare encuentra ciclo en:
+\[
+O(\mu+\lambda)
+\]
+tiempo y:
+\[
+O(1)
+\]
+memoria.
+
+Pero si necesitamos saltar usando valores acumulados, guardar tiempos suele ser mas comodo.
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 I -- Interruptores}.
+
+Las operaciones de toggle tienen estructura XOR/involutiva y el proceso presenta una periodicidad pequena. La leccion reusable es buscar repeticion de estados antes de simular cantidades enormes de pasos.
+
+\textbf{Referencia cruzada}
+
+Para functional graphs y saltos por potencias de dos:
+\begin{verbatim}
+01 Grafos/
+  Parte 2/
+  Functional Graph / Binary Lifting
+\end{verbatim}

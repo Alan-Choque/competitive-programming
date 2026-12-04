@@ -1,0 +1,37 @@
+\textbf{Tree DP pertenece conceptualmente a DP, pero no duplicamos codigo.}
+
+La plantilla y explicacion completa ya estan en:
+
+\begin{verbatim}
+01 Grafos/
+  06 Arboles/
+    05 Tree DP/
+\end{verbatim}
+
+\textbf{Cuando reconocerla}
+
+\begin{itemize}
+\item la estructura es un arbol;
+\item una vez fijado el estado de $u$, los subarboles de sus hijos son independientes;
+\item el padre solo necesita una cantidad pequena de informacion sobre cada hijo.
+\end{itemize}
+
+Estados frecuentes:
+\begin{itemize}
+\item tomar/no tomar;
+\item conectado/no conectado al padre;
+\item cubierto/no cubierto;
+\item cantidad de elementos seleccionados;
+\item mejor camino que sale hacia el padre.
+\end{itemize}
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item 2019 D -- Denuncia Premiada.
+\item 2022 G -- Geometria Triangular: Weighted Vertex Cover sobre el arbol dual.
+\end{itemize}
+
+\textbf{Regla del notebook}
+
+Cuando un algoritmo pertenece naturalmente a dos categorias, guardamos \textbf{una sola plantilla} y usamos referencias cruzadas. Asi evitamos duplicar codigo y paginas.

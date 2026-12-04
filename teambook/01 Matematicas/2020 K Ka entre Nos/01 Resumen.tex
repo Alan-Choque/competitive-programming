@@ -1,0 +1,79 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Tenemos un grafo no dirigido de $P\le100$ jugadores. Debemos dividirlos en como maximo dos grupos.
+
+Para cada jugador, la cantidad de amigos que quedan en su mismo grupo debe ser impar.
+
+Determinar si existe alguna particion que cumpla todas las restricciones.
+
+\textbf{Entrada:}
+
+$P,F$ y las $F$ amistades del grafo.
+
+\textbf{Salida:}
+
+\texttt{Y} si existe una particion valida, o \texttt{N} en caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+5 5
+3 5
+3 1
+1 4
+2 5
+2 4
+
+Respuesta: N
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La frase importante es \textbf{cantidad impar}. Una particion en dos grupos se representa con una variable binaria $x_i$ por jugador.
+
+Si el grado de $i$ es par, la condicion equivale a
+
+\[
+\bigoplus_{j\in N(i)}x_j=1.
+\]
+
+Si el grado de $i$ es impar, equivale a
+
+\[
+x_i\oplus\bigoplus_{j\in N(i)}x_j=0.
+\]
+
+XOR es suma modulo 2, asi que todo el problema se convierte en un sistema lineal sobre $GF(2)$.
+
+\textbf{Tecnica:}
+
+Gaussian Elimination sobre $GF(2)$.
+
+Construimos una ecuacion por vertice y comprobamos si el sistema es consistente. No necesitamos encontrar una particion concreta: basta detectar si aparece una fila
+
+\[
+0=1.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Cada objeto tiene una decision binaria.
+    \item Las restricciones hablan de par o impar.
+    \item Importa solo la paridad de una suma de variables booleanas.
+    \item Varias restricciones XOR deben satisfacerse simultaneamente.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(P^3)$ conceptualmente; usando bitsets la constante disminuye mucho.
+
+\textbf{Problemas hermanos:}
+
+2015 L -- Loteria.
+
+2018 M -- Modificando SAT.
+
+Los tres esconden un sistema lineal sobre $GF(2)$ detras de una historia distinta.

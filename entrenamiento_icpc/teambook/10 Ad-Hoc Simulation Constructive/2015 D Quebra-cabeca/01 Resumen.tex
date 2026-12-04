@@ -1,0 +1,265 @@
+\textbf{Rating estimado:} 1400
+
+\textbf{Enunciado resumido:}
+
+Tenemos una grilla de:
+
+\[
+L\times C,
+\qquad
+1\le L,C\le100.
+\]
+
+Cada celda contiene el nombre de una variable, formado por exactamente
+dos letras minusculas.
+
+Una misma variable puede aparecer varias veces.
+
+Para cada fila conocemos la suma de los valores de todas las variables
+que aparecen en ella, contando repeticiones.
+
+Tambien conocemos la suma de cada columna.
+
+Debemos determinar el valor entero de todas las variables.
+
+El problema garantiza:
+
+\begin{itemize}
+    \item una solucion unica;
+    \item durante el proceso siempre existe alguna fila o columna donde
+    solo queda \textbf{una variable distinta desconocida}.
+\end{itemize}
+
+\textbf{Ejemplo simplificado:}
+
+Si una ecuacion es:
+
+\[
+aa+bb+aa=11
+\]
+
+y ya sabemos:
+
+\[
+aa=4,
+\]
+
+entonces:
+
+\[
+2\cdot4+bb=11
+\]
+
+y obtenemos:
+
+\[
+bb=3.
+\]
+
+\textbf{Que se pide realmente:}
+
+Cada fila y columna es una ecuacion lineal.
+
+Pero no necesitamos eliminacion Gaussiana general.
+
+La garantia especial del enunciado permite resolver el sistema mediante
+\textbf{propagacion de restricciones}:
+
+\[
+\text{ecuacion con una sola incognita}
+\rightarrow
+\text{resolver variable}
+\rightarrow
+\text{actualizar otras ecuaciones}.
+\]
+
+\textbf{Patron escondido:}
+
+Es el mismo patron de muchos problemas de propagacion:
+
+\begin{itemize}
+    \item Sudoku cuando una casilla queda forzada;
+    \item topological processing cuando un nodo llega a grado cero;
+    \item ecuaciones donde una unica variable sigue desconocida.
+\end{itemize}
+
+La clave es usar una cola de elementos que actualmente son resolubles.
+
+\textbf{Tecnica principal:}
+
+Constraint Propagation / Queue Processing.
+
+Para cada ecuacion guardamos:
+
+\begin{itemize}
+    \item su suma objetivo:
+    \[
+    target[e];
+    \]
+    \item cuanto falta por explicar con variables desconocidas:
+    \[
+    remaining[e];
+    \]
+    \item cuantas \textbf{variables distintas} siguen sin conocerse:
+    \[
+    unknown[e].
+    \]
+\end{itemize}
+
+Tambien guardamos, para cada variable, en que ecuaciones aparece y con
+que multiplicidad.
+
+\textbf{Paso 1: construir coeficientes.}
+
+Si una variable aparece tres veces en una fila, su coeficiente en esa
+ecuacion es:
+
+\[
+3.
+\]
+
+Por eso no basta con contar celdas desconocidas: debemos contar
+variables \textbf{distintas} desconocidas y conservar su multiplicidad.
+
+\textbf{Paso 2: inicializar la cola.}
+
+Toda ecuacion que tenga:
+
+\[
+unknown[e]=1
+\]
+
+puede resolver una variable.
+
+La agregamos a una cola.
+
+\textbf{Paso 3: resolver.}
+
+Supongamos que en una ecuacion solo queda desconocida la variable $x$
+y aparece $coef$ veces.
+
+Entonces:
+
+\[
+coef\cdot x=remaining[e].
+\]
+
+Por tanto:
+
+\[
+x=
+\frac{remaining[e]}{coef}.
+\]
+
+La solucion es entera por garantia del problema.
+
+\textbf{Paso 4: propagar.}
+
+Cuando descubrimos:
+
+\[
+x=v,
+\]
+
+recorremos todas las ecuaciones donde aparece $x$.
+
+Si su coeficiente es $c$:
+
+\[
+remaining[e]
+\mathrel{-}=
+c\cdot v.
+\]
+
+Ademas:
+
+\[
+unknown[e]--.
+\]
+
+Si alguna nueva ecuacion llega a:
+
+\[
+unknown[e]=1,
+\]
+
+la agregamos a la cola.
+
+Repetimos hasta resolver todas las variables usadas.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Hay muchas restricciones locales relacionadas entre si.
+    \item El enunciado garantiza que siempre aparece una restriccion con
+    una unica incognita.
+    \item Resolver una variable simplifica otras restricciones.
+    \item Buscar un proceso de:
+    \[
+    resolver\rightarrow propagar\rightarrow resolver.
+    \]
+    \item Una cola suele evitar escanear toda la entrada repetidamente.
+\end{itemize}
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Una empresa tiene varias facturas.
+
+Cada factura contiene cantidades de varios productos y conocemos el
+precio total de cada factura.
+
+Algunos productos aparecen varias veces en una misma factura.
+
+Se garantiza que siempre existe alguna factura donde solo queda un
+producto cuyo precio aun no conocemos.
+
+Queremos recuperar el precio de todos los productos.
+
+La solucion es exactamente la misma propagacion por cola.
+
+\textbf{Trampa comun:}
+
+Contar ``celdas desconocidas'' en vez de ``variables distintas
+desconocidas''.
+
+Por ejemplo:
+
+\[
+aa+aa+bb=10
+\]
+
+tiene solamente dos variables desconocidas, no tres.
+
+Cuando $aa$ se conoce, la ecuacion queda con una unica variable
+desconocida $bb$, pero el coeficiente de $aa$ era $2$.
+
+Otra trampa es usar Gauss $O(V^3)$ sin aprovechar la garantia especial
+del problema.
+
+\textbf{Complejidad:}
+
+Hay como maximo:
+
+\[
+L\cdot C\le10^4
+\]
+
+celdas.
+
+Cada aparicion de una variable se procesa una cantidad constante de
+veces.
+
+Por tanto, la solucion es esencialmente:
+
+\[
+O(LC+V(L+C))
+\]
+
+con la representacion simple, y en la practica lineal respecto al
+tamano del puzzle.
+
+\textbf{Que debo aprender:}
+
+Cuando un problema garantiza que siempre existe una restriccion con una
+unica incognita, casi siempre esta invitando a una solucion de
+\textbf{propagacion}, no a resolver el sistema general.

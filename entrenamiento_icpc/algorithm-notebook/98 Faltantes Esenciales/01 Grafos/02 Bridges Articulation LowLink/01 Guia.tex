@@ -1,0 +1,68 @@
+\textbf{Que resuelve}
+
+En un grafo no dirigido:
+
+\begin{itemize}
+\item \textbf{bridge}: arista cuya eliminacion aumenta el numero de componentes;
+\item \textbf{articulation point}: vertice cuya eliminacion aumenta el numero de componentes.
+\end{itemize}
+
+\textbf{DFS Low-Link}
+
+Guardamos:
+
+\[
+tin[u]=\text{tiempo de entrada de }u,
+\]
+
+\[
+low[u]=\text{menor tin alcanzable desde el subarbol de }u
+\]
+usando aristas del DFS y como maximo una arista de retorno hacia arriba.
+
+Para una arista de arbol $(u,v)$:
+
+\textbf{Bridge} si:
+
+\[
+low[v]>tin[u].
+\]
+
+\textbf{Articulation} para $u$ no raiz si existe hijo $v$ con:
+
+\[
+low[v]\ge tin[u].
+\]
+
+La raiz es articulacion si tiene al menos dos hijos DFS.
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item carretera critica;
+\item enlace cuya eliminacion desconecta;
+\item nodo critico;
+\item robustez de red;
+\item biconectividad / cactus como extensiones.
+\end{itemize}
+
+\textbf{Aristas paralelas}
+
+No conviene identificar la arista padre solo por ``v == parent''.
+
+Usar un \textbf{id de arista} para que las paralelas se manejen correctamente.
+
+\textbf{Relacion con SCC}
+
+Ambas tecnicas usan DFS + low-link, pero:
+
+\begin{itemize}
+\item bridges/articulation: grafo no dirigido;
+\item SCC Tarjan: grafo dirigido y otra interpretacion de low.
+\end{itemize}

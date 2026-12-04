@@ -1,0 +1,52 @@
+\textbf{Mapa rapido: tecnicas avanzadas selectivas}
+
+Este bloque contiene tecnicas que vale la pena reconocer y llevar como plantilla,
+pero que \textbf{no deben competir mentalmente} con BFS, Dijkstra, DSU, DP, Fenwick,
+Segment Tree, Binary Search, etc.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Senal} & \textbf{Tecnica candidata} \\
+\hline
+DP con minimo/maximo de rectas & Convex Hull Trick \\
+Pendientes/queries sin orden monotono & Li Chao Tree \\
+Muchas consultas estaticas de subarreglo & Mo's Algorithm \\
+Queries de distancia dinamicas en arbol & Centroid Decomposition \\
+Dependencia offline en 2--3 dimensiones & CDQ Divide \& Conquer \\
+Necesitamos deshacer uniones & DSU Rollback \\
+Conectividad dinamica offline & DSU Rollback + Segment Tree de tiempo \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Regla de prioridad}
+
+Antes de usar cualquiera de estas tecnicas:
+
+\begin{enumerate}
+\item intentar una solucion estandar mas simple;
+\item demostrar la propiedad que la tecnica necesita;
+\item verificar que los limites realmente exigen esa optimizacion;
+\item usar una plantilla ya probada, no improvisarla en competencia.
+\end{enumerate}
+
+\textbf{Que NO duplicamos aqui}
+
+Ya estan documentados en otros bloques:
+
+\begin{itemize}
+\item Persistent Segment Tree;
+\item Parallel Binary Search;
+\item NTT;
+\item HLD;
+\item Small-to-Large;
+\item Dinic / Matching;
+\item SOS / FWT.
+\end{itemize}
+
+\textbf{Referencia Maratona mas directa}
+
+\textbf{2016 J -- Jogos Olimpicos} es una referencia de optimizacion con envolvente de rectas / Convex Hull Trick.
+
+Otras tecnicas de este bloque se incluyen como herramientas genericas de Regional/ICPC aunque no exista un problema conservado limpio que las represente.

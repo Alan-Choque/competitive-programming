@@ -1,0 +1,86 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+Tenemos 8 containers colocados en una grilla de $2\times4$.
+Podemos intercambiar dos containers que ocupen posiciones adyacentes horizontal o verticalmente.
+
+El costo de un intercambio es la suma de los pesos de los dos containers movidos.
+Dadas una configuracion inicial y una final con los mismos containers, encontrar el costo total minimo
+para transformar una en la otra.
+
+\textbf{Entrada:}
+
+Cuatro filas de cuatro enteros: las dos primeras describen la configuracion inicial y las dos ultimas
+la configuracion final. Los pesos estan entre 1 y 1000.
+
+\textbf{Salida:}
+
+Costo minimo de transformacion.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+1 2 3 4
+5 10 7 8
+1 2 3 4
+5 8 7 10
+
+Salida:
+50
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La configuracion completa es el vertice del grafo.
+
+Hay solamente 8 posiciones, por lo que existen como maximo
+
+\[
+8! = 40320
+\]
+
+permutaciones distintas.
+
+Cada intercambio valido crea una arista entre dos configuraciones. Como los intercambios tienen
+costos positivos, buscamos un shortest path ponderado en este grafo implicito.
+
+\textbf{Tecnica:}
+
+Dijkstra sobre grafo de estados.
+
+Una configuracion se representa con un arreglo de 8 valores. Desde ella generamos las 10 posibles
+parejas adyacentes de la grilla $2\times4$:
+6 horizontales y 4 verticales.
+
+Al intercambiar posiciones $i$ y $j$, el costo de la arista es
+
+\[
+w_i+w_j.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item El objeto completo cambia mediante operaciones locales.
+    \item El numero de objetos es muy pequeno (aqui 8).
+    \item Cada configuracion puede verse como un estado.
+    \item Se pide minimo costo y cada operacion tiene costo positivo.
+    \item Pensar en Dijkstra sobre configuraciones, no en una formula sobre posiciones individuales.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Como maximo $8!$ estados y 10 transiciones por estado:
+
+\[
+O(8!\log(8!))
+\]
+
+con una constante pequena.
+
+\textbf{Problemas hermanos:}
+
+2015 A -- Mania de Par tambien usa Dijkstra sobre un espacio de estados ampliado.
+El patron general es: estado pequeno + operaciones locales + costo positivo.

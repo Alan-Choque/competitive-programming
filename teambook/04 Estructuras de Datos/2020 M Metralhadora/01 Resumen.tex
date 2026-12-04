@@ -1,0 +1,149 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^5$ enemigos en puntos $(x_i,y_i)$ con $x_i>0$.
+
+Una metralhadora se coloca en un punto entero $(x_m,y_m)$ con $x_m<0$.
+Su cono de vision esta limitado por las rectas
+
+\[
+y=y_m\pm\frac{x-x_m}{2}.
+\]
+
+Cada consulta determina una posicion de la metralhadora, pero las
+coordenadas dependen de la respuesta anterior, asi que las consultas
+son online.
+
+Debemos listar implicitamente todos los enemigos alcanzados y calcular
+una puntuacion basada en sus indices ordenados.
+
+La suma total de enemigos alcanzados entre todas las consultas es como
+maximo $10^6$.
+
+\textbf{Patron escondido:}
+
+Proyectamos cada cono sobre la recta vertical $x=0$.
+
+Para un enemigo $(x_i,y_i)$ obtenemos el intervalo
+
+\[
+I_i=
+[\,2y_i-x_i,\;2y_i+x_i\,].
+\]
+
+Para una metralhadora $(x_m,y_m)$ obtenemos
+
+\[
+Q=
+[\,2y_m+x_m,\;2y_m-x_m\,].
+\]
+
+La metralhadora alcanza al enemigo $i$ si y solo si los dos intervalos
+se intersectan:
+
+\[
+I_i\cap Q\ne\varnothing.
+\]
+
+Equivalente a:
+
+\[
+L_i\le R_Q
+\quad\text{y}\quad
+R_i\ge L_Q.
+\]
+
+Ahora el problema es reportar intervalos estaticos que intersectan un
+intervalo de consulta.
+
+\textbf{Tecnica:}
+
+Segment Tree de reporte de intervalos.
+
+Ordenamos los enemigos por su extremo izquierdo $L_i$.
+
+Para una consulta $[L_Q,R_Q]$:
+
+\begin{enumerate}
+    \item con binary search encontramos el ultimo enemigo con
+    \[
+    L_i\le R_Q;
+    \]
+    \item solo ese prefijo puede contener respuestas;
+    \item construimos un Segment Tree sobre ese orden y cada nodo guarda
+    \[
+    \max R_i
+    \]
+    de su rango;
+    \item al recorrer el prefijo, si un nodo cumple
+    \[
+    \max R_i<L_Q,
+    \]
+    lo descartamos completo;
+    \item las hojas restantes son exactamente los enemigos alcanzados.
+\end{enumerate}
+
+Como cada nodo visitado que no se poda contiene al menos una respuesta,
+el costo es proporcional al numero real de enemigos reportados.
+
+\textbf{Puntuacion:}
+
+Ordenamos los indices alcanzados:
+
+\[
+i_0<i_1<\cdots<i_{k-1}.
+\]
+
+Precalculamos:
+
+\[
+pow[j]=5782344^j\bmod(10^9+7)
+\]
+
+y calculamos
+
+\[
+score=
+\sum_{j=0}^{k-1} i_j\,pow[j]
+\bmod(10^9+7).
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una condicion geometrica se convierte en interseccion de intervalos.
+    \item Los objetos son estaticos y las consultas son online.
+    \item Se necesita reportar los elementos, no solo contarlos.
+    \item Existe una cota sobre el total de elementos reportados.
+    \item Segment Tree con maximo permite podar regiones sin respuestas.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Construccion:
+
+\[
+O(N\log N).
+\]
+
+Consulta que reporta $k$ enemigos:
+
+\[
+O(\log N+k\log N)
+\]
+
+en esta implementacion.
+
+Como
+
+\[
+\sum k\le10^6,
+\]
+
+es suficientemente rapido.
+
+\textbf{Problemas relacionados:}
+
+Interval stabbing/reporting, interval trees, persistent segment trees y
+2D dominance queries.

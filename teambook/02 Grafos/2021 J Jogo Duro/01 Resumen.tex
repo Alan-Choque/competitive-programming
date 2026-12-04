@@ -1,0 +1,104 @@
+\textbf{Rating estimado:} 2800
+
+\textbf{Enunciado resumido:}
+
+Ha $N\le50$ jogadores e $M\le50$ posicoes em uma linha.
+
+O jogador $i$ ganha performance $P_{i,j}$ se for colocado na posicao
+$j$.
+
+Existem $K\le50$ pares de melhores amigos. Para cada par colocado nas
+posicoes $a$ e $b$, perdemos
+
+\[
+C|a-b|.
+\]
+
+Encontrar a maior performance total possivel.
+
+\textbf{Padrao escondido:}
+
+Temos rotulos ordenados $1,\ldots,M$ e uma penalidade entre pares dada
+pela distancia absoluta entre os rotulos.
+
+A funcao $|a-b|$ pode ser decomposta em varios cortes binarios.
+
+\textbf{Tecnica:}
+
+Transformamos o problema em Min-Cut.
+
+Para cada jogador $i$ e cada fronteira $t=1,\ldots,M-1$, definimos
+
+\[
+x_{i,t}=1 \iff pos_i>t.
+\]
+
+A posicao fica
+
+\[
+pos_i=1+\sum_t x_{i,t}.
+\]
+
+Precisamos impor monotonicidade:
+
+\[
+x_{i,t+1}\le x_{i,t}.
+\]
+
+Isso e feito com arestas de capacidade infinita.
+
+Para amigos $u,v$,
+
+\[
+|pos_u-pos_v|
+=
+\sum_t |x_{u,t}-x_{v,t}|.
+\]
+
+Logo, para cada fronteira $t$, adicionamos uma aresta nao dirigida de
+capacidade $C$ entre os dois estados.
+
+A performance individual vira um custo unario. Seja
+
+\[
+D_i(j)=\max_k P_{i,k}-P_{i,j}.
+\]
+
+Minimizar
+
+\[
+\sum_i D_i(pos_i)
++
+C\sum_{(u,v)}|pos_u-pos_v|
+\]
+
+e equivalente a maximizar a performance original.
+
+Qualquer funcao unaria sobre rotulos pode ser escrita por diferencas
+
+\[
+D_i(j+1)-D_i(j),
+\]
+
+que viram arestas para a fonte ou para o sorvedouro.
+
+Depois basta executar Max-Flow/Min-Cut.
+
+\textbf{Sinais para reconhecerlo:}
+
+\begin{itemize}
+    \item Cada item escolhe uma posicao/rotulo ordenado.
+    \item Existe custo arbitrario por item e rotulo.
+    \item Pares pagam $C|a-b|$.
+    \item Distancia absoluta entre rotulos sugere decompor por fronteiras.
+    \item Problema de otimizacao discreta que vira Graph Cuts.
+\end{itemize}
+
+\textbf{Complexidade:}
+
+A rede possui $O(NM)$ vertices e $O((N+K)M)$ arestas.
+Com Dinic e os limites do problema, cabe confortavelmente.
+
+\textbf{Problemas relacionados:}
+
+Ishikawa graph, multi-label min-cut e energias convexas em rotulos ordenados.

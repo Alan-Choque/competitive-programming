@@ -1,0 +1,100 @@
+\textbf{Plantilla mental}
+
+Muchos problemas no tienen un arreglo explicito.
+
+Tenemos una funcion:
+\[
+check(x).
+\]
+
+Si:
+\[
+check(x)=
+false,false,\ldots,false,true,true,\ldots
+\]
+queremos el \textbf{primer true}.
+
+Si:
+\[
+check(x)=
+true,true,\ldots,true,false,false,\ldots
+\]
+queremos el \textbf{ultimo true}.
+
+\textbf{First True}
+
+Invariante:
+la respuesta esta dentro de:
+\[
+[lo,hi].
+\]
+
+Usar:
+\[
+mid=lo+(hi-lo)/2.
+\]
+
+Si:
+\[
+check(mid)=true,
+\]
+guardamos la mitad izquierda:
+\[
+hi=mid.
+\]
+
+Si no:
+\[
+lo=mid+1.
+\]
+
+\textbf{Last True}
+
+Para evitar loop infinito, usar mid sesgado hacia arriba:
+\[
+mid=lo+\frac{hi-lo+1}{2}.
+\]
+
+Si:
+\[
+check(mid)=true,
+\]
+\[
+lo=mid.
+\]
+
+Si no:
+\[
+hi=mid-1.
+\]
+
+\textbf{Por que el sesgo importa}
+
+Con dos elementos:
+\[
+lo=5,\ hi=6.
+\]
+
+Si usamos mid hacia abajo:
+\[
+mid=5.
+\]
+
+Si hacemos:
+\[
+lo=mid,
+\]
+no avanzamos.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item frontera monotona;
+\item minimo valido;
+\item maximo valido;
+\item no existe un arreglo, pero si un predicado.
+\end{itemize}
+
+\textbf{Regla practica}
+
+Memorizar \textbf{una plantilla de first true} y \textbf{una de last true}. No improvisar variantes durante competencia.

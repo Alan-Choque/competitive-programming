@@ -1,0 +1,69 @@
+\textbf{Que resuelve}
+
+A veces necesitamos mantener una estructura que representa exactamente el camino desde la raiz hasta el nodo actual.
+
+Durante DFS:
+\begin{enumerate}
+\item al entrar a $u$, aplicamos el cambio de $u$;
+\item resolvemos la respuesta de $u$;
+\item procesamos hijos;
+\item al salir, revertimos exactamente el cambio.
+\end{enumerate}
+
+Esto se llama \textbf{rollback}.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item respuesta para cada nodo depende del camino raiz--nodo;
+\item la estructura puede actualizarse y deshacerse;
+\item cada rama debe ver solo su propio historial.
+\end{itemize}
+
+\textbf{Ejemplos de estructuras rollback}
+
+\begin{itemize}
+\item vector \texttt{tails} de LIS;
+\item multiset;
+\item mapa de frecuencias;
+\item DSU rollback;
+\item Segment Tree con historial.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2023 C -- Caminhada na Montanha}.
+
+Para cada nodo se pide la LIS de los valores sobre el camino desde la raiz.
+
+Durante DFS mantenemos:
+\[
+tails[k] = \text{menor final posible de una LIS de longitud }k+1.
+\]
+
+Al entrar:
+\begin{itemize}
+\item hacer \texttt{lower\_bound};
+\item reemplazar/agregar;
+\item guardar que cambio hicimos.
+\end{itemize}
+
+Al salir:
+\begin{itemize}
+\item restaurar exactamente el valor anterior.
+\end{itemize}
+
+Asi cada hijo ve solo el estado de su camino.
+
+\textbf{Complejidad}
+
+Depende de la estructura.
+
+Para LIS con \texttt{lower\_bound}:
+\[
+O(N\log N).
+\]
+
+\textbf{Regla mental}
+
+Si una estructura funciona para una secuencia y ahora la secuencia es ``el camino raiz--u'', pensar en DFS + rollback.

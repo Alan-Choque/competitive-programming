@@ -1,0 +1,79 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Una pizza tiene circunferencia $C$ y $N$ aceitunas ubicadas en posiciones distintas sobre su borde. Se sabe que $C$ es multiplo de $N$.
+
+Queremos rotar una division de la pizza en $N$ sectores circulares iguales, cada uno con longitud de arco
+
+\[
+L=\frac{C}{N},
+\]
+
+de forma que cada sector contenga exactamente una aceituna.
+
+Determinar si existe alguna rotacion de esos sectores que lo permita.
+
+\textbf{Entrada:}
+
+$C$ y $N$, seguidos por las posiciones ordenadas
+
+\[
+0 \le X_1 < X_2 < \cdots < X_N < C.
+\]
+
+\textbf{Salida:}
+
+Imprimir \texttt{S} si existe una division valida y \texttt{N} en caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+12 3
+2 8 11
+
+Salida:
+S
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+No necesitamos probar todas las rotaciones. Si asignamos la $i$-esima aceituna al $i$-esimo sector, una rotacion valida con inicio $s$ debe satisfacer
+
+\[
+s+iL < X_{i+1} < s+(i+1)L
+\]
+
+para todos los sectores, evitando que una aceituna quede sobre un corte.
+
+Definiendo
+
+\[
+A_i=X_i-(i-1)L,
+\]
+
+todos los $A_i$ deben poder caber dentro de un mismo intervalo abierto de longitud $L$.
+
+Por lo tanto, existe solucion si y solo si
+
+\[
+\max A_i-\min A_i<L.
+\]
+
+\textbf{Tecnica:}
+
+Normalizacion de posiciones + interseccion de restricciones.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una estructura periodica puede rotarse libremente.
+    \item Los sectores tienen todos la misma longitud.
+    \item Los puntos ya vienen ordenados sobre un circulo.
+    \item Restar el desplazamiento esperado $iL$ elimina la periodicidad.
+\end{itemize}
+
+\textbf{Complejidad:} $O(N)$.
+
+\textbf{Patron reutilizable:} cuando elementos ordenados deben caer uno por uno en bloques periodicos iguales, normalizar con $X_i-iL$ y buscar una interseccion comun.

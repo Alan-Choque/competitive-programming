@@ -1,0 +1,68 @@
+\textbf{Que resuelve}
+
+Rolling Hash permite obtener una huella numerica de cualquier substring en $O(1)$ despues de preprocesar.
+
+Sirve para:
+\begin{itemize}
+\item comparar substrings;
+\item binary search sobre LCP;
+\item detectar repeticiones;
+\item palindromos con hash directo + reverso;
+\item comparar prefijos/sufijos de muchas cadenas.
+\end{itemize}
+
+\textbf{Hash polinomial}
+
+Una forma:
+\[
+H[i+1]
+=
+(H[i]\cdot B+s[i])\bmod M.
+\]
+
+Para substring $[l,r)$:
+\[
+hash(l,r)
+=
+H[r]-H[l]B^{r-l}.
+\]
+
+\textbf{Colisiones}
+
+Hash NO es una demostracion matematica perfecta.
+
+Dos strings diferentes pueden producir el mismo hash.
+
+Para reducir riesgo:
+\begin{itemize}
+\item usar dos modulos;
+\item o un hash de 64 bits bien elegido;
+\item verificar directamente cuando sea barato.
+\end{itemize}
+
+La plantilla incluida usa doble modulo.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas comparaciones de substrings;
+\item concatenaciones virtuales;
+\item prefijos/sufijos;
+\item queremos evitar comparar $O(L)$ caracteres cada vez.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2020 C -- Concatenando Times}.
+
+Se necesitan comparar rapidamente prefijos/sufijos y concatenaciones; Rolling Hash permite hacerlo sin reconstruir/comparar cadenas completas repetidamente.
+
+\textbf{No usar si}
+
+Si solo buscas un patron fijo en un texto:
+KMP/Z es determinista y mas simple.
+
+\textbf{Regla mental}
+
+Muchas comparaciones de substrings de una misma cadena
+$\Rightarrow$ Hash puede convertir cada comparacion en $O(1)$.

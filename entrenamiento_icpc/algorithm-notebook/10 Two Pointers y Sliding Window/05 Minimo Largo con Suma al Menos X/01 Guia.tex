@@ -1,0 +1,67 @@
+\textbf{Problema}
+
+Todos:
+\[
+a_i\ge0.
+\]
+
+Queremos el subarray mas corto cuya suma sea:
+\[
+\ge X.
+\]
+
+\textbf{Two Pointers}
+
+Extender $r$ sumando elementos.
+
+Cuando:
+\[
+sum\ge X,
+\]
+la ventana es valida.
+
+Entonces intentamos acortarla:
+\begin{verbatim}
+while (sum >= X) {
+    actualizar respuesta
+    quitar a[l]
+    l++
+}
+\end{verbatim}
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{Por que funciona}
+
+Todos los valores son no negativos.
+
+Mover $r$ nunca reduce la suma.
+
+Una vez alcanzado $X$, mover $l$ hacia delante es la unica forma de obtener una ventana mas corta con ese $r$.
+
+\textbf{Si hay negativos}
+
+Esta solucion deja de ser correcta.
+
+Para el problema general con negativos y:
+\[
+sum\ge X,
+\]
+puede usarse:
+\begin{itemize}
+\item prefix sums;
+\item monotonic deque
+\end{itemize}
+para una solucion diferente.
+
+\textbf{Alarma importante}
+
+Las restricciones de signo de los datos pueden decidir completamente si Two Pointers es valido.
+
+\textbf{Referencia Maratona}
+
+No tenemos una referencia pura, asi que esta ficha actua como ejemplo de reconocimiento.

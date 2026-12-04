@@ -1,0 +1,91 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Tenemos un grafo dirigido con $N$ puntos de referencia y $M$ calles.
+
+Se pueden agregar nuevas aristas dirigidas entre cualquier par de
+vertices.
+
+Determinar el numero minimo de aristas que hay que agregar para que
+desde cualquier vertice se pueda llegar a cualquier otro vertice.
+
+\textbf{Entrada:}
+
+$1 \le N \le 10^4$, $0 \le M \le 10^6$.
+
+Cada calle se da como una arista dirigida $R \rightarrow S$.
+
+\textbf{Salida:}
+
+Cantidad minima de nuevas aristas necesarias para hacer el grafo
+fuertemente conexo.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+7 7
+1 2
+2 3
+3 1
+6 1
+6 4
+4 5
+7 6
+
+Salida:
+2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Dentro de una componente fuertemente conexa todos los vertices ya
+pueden alcanzarse mutuamente.
+
+Por eso el grafo real que importa es el DAG de componentes SCC.
+
+\textbf{Tecnica:}
+
+Calculamos las componentes fuertemente conexas usando Kosaraju.
+
+Si todo el grafo es una sola SCC, la respuesta es $0$.
+
+En caso contrario construimos mentalmente el DAG condensado.
+
+Sea:
+
+\begin{itemize}
+    \item $S$ = numero de componentes con indegree $0$;
+    \item $T$ = numero de componentes con outdegree $0$.
+\end{itemize}
+
+La respuesta es
+
+\[
+\max(S,T).
+\]
+
+Cada componente fuente necesita recibir alguna arista y cada componente
+sumidero necesita tener alguna arista de salida.
+
+Ademas, esas necesidades pueden emparejarse formando un ciclo entre
+las componentes extremas.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Grafo dirigido.
+    \item Se quiere que todos alcancen a todos.
+    \item Se pueden agregar aristas libremente.
+    \item Antes de pensar donde agregar, comprimir SCC.
+    \item En un DAG, mirar fuentes y sumideros.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N+M)$.
+
+\textbf{Problemas relacionados:}
+
+SCC, grafo condensado, conectar un DAG para hacerlo fuertemente conexo.

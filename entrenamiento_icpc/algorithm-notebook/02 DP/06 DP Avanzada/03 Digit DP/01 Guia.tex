@@ -1,0 +1,80 @@
+\textbf{Que resuelve}
+
+Digit DP cuenta numeros dentro de un rango enorme que cumplen restricciones sobre sus digitos/bits.
+
+Normalmente calculamos:
+\[
+F(X)=\#\{0\le n\le X:\ n\text{ cumple la propiedad}\}.
+\]
+
+Para un intervalo:
+\[
+[L,R]:
+\quad
+F(R)-F(L-1).
+\]
+
+\textbf{Estado clasico}
+
+\[
+dp[pos][tight][started][extra].
+\]
+
+Donde:
+\begin{itemize}
+\item \texttt{pos}: digito actual;
+\item \texttt{tight}: seguimos iguales al prefijo de $X$;
+\item \texttt{started}: ya comenzo el numero real o seguimos en ceros iniciales;
+\item \texttt{extra}: suma, resto modulo $M$, cantidad de unos, ultimo digito, etc.
+\end{itemize}
+
+\textbf{Tight}
+
+Si \texttt{tight=1}, el digito actual no puede superar el digito correspondiente de $X$.
+
+Despues:
+\[
+newTight = tight \land (digit = limitDigit).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $R$ llega a $10^{18}$ o tiene cientos de digitos;
+\item contar numeros, no construir uno;
+\item propiedad depende de los digitos;
+\item restricciones como suma de digitos, modulo, cantidad de bits, no repetir digitos.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Aproximadamente:
+\[
+O(\#digitos\cdot estadosExtra\cdot base).
+\]
+
+En decimal hay como maximo 19 digitos para \texttt{long long}.
+
+\textbf{Digit DP binaria}
+
+Si la propiedad es XOR/AND/OR/bitwise y limites hasta $10^9$/$10^{18}$, procesar bits de mayor a menor puede ser mas natural que decimal.
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 B -- Brincando piedras [avanzado]}.
+
+Nim dice que una posicion es perdedora si:
+\[
+a\oplus b\oplus c=0.
+\]
+
+Se necesita contar triples dentro de intervalos enormes. Se procesa bit a bit manteniendo estados \texttt{tight}.
+
+\textbf{Ejercicio minimo}
+
+Contar numeros $0\le x\le X$ cuya suma de digitos es exactamente $S$.
+
+Estado:
+\[
+(pos,tight,sum).
+\]

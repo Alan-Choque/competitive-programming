@@ -1,0 +1,208 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+El jefe tiene fuerza inicial $N$, con
+
+\[
+1\le N\le10^{18}.
+\]
+
+Existen $M\le10^5$ hechizos. El hechizo $i$ tiene dos parametros
+$(a_i,b_i)$:
+
+\begin{itemize}
+    \item resta $a_i$ unidades de fuerza, con $1\le a_i\le100$;
+    \item solo puede usarse si la fuerza actual es divisible por
+    $2^{b_i}$, con $0\le b_i\le60$.
+\end{itemize}
+
+Un hechizo puede utilizarse cualquier cantidad de veces.
+
+Contar cuantas secuencias diferentes de hechizos reducen exactamente la
+fuerza de $N$ a $0$, modulo $10^9+7$.
+
+Hechizos iguales en la entrada siguen siendo opciones distintas.
+
+\textbf{Entrada:}
+
+$N$, $M$ y los pares $(a_i,b_i)$.
+
+\textbf{Salida:}
+
+Cantidad de secuencias validas modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+6
+2
+1 0
+2 1
+
+Salida:
+8
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Sea
+
+\[
+f(x)
+\]
+
+la cantidad de formas de reducir una fuerza $x$ hasta $0$.
+
+Tenemos
+
+\[
+f(0)=1
+\]
+
+y, para $x>0$,
+
+\[
+f(x)
+=
+\sum_{a=1}^{100}
+c_{\nu_2(x)}[a]\;f(x-a),
+\]
+
+donde $c_t[a]$ es la cantidad de hechizos que restan $a$ y cumplen
+
+\[
+b_i\le t,
+\]
+
+y $\nu_2(x)$ es la cantidad de ceros finales de $x$ en binario.
+
+Es una recurrencia lineal de orden como maximo $100$, pero su matriz de
+transicion cambia segun $\nu_2(x)$.
+
+La clave es que la secuencia
+
+\[
+\nu_2(1),\nu_2(2),\nu_2(3),\ldots
+\]
+
+tiene una estructura recursiva extremadamente regular.
+
+\textbf{Estructura binaria:}
+
+Sea $Q_k$ el producto de todas las transiciones correspondientes a
+
+\[
+1,2,\ldots,2^k-1.
+\]
+
+La secuencia de valuaciones cumple:
+
+\[
+[1,\ldots,2^{k+1}-1]
+=
+[1,\ldots,2^k-1],
+\quad 2^k,
+\quad
+[1,\ldots,2^k-1]
+\]
+
+en terminos de $\nu_2$.
+
+Por tanto:
+
+\[
+Q_{k+1}
+=
+Q_k\,T_k\,Q_k,
+\]
+
+donde $T_k$ es la matriz de transicion usada en un numero divisible por
+$2^k$ pero no por $2^{k+1}$.
+
+Precalculamos $Q_k$ para $k=0,\ldots,59$.
+
+\textbf{Tecnica:}
+
+DP lineal + matrices + estructura de potencias de $2$.
+
+El estado despues de procesar $x$ es
+
+\[
+V_x=
+[f(x),f(x-1),\ldots,f(x-D+1)]^T,
+\]
+
+donde
+
+\[
+D=\max_i a_i\le100.
+\]
+
+Cada $T_k$ es una matriz companion:
+
+\begin{itemize}
+    \item la primera fila contiene las cantidades de hechizos
+    disponibles para cada decremento;
+    \item las demas filas solo desplazan el estado.
+\end{itemize}
+
+Para calcular $f(N)$ descomponemos $N$ por su bit mas significativo.
+
+Si
+
+\[
+N=2^k+r,
+\qquad 0\le r<2^k,
+\]
+
+aplicamos:
+
+\[
+Q_k,
+\qquad
+T_k,
+\]
+
+y luego repetimos el mismo procedimiento sobre $r$.
+
+No necesitamos construir una matriz completa para cada prefijo de $N$:
+solo aplicamos las matrices precalculadas al vector de estado.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Indice enorme, pero decrementos muy pequenos.
+    \item Recurrencia lineal de orden pequeno.
+    \item Los coeficientes dependen de divisibilidad por potencias de $2$.
+    \item Aparece $\nu_2(x)$ o ``cantidad de ceros finales''.
+    \item La secuencia de $\nu_2(1),\nu_2(2),\ldots$ se divide recursivamente alrededor de potencias de $2$.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $D\le100$ el mayor decremento.
+
+Precomputar las matrices cuesta aproximadamente
+
+\[
+O(D^3\log N).
+\]
+
+Aplicarlas al estado final cuesta
+
+\[
+O(D^2\log N).
+\]
+
+Memoria:
+
+\[
+O(D^2\log N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Recurrencias lineales variables, matrices companion y divide-and-conquer
+sobre la estructura binaria de $\nu_2$.

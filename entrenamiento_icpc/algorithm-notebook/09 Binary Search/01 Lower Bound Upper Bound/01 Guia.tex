@@ -1,0 +1,81 @@
+\textbf{lower\_bound}
+
+Devuelve la primera posicion:
+\[
+a[i]\ge x.
+\]
+
+\textbf{upper\_bound}
+
+Devuelve la primera posicion:
+\[
+a[i]>x.
+\]
+
+\textbf{Contar ocurrencias de x}
+
+Si el arreglo esta ordenado:
+
+\[
+count(x)
+=
+upper\_bound(x)-lower\_bound(x).
+\]
+
+\textbf{Ultimo valor $\le x$}
+
+\begin{verbatim}
+auto it = upper_bound(a.begin(), a.end(), x);
+if (it != a.begin()) {
+    --it;
+}
+\end{verbatim}
+
+\textbf{Ultimo valor $<x$}
+
+Usar:
+\begin{verbatim}
+lower_bound(x) - 1
+\end{verbatim}
+
+si existe.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item primer elemento suficientemente grande;
+\item ultimo compatible;
+\item predecessor/successor en arreglo estatico;
+\item LIS usa lower/upper bound sobre \texttt{tails}.
+\end{itemize}
+
+\textbf{LIS}
+
+\begin{itemize}
+\item estrictamente creciente:
+\[
+lower\_bound;
+\]
+\item no decreciente:
+\[
+upper\_bound.
+\]
+\end{itemize}
+
+\textbf{Referencia cruzada}
+
+Ver:
+\begin{verbatim}
+02 DP/
+  03 LIS/
+\end{verbatim}
+
+\textbf{Error comun}
+
+No comprobar si el iterador es:
+\begin{verbatim}
+begin()
+end()
+\end{verbatim}
+
+antes de restar o dereferenciar.

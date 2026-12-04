@@ -1,0 +1,85 @@
+\textbf{Problema clasico}
+
+Contar o maximizar subarrays con:
+\[
+\#distinct \le K.
+\]
+
+\textbf{Estado de ventana}
+
+Mantener:
+\[
+freq[value]
+\]
+y:
+\[
+distinct.
+\]
+
+Al agregar $a[r]$:
+\begin{itemize}
+\item si su frecuencia era 0, incrementar \texttt{distinct};
+\item incrementar frecuencia.
+\end{itemize}
+
+Mientras:
+\[
+distinct>K,
+\]
+quitar elementos desde la izquierda.
+
+\textbf{Maxima longitud}
+
+Despues de restaurar validez:
+\[
+best=\max(best,r-l+1).
+\]
+
+\textbf{Contar todos los subarrays validos}
+
+Para un $r$ fijo, despues de minimizar $l$, todos los inicios:
+\[
+l,l+1,\ldots,r
+\]
+son validos.
+
+Por tanto aportan:
+\[
+r-l+1.
+\]
+
+\textbf{Complejidad}
+
+\[
+O(N)
+\]
+esperado con \texttt{unordered\_map}, o:
+\[
+O(N\log N)
+\]
+con \texttt{map}.
+
+Si los valores estan comprimidos:
+usar vector de frecuencias.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``a lo sumo K valores distintos'';
+\item ventana contigua;
+\item frecuencia por categoria.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2020 L -- Lavaspar} refuerza el patron de mantener frecuencias dentro de una ventana.
+
+\textbf{Regla mental}
+
+Si la condicion es:
+\[
+\#distinct \le K,
+\]
+al mover $l$ hacia delante nunca aumenta el numero de distintos.
+
+Eso da la monotonicidad necesaria.

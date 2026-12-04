@@ -1,0 +1,103 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Tenemos una secuencia $S$ de numeros escritos en hexadecimal.
+Elegimos una permutacion de los $16$ digitos hexadecimales.
+
+Siguiendo ese orden, eliminamos todas las apariciones del primer digito, luego del segundo, etc.
+Despues de cada eliminacion calculamos la suma de los numeros resultantes y sumamos esos $16$ valores.
+
+Debemos encontrar, entre las $16!$ permutaciones:
+
+\begin{itemize}
+    \item el total minimo;
+    \item el total maximo;
+    \item la suma de los totales de todas las permutaciones modulo $10^9+7$.
+\end{itemize}
+
+Todos los numeros de entrada y salida se representan en hexadecimal.
+
+\textbf{Entrada:}
+
+$N\leq\texttt{3f}$ en hexadecimal, es decir $N\leq63$.
+Luego vienen $N$ numeros de hasta $9$ digitos hexadecimales.
+
+\textbf{Salida:}
+
+Minimo, maximo y suma global, los tres en hexadecimal.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+1
+fffffffff
+
+Salida:
+0 effffffff1 15dac189
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Hay $16!$ ordenes, pero despues de varios pasos el valor de la secuencia depende solamente del
+\textbf{conjunto de digitos ya eliminados}, no del orden en que fueron eliminados.
+
+Esto convierte una permutacion enorme en un DP sobre $2^{16}$ subconjuntos.
+
+\textbf{Tecnica para minimo y maximo:}
+
+Para cada mascara $mask$, definimos $sum[mask]$ como la suma de todos los numeros despues de eliminar
+los digitos presentes en $mask$.
+
+Entonces recorremos el lattice de subconjuntos:
+
+\[
+dpMin[mask\cup\{d\}] =
+\min(dpMin[mask\cup\{d\}], dpMin[mask] + sum[mask\cup\{d\}]).
+\]
+
+Analogamente usamos maximo para $dpMax$.
+
+\textbf{Tecnica para sumar todas las permutaciones:}
+
+Sea $mask$ un conjunto de $k$ digitos.
+Ese conjunto aparece exactamente como conjunto de los primeros $k$ digitos eliminados en
+
+\[
+k!(16-k)!
+\]
+
+permutaciones: los $k$ primeros pueden ordenarse de $k!$ formas y los restantes de $(16-k)!$ formas.
+
+Por lo tanto su contribucion global es
+
+\[
+sum[mask]\cdot k!\cdot(16-k)!.
+\]
+
+Sumamos esta expresion para todas las mascaras no vacias modulo $10^9+7$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se habla de todas las permutaciones de un conjunto pequeno, aqui solo $16$ elementos.
+    \item El estado despues de varias elecciones depende del conjunto elegido, no de su orden interno.
+    \item Hay que minimizar/maximizar una suma acumulada a lo largo del orden.
+    \item Si aparece $16!$, buscar inmediatamente si puede convertirse en $2^{16}$.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $L\leq9$ la cantidad maxima de digitos de cada numero.
+
+\[
+O(2^{16}NL + 16\cdot2^{16}).
+\]
+
+Con $N\leq63$ esto es perfectamente viable.
+
+\textbf{Patron reutilizable:}
+
+Permutacion de pocos elementos + costo que depende solo del conjunto procesado
+$\Rightarrow$ DP sobre subconjuntos.

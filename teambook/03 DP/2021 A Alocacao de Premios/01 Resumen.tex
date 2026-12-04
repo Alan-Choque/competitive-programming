@@ -1,0 +1,154 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le5000$ competidores ordenados desde el mejor puesto hasta el
+peor.
+
+El competidor $i$ debe recibir al menos $p_i$ puntos de premio.
+Ningun premio puede superar $R$.
+
+Para respetar el ranking, un competidor mejor colocado nunca puede
+recibir menos puntos que uno peor colocado. Por tanto debemos contar
+secuencias
+
+\[
+R\ge x_1\ge x_2\ge\cdots\ge x_N
+\]
+
+tales que
+
+\[
+x_i\ge p_i.
+\]
+
+La respuesta se imprime modulo $10^9+7$.
+
+\textbf{Entrada:}
+
+$N$, $R$ y los valores $p_1,\ldots,p_N$.
+
+\textbf{Salida:}
+
+Cantidad de distribuciones validas de premios.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 5
+4 1
+
+Salida:
+9
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Primero propagamos las restricciones desde los peores puestos:
+
+\[
+q_i=\max_{j\ge i}p_j.
+\]
+
+Entonces basta exigir
+
+\[
+x_i\ge q_i,
+\]
+
+y $q_1\ge q_2\ge\cdots\ge q_N$.
+
+Definimos
+
+\[
+y_i=R-x_i.
+\]
+
+Las condiciones se convierten en
+
+\[
+0\le y_1\le y_2\le\cdots\le y_N
+\]
+
+y
+
+\[
+y_i\le a_i=R-q_i,
+\]
+
+donde $a_1\le a_2\le\cdots\le a_N$.
+
+Ahora estamos contando secuencias no decrecientes debajo de una frontera.
+
+\textbf{Tecnica:}
+
+DP combinatoria / determinante Hessenberg.
+
+El numero de secuencias anteriores viene dado por el determinante
+
+\[
+\det H,
+\]
+
+donde
+
+\[
+H_{i,j}
+=
+\binom{a_i+1}{j-i+1}.
+\]
+
+Como
+
+\[
+H_{i,j}=0
+\quad\text{si }j<i-1,
+\]
+
+la matriz es Hessenberg superior y su determinante puede calcularse en
+$O(N^2)$.
+
+Sea $dp[n]$ el determinante de las primeras $n$ filas y columnas.
+Con $dp[0]=1$:
+
+\[
+dp[n]
+=
+\sum_{k=1}^{n}
+(-1)^{n-k}
+dp[k-1]
+\binom{a_k+1}{n-k+1}.
+\]
+
+La respuesta es $dp[N]$.
+
+Como $R\le10^9<10^9+7$, todos los binomiales necesarios tienen numerador
+menor que el modulo. Precalculamos los inversos de
+$1,\ldots,N$ y construimos cada fila de binomiales incrementalmente.
+
+Si algun $p_i>R$, no existe ninguna distribucion.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Contar secuencias monotonicamente ordenadas.
+    \item Limites individuales que tambien son monotonicos despues de propagar maximos.
+    \item Los valores pueden llegar a $10^9$, por lo que no se puede hacer DP por valor.
+    \item $N$ alrededor de $5000$ sugiere una solucion $O(N^2)$.
+    \item Fronteras monotonicamente crecientes suelen relacionarse con lattice paths y binomiales.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N^2)
+\]
+
+tiempo y $O(N)$ memoria adicional si los binomiales se generan fila por
+fila.
+
+\textbf{Problemas relacionados:}
+
+Conteo de lattice paths bajo una frontera, particiones acotadas y
+determinantes Hessenberg.

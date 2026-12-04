@@ -1,0 +1,64 @@
+\textbf{Que resuelve}
+
+DSU (Disjoint Set Union / Union-Find) mantiene una particion de elementos en componentes disjuntas.
+
+Soporta:
+\begin{itemize}
+\item unir dos componentes;
+\item preguntar si dos elementos pertenecen a la misma componente;
+\item mantener tamano de componente;
+\item construir MST con Kruskal.
+\end{itemize}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``se agregan conexiones'' y nunca se eliminan;
+\item ``¿u y v ya estan conectados?'';
+\item procesar aristas por algun orden y unir extremos;
+\item agrupar obstaculos/objetos que se intersectan.
+\end{itemize}
+
+\textbf{Operaciones}
+
+\texttt{find(x)} devuelve el representante de la componente.
+
+\texttt{unite(a,b)} fusiona las componentes.
+
+Con path compression + union by size/rank, el costo amortizado es:
+\[
+O(\alpha(N)),
+\]
+practicamente constante.
+
+\textbf{Que puede guardar el representante}
+
+\begin{itemize}
+\item tamano;
+\item suma;
+\item minimo/maximo;
+\item cantidad de elementos especiales;
+\item metadata de la componente.
+\end{itemize}
+
+\textbf{Cuando NO usarlo}
+
+\begin{itemize}
+\item Si hay eliminaciones online de aristas, DSU normal no basta.
+\item Si necesitamos caminos concretos dentro de la componente, DSU solo conoce conectividad.
+\item Si el grafo es dirigido, ``estar en la misma componente'' no equivale a alcanzabilidad.
+\end{itemize}
+
+\textbf{Errores comunes}
+
+\begin{itemize}
+\item olvidar comprimir en \texttt{find};
+\item unir sin actualizar tamano/rank;
+\item asumir que el representante tiene algun significado geometrico o numerico.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2019 A -- Arte Valiosa}.
+
+Los sensores que se tocan/intersectan forman una barrera continua. Se unen con DSU y para cada componente se registra que paredes toca. El problema geometrico se reduce a conectividad.

@@ -1,0 +1,78 @@
+\textbf{Que es}
+
+Interval DP usa estados definidos por un intervalo:
+\[
+dp[l][r].
+\]
+
+Aparece cuando una solucion sobre $[l,r]$ puede obtenerse:
+\begin{itemize}
+\item quitando uno de los extremos;
+\item emparejando extremos;
+\item eligiendo un punto de corte $k$;
+\item dividiendo el intervalo en subintervalos.
+\end{itemize}
+
+\textbf{Orden de calculo}
+
+Procesar intervalos por longitud creciente.
+
+\begin{verbatim}
+for len = 1..N
+    for l
+        r = l + len - 1
+\end{verbatim}
+
+Asi los subintervalos mas pequenos ya estan resueltos.
+
+\textbf{Forma 1: extremos}
+
+Palindromos:
+\[
+dp[l][r]
+=
+\max(dp[l+1][r],dp[l][r-1],\ldots).
+\]
+
+\textbf{Forma 2: corte}
+
+\[
+dp[l][r]
+=
+\min_{k}
+(dp[l][k]+dp[k+1][r]+cost).
+\]
+
+\textbf{Complejidad}
+
+Si cada estado prueba todos los cortes:
+\[
+O(N^3).
+\]
+
+Si la transicion es $O(1)$:
+\[
+O(N^2).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item palindromo;
+\item parentizacion;
+\item cortar un poligono/cadena;
+\item subproblemas contiguos;
+\item los extremos tienen un papel especial.
+\end{itemize}
+
+\textbf{Referencias Maratona}
+
+\textbf{2014 J -- Corte}:
+cuadrangulacion de poligono convexo; una diagonal divide el problema en intervalos independientes.
+
+\textbf{2015 K -- Palindromo}:
+quitar izquierda, quitar derecha o emparejar extremos iguales.
+
+\textbf{Pista de reconocimiento}
+
+Si dibujar una decision dentro de $[l,r]$ divide el problema en intervalos independientes, pensar Interval DP.

@@ -1,0 +1,44 @@
+\textbf{Mapa rapido: Greedy}
+
+Greedy toma decisiones locales sin guardar todos los estados posibles.
+
+La parte dificil no es programarlo: es \textbf{demostrar que la decision local no destruye una solucion optima}.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Patron greedy candidato} \\
+\hline
+Elegir maximo numero de intervalos no solapados & Earliest Finish Time \\
+Cubrir intervalos con minimo numero de puntos & Elegir extremo derecho \\
+Procesar trabajos antes de deadlines & Sorting + Priority Queue \\
+Reutilizar un recurso compatible & Best-fit / multiset / heap \\
+Un orden afecta costo acumulado & Exchange Argument + Sorting \\
+Construir respuesta paso a paso & Constructive Greedy \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Regla mas importante}
+
+Antes de aceptar un greedy, buscar una justificacion de alguno de estos tipos:
+
+\begin{itemize}
+\item \textbf{Exchange Argument}: cualquier solucion optima puede transformarse para tomar nuestra eleccion primero sin empeorar.
+\item \textbf{Dominancia}: una opcion siempre deja al menos tanta libertad futura como otra.
+\item \textbf{Earliest finish}: terminar antes deja mas espacio para el futuro.
+\item \textbf{Stay ahead}: despues de cada paso, nuestra solucion no va peor que una optima.
+\item \textbf{Reutilizacion}: usar un recurso existente domina crear uno nuevo.
+\end{itemize}
+
+\textbf{Alarma de peligro}
+
+Si no puedes explicar en una frase por que la decision local es segura, probablemente falta una DP, una estructura de datos o una demostracion.
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2022 E -- Eliminando Globos: reutilizar una flecha existente domina crear una nueva.
+\item 2019 D -- Denuncia Premiada: Tree DP + greedy sobre cadenas.
+\item 2023 H -- Honroso Trabalhador: DP/sweep con priority queue; no es greedy puro, pero muestra como un heap mantiene la mejor opcion activa.
+\end{itemize}

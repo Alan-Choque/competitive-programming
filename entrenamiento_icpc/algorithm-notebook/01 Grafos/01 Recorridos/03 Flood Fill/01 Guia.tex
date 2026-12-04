@@ -1,0 +1,59 @@
+\textbf{Que resuelve}
+
+Flood Fill encuentra componentes conexas dentro de una grilla.
+
+Una celda es un vertice y los movimientos permitidos definen las aristas.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``regiones'';
+\item ``islas'';
+\item ``manchas'';
+\item ``zonas del mismo color'';
+\item ``celdas conectadas por lados''.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Para una grilla $H\times W$:
+\[
+O(HW),
+\]
+porque cada celda se visita como maximo una vez.
+
+\textbf{4 direcciones}
+
+\[
+(-1,0),(1,0),(0,-1),(0,1).
+\]
+
+\textbf{8 direcciones}
+
+Agregar diagonales si el enunciado considera adyacencia diagonal.
+
+\textbf{Que podemos calcular por componente}
+
+Durante el BFS/DFS:
+\begin{itemize}
+\item tamano;
+\item suma de pesos;
+\item perimetro;
+\item bounding box;
+\item si toca un borde;
+\item color/categoria.
+\end{itemize}
+
+\textbf{Cuando NO usarlo}
+
+Si las celdas cambian dinamicamente y hay muchas consultas, puede ser necesario DSU, offline processing o estructuras mas avanzadas.
+
+\textbf{Referencia Maratona}
+
+\begin{itemize}
+\item \textbf{2022 C -- Cortes con Laser}: una construccion geometrica puede discretizarse y terminar en componentes/regiones de una grilla.
+\end{itemize}
+
+\textbf{Ejercicio minimo}
+
+Dada una matriz de 0/1, contar cuantas componentes de 1 existen usando adyacencia por lados.

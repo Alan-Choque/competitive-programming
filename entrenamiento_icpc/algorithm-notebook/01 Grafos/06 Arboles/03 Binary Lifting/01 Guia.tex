@@ -1,0 +1,69 @@
+\textbf{Que resuelve}
+
+Binary Lifting permite saltar ancestros en potencias de dos.
+
+Precalculamos:
+\[
+up[j][v] = \text{ancestro de }v\text{ a distancia }2^j.
+\]
+
+\textbf{Usos}
+
+\begin{itemize}
+\item encontrar el $k$-esimo ancestro;
+\item subir una cantidad grande de niveles;
+\item LCA;
+\item saltos en Functional Graph;
+\item consultas donde una transicion se repite muchas veces.
+\end{itemize}
+
+\textbf{Preproceso}
+
+\[
+up[0][v]=parent[v].
+\]
+
+Luego:
+\[
+up[j][v] = up[j-1][up[j-1][v]].
+\]
+
+\textbf{Consulta k-esimo ancestro}
+
+Descomponer $k$ en bits.
+
+Si el bit $j$ esta encendido:
+\[
+v \leftarrow up[j][v].
+\]
+
+\textbf{Complejidad}
+
+Preproceso:
+\[
+O(N\log N).
+\]
+
+Consulta:
+\[
+O(\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas preguntas ``subir k padres'';
+\item ``ancestro a distancia k'';
+\item LCA;
+\item saltar sobre una funcion $f$ muchas veces.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 L -- Linhas de Metro}: LCA se implementa naturalmente con Binary Lifting.
+
+Tambien aparece conceptualmente en Functional Graphs cuando se necesita calcular $f^k(v)$.
+
+\textbf{Ejercicio minimo}
+
+Dado un arbol enraizado y $Q$ consultas $(v,k)$, encontrar el ancestro de $v$ exactamente $k$ niveles arriba.

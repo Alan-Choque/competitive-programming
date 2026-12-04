@@ -1,0 +1,87 @@
+\textbf{Que resuelve}
+
+Max Flow solo optimiza \textbf{cuanto flujo} enviar.
+
+Min-Cost Max-Flow agrega un costo por unidad en cada arista:
+
+\[
+cost(u,v).
+\]
+
+Objetivo tipico:
+
+\begin{enumerate}
+\item enviar el maximo flujo posible;
+\item entre esos flujos, minimizar costo total.
+\end{enumerate}
+
+Tambien podemos detenernos al enviar exactamente:
+
+\[
+K
+\]
+unidades.
+
+\textbf{Aplicaciones}
+
+\begin{itemize}
+\item assignment con restricciones adicionales;
+\item transporte;
+\item matching con costo;
+\item elegir rutas minimizando costo global.
+\end{itemize}
+
+\textbf{Residual}
+
+Arista original:
+
+\[
+cap,\ cost.
+\]
+
+Arista reversa:
+
+\[
+0,\ -cost.
+\]
+
+El costo negativo reverso permite deshacer decisiones anteriores.
+
+\textbf{Algoritmo de la plantilla}
+
+Successive Shortest Augmenting Path:
+
+\begin{enumerate}
+\item potenciales para eliminar costos reducidos negativos;
+\item Dijkstra en la red residual;
+\item aumentar por el camino minimo;
+\item actualizar potenciales.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+Depende del numero de aumentos.
+
+Una forma aproximada:
+
+\[
+O(F\cdot E\log V)
+\]
+
+si cada aumento envia una unidad, aunque puede enviar mas.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item Flow + costo;
+\item Matching ponderado con estructura de red;
+\item necesitamos optimizar capacidad y costo simultaneamente.
+\end{itemize}
+
+\textbf{Comparacion}
+
+\begin{itemize}
+\item solo capacidad $\Rightarrow$ Dinic;
+\item assignment completo bipartito denso $\Rightarrow$ Hungarian puede ser mejor;
+\item capacidad + costo general $\Rightarrow$ Min-Cost Max-Flow.
+\end{itemize}

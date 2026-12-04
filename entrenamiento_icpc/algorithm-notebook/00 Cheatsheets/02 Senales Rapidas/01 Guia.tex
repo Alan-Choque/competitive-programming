@@ -1,0 +1,81 @@
+\textbf{Objetivo}
+
+Palabras y estructuras que deben activar una alarma mental durante la lectura.
+
+\textbf{Grafos}
+\begin{itemize}
+\item ``Camino unico entre cualquier par'' $\Rightarrow$ arbol.
+\item ``Cada nodo tiene exactamente una salida'' $\Rightarrow$ functional graph.
+\item ``Todos deben poder llegar a todos'' en dirigido $\Rightarrow$ SCC.
+\item ``Conectar todos con costo minimo'' $\Rightarrow$ MST.
+\item ``Numero par/impar de aristas'' $\Rightarrow$ duplicar estado por paridad.
+\item ``Condicion pequena acompana al camino'' $\Rightarrow$ estado $(nodo,extra)$.
+\item ``Usar cada arista exactamente una vez'' $\Rightarrow$ Euler.
+\end{itemize}
+
+\textbf{Matematicas}
+\begin{itemize}
+\item Divisor comun / coprimo $\Rightarrow$ gcd.
+\item Ciclos que coinciden $\Rightarrow$ lcm.
+\item Cantidad de divisores $\Rightarrow$ factorizacion prima.
+\item Modulo primo + division $\Rightarrow$ inverso modular.
+\item Exponente enorme $\Rightarrow$ binary exponentiation.
+\item Paridad de binomiales $\Rightarrow$ Lucas/Kummer en base 2.
+\item Subconjuntos + XOR/paridad $\Rightarrow$ GF(2), base lineal o Gaussian Elimination.
+\item Numero en base $B$ y modulo $B\pm1$ $\Rightarrow$ usar $B\equiv\pm1$.
+\end{itemize}
+
+\textbf{DP}
+\begin{itemize}
+\item Exactamente K objetos / capacidad W $\Rightarrow$ Knapsack.
+\item Secuencia estrictamente creciente $\Rightarrow$ LIS.
+\item Palindromo / cortar intervalo $\Rightarrow$ Interval DP.
+\item $N\le20$, conjunto de usados $\Rightarrow$ Bitmask DP.
+\item Raiz y subarboles independientes $\Rightarrow$ Tree DP.
+\item Paso enorme, pocos estados $\Rightarrow$ Matrix Exponentiation.
+\item Transicion depende de un rango anterior $\Rightarrow$ Prefix Sum / Sliding Window para optimizar DP.
+\end{itemize}
+
+\textbf{Estructuras de Datos}
+\begin{itemize}
+\item Muchas sumas de prefijo $\Rightarrow$ Prefix Sum o Fenwick.
+\item Updates puntuales + rango $\Rightarrow$ Fenwick/Segment Tree.
+\item Range update $\Rightarrow$ Lazy o difference array si offline.
+\item K-esimo en subarreglo $\Rightarrow$ Persistent Segment Tree / Wavelet / offline.
+\item Max/min en ventana $\Rightarrow$ Monotonic Queue.
+\item Siguiente mayor/menor $\Rightarrow$ Monotonic Stack.
+\end{itemize}
+
+\textbf{Strings}
+\begin{itemize}
+\item Patron dentro de texto $\Rightarrow$ KMP/Z.
+\item Muchos patrones $\Rightarrow$ Aho-Corasick.
+\item Prefijo que tambien es sufijo $\Rightarrow$ prefix-function/Z.
+\item Rotacion ciclica $\Rightarrow$ duplicar string + KMP/Z/Booth.
+\item Comparar muchas substrings $\Rightarrow$ Hash / Suffix Array.
+\item Todas las substrings distintas $\Rightarrow$ Suffix Automaton / Suffix Array.
+\end{itemize}
+
+\textbf{Binary Search}
+\begin{itemize}
+\item Minimo $X$ que permite algo.
+\item Maximo $X$ tal que todavia se puede.
+\item Si $X$ funciona, cualquier valor mayor tambien funciona.
+\end{itemize}
+
+\textbf{Bitmask}
+\begin{itemize}
+\item $N\le20$.
+\item Subconjunto de elementos.
+\item Estado depende de quienes ya fueron usados.
+\end{itemize}
+
+\textbf{Geometria}
+\begin{itemize}
+\item Izquierda/derecha $\Rightarrow$ cross product.
+\item Area de poligono $\Rightarrow$ shoelace.
+\item Puntos extremos $\Rightarrow$ Convex Hull.
+\item Segmentos que se cruzan $\Rightarrow$ orientaciones.
+\item Puntos enteros en un segmento $\Rightarrow$ gcd de diferencias.
+\item Obstaculos que se solapan y bloquean $\Rightarrow$ geometria + DSU/conectividad.
+\end{itemize}

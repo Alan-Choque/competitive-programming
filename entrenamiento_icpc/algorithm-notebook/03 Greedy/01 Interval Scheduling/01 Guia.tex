@@ -1,0 +1,74 @@
+\textbf{Problema clasico}
+
+Elegir la mayor cantidad posible de intervalos que no se solapen.
+
+Cada intervalo:
+\[
+[start_i,finish_i].
+\]
+
+\textbf{Greedy correcto}
+
+Ordenar por \textbf{tiempo de finalizacion creciente}.
+
+Tomar un intervalo si empieza despues (o en el mismo instante, segun el enunciado) que termina el ultimo elegido.
+
+\textbf{Por que funciona}
+
+Sea $g$ el intervalo que termina primero.
+
+En cualquier solucion optima, sea $o$ el primer intervalo elegido.
+
+Como:
+\[
+finish(g)\le finish(o),
+\]
+podemos reemplazar $o$ por $g$ sin perder ningun intervalo futuro.
+
+Por exchange argument, existe una solucion optima que empieza con $g$.
+
+Luego repetimos sobre los intervalos restantes.
+
+\textbf{Complejidad}
+
+\[
+O(N\log N)
+\]
+por ordenar.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item elegir maximo numero de eventos;
+\item no pueden superponerse;
+\item todos valen lo mismo;
+\item queremos cantidad, no beneficio.
+\end{itemize}
+
+\textbf{No confundir con Weighted Interval Scheduling}
+
+Si cada intervalo tiene beneficio distinto y queremos maximizar suma de beneficios:
+\[
+\text{Greedy NO basta en general}.
+\]
+
+Usar DP:
+Weighted Interval Scheduling.
+
+\textbf{Compatibilidad}
+
+Leer si:
+\[
+start_i \ge finish_{last}
+\]
+es valido o si debe ser estrictamente mayor.
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 F -- Festival} es la variante ponderada: ahi el greedy de earliest finish no basta y se usa DP + bitmask.
+
+Esto es una buena alarma:
+\begin{quote}
+intervalos sin peso $\Rightarrow$ greedy;
+intervalos con beneficio $\Rightarrow$ DP.
+\end{quote}

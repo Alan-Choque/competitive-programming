@@ -1,0 +1,45 @@
+\textbf{Problema}
+
+Tenemos intervalos sobre una linea.
+
+Queremos escoger la menor cantidad de puntos tal que cada intervalo contenga al menos uno.
+
+\textbf{Greedy}
+
+Ordenar los intervalos por extremo derecho creciente.
+
+Tomar el extremo derecho del primer intervalo aun no cubierto.
+
+Ese punto cubre todos los intervalos siguientes que lo contienen.
+
+\textbf{Por que funciona}
+
+Para el intervalo que termina primero en $R$:
+
+Cualquier solucion valida debe colocar algun punto $x$ dentro de ese intervalo.
+
+Mover ese punto hacia la derecha hasta $R$ no deja de cubrir ningun intervalo que empiece antes de $R$, y maximiza la posibilidad de cubrir intervalos futuros.
+
+Por tanto existe una solucion optima que escoge $R$.
+
+\textbf{Complejidad}
+
+\[
+O(N\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item cubrir todos los intervalos;
+\item minimo numero de puntos/recursos;
+\item un punto puede cubrir varios intervalos que lo contienen.
+\end{itemize}
+
+\textbf{Problema dual frecuente}
+
+Seleccionar maximo numero de intervalos no solapados y cubrir intervalos con minimo numero de puntos tienen greedies parecidos, pero no son exactamente el mismo problema.
+
+\textbf{Referencia Maratona}
+
+No tenemos un problema conservado que represente este patron limpiamente. Se incluye un ejercicio artificial porque es un greedy clasico de competencia.

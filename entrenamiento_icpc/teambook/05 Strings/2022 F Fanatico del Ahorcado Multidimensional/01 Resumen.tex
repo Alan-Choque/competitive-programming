@@ -1,0 +1,158 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N\le10^4$ palabras parciales, todas de longitud
+
+\[
+C\le12.
+\]
+
+Cada palabra contiene exactamente una posicion desconocida marcada con
+\texttt{*}; las demas posiciones contienen letras de \texttt{a} a
+\texttt{z}.
+
+Una palabra completa $P$ es compatible con una palabra parcial $T$ si
+coincide con todas las letras conocidas de $T$.
+
+Debemos encontrar la palabra completa que sea compatible con la mayor
+cantidad posible de palabras del tablero.
+
+En caso de empate, elegir la menor lexicograficamente.
+
+\textbf{Entrada:}
+
+$N$, $C$ y las $N$ palabras parciales.
+
+\textbf{Salida:}
+
+La mejor palabra completa y su numero de compatibilidades.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 4
+rat*
+ru*d
+rot*
+r*ta
+r*ta
+
+Salida:
+rata 3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada palabra parcial tiene exactamente una sola posicion desconocida.
+
+Por tanto genera solamente $26$ palabras completas compatibles: una por
+cada letra posible en la posicion \texttt{*}.
+
+La respuesta optima necesariamente es compatible con al menos una
+palabra del tablero, porque podemos completar cualquiera de ellas y
+obtener compatibilidad $1$.
+
+Entonces la palabra optima debe pertenecer al conjunto de candidatos:
+
+\[
+\bigcup_{i=1}^{N}
+\{\text{las 26 completaciones de }T_i\}.
+\]
+
+Hay como maximo:
+
+\[
+26N\le260000
+\]
+
+candidatos generados, contando repeticiones.
+
+\textbf{Tecnica:}
+
+Hash Map de candidatos.
+
+Para cada palabra parcial:
+
+\begin{enumerate}
+    \item localizamos la posicion \texttt{*};
+    \item la sustituimos por cada letra
+    \[
+    a,b,\ldots,z;
+    \]
+    \item incrementamos en un mapa la frecuencia de la palabra completa.
+\end{enumerate}
+
+Cada incremento significa que esa palabra completa es compatible con una
+palabra mas del tablero.
+
+Al final buscamos:
+
+\begin{itemize}
+    \item maxima frecuencia;
+    \item menor palabra lexicografica entre las que alcanzan esa
+    frecuencia.
+\end{itemize}
+
+\textbf{Codificacion compacta:}
+
+Como
+
+\[
+C\le12,
+\]
+
+podemos codificar una palabra completa como un entero en base $26$:
+
+\[
+key=
+\sum_{i=0}^{C-1}
+(s_i-'a')26^{C-1-i}.
+\]
+
+Se cumple:
+
+\[
+26^{12}<2^{64},
+\]
+
+asi que entra en \texttt{uint64\_t}.
+
+Como todas las palabras tienen la misma longitud, ordenar por este
+numero es equivalente a ordenar lexicograficamente.
+
+Esto evita almacenar cientos de miles de strings completas.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Cada patron tiene exactamente un wildcard.
+    \item El alfabeto es pequeno: solo 26 posibilidades por patron.
+    \item Se quiere maximizar cuantas restricciones acepta un candidato.
+    \item En lugar de probar todos los candidatos contra todos los
+    patrones, invertir el proceso: cada patron vota por sus candidatos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Generamos exactamente $26N$ votos.
+
+Tiempo esperado:
+
+\[
+O(NC+26N).
+\]
+
+Memoria:
+
+\[
+O(26N)
+\]
+
+en el peor caso.
+
+\textbf{Problemas relacionados:}
+
+Wildcard matching, reverse counting y enumeracion de candidatos cuando
+la cantidad de posiciones desconocidas es constante.

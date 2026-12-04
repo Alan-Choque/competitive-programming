@@ -1,0 +1,83 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ participantes y cada uno tiene $K$ numeros. Para un subconjunto no vacio de participantes se suman sus valores columna por columna.
+
+Los organizadores eligen $K$ enteros $W_1,\ldots,W_K$. Un subconjunto gana si, para cada columna $j$, la paridad de su suma coincide con la paridad de $W_j$.
+
+Se pregunta si es posible elegir los $W_j$ de forma que ningun subconjunto no vacio sea ganador.
+
+\textbf{Entrada:}
+
+$N\le10^4$, $K\le50$, seguido de una matriz $N\times K$.
+
+\textbf{Salida:}
+
+Imprimir \texttt{S} si existe una eleccion de paridades sin subconjunto ganador y \texttt{N} en caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 3
+9 4 7
+4 4 4
+2 7 2
+2 2 1
+
+Salida:
+N
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Los valores numericos no importan: solo importa si cada numero es par o impar.
+
+Cada participante se convierte en un vector de $K$ bits. Elegir un subconjunto y sumar sus apuestas modulo $2$ equivale a hacer XOR de esos vectores.
+
+Por tanto, el conjunto de paridades alcanzables es el espacio generado por las filas sobre $\mathbb{F}_2$.
+
+\textbf{Tecnica:}
+
+Base lineal / eliminacion Gaussiana sobre $GF(2)$.
+
+Sea $r$ el rango de los $N$ vectores.
+
+Si los vectores son linealmente independientes, el vector cero solo se obtiene usando el subconjunto vacio. Entonces podemos escoger todos los $W_j$ pares y ningun subconjunto no vacio gana.
+
+Si existe dependencia lineal, el vector cero tambien se obtiene mediante algun subconjunto no vacio. En ese caso, todos los vectores del span son alcanzables por subconjuntos no vacios.
+
+Por eso solo es imposible cuando simultaneamente:
+
+\[
+r=K
+\]
+
+y hay dependencia, es decir,
+
+\[
+N>K.
+\]
+
+En resumen:
+
+\[
+\text{respuesta = N} \iff r=K \text{ y } N>K.
+\]
+
+En cualquier otro caso la respuesta es \texttt{S}.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Solo importa par o impar.
+    \item Se eligen subconjuntos y se suman elementos.
+    \item Sumar modulo $2$ es XOR.
+    \item Se pregunta que vectores pueden o no pueden generarse.
+    \item Pensar inmediatamente en span, rango y dependencia sobre $GF(2)$.
+\end{itemize}
+
+\textbf{Complejidad:} $O(NK)$ usando una base lineal de hasta 50 bits.
+
+\textbf{Problemas hermanos:} 2018 M -- Modificando SAT y 2020 K -- Ka entre Nos. Los tres esconden sistemas lineales sobre $GF(2)$ detras de condiciones de paridad.

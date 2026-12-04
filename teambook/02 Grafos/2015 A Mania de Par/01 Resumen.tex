@@ -1,0 +1,83 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Tenemos un grafo no dirigido con $C$ ciudades y $V$ carreteras.
+Cada carretera tiene un costo positivo.
+
+Debemos viajar desde la ciudad $1$ hasta la ciudad $C$ minimizando
+el costo total, pero el camino utilizado debe contener una cantidad
+\textbf{par} de carreteras.
+
+\textbf{Entrada:}
+
+$C$, $V$. Luego $V$ aristas $(u,v,w)$ con costo $w$.
+
+\textbf{Salida:}
+
+El costo minimo de un camino desde $1$ hasta $C$ que use una cantidad
+par de aristas, o $-1$ si no existe.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 4
+1 2 2
+2 3 1
+2 4 10
+3 4 6
+
+Salida:
+12
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Shortest Path con un estado adicional pequeno.
+
+No basta conocer la ciudad actual. Tambien necesitamos saber si la
+cantidad de aristas utilizadas hasta ahora es par o impar.
+
+\textbf{Tecnica:}
+
+Dijkstra sobre estados $(u,p)$, donde $p\in\{0,1\}$ representa la
+paridad de la cantidad de aristas recorridas.
+
+Cada vez que usamos una arista, la paridad cambia:
+
+\[
+(u,p) \longrightarrow (v,p\oplus 1).
+\]
+
+El estado inicial es $(1,0)$ y la respuesta buscada es la distancia
+minima hasta $(C,0)$.
+
+Equivalentemente, podemos imaginar que cada vertice original se duplica:
+una copia ``par'' y una copia ``impar''.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide un camino minimo, pero el camino debe cumplir una condicion adicional.
+    \item La condicion depende de una informacion pequena acumulada durante el recorrido.
+    \item Ejemplos: paridad, modulo $k$, combustible, numero de operaciones, color o fase.
+    \item Si esa informacion tiene pocos estados, agregarla al vertice suele ser la transformacion correcta.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Hay $2C$ estados y aproximadamente $2V$ transiciones.
+
+\[
+O((C+V)\log C).
+\]
+
+\textbf{Patron reutilizable:}
+
+\texttt{Shortest Path + restriccion acumulativa pequena}
+$\Rightarrow$ construir un grafo de estados.
+
+\textbf{Problemas hermanos:}
+
+2016 C -- Containers: el vertice real es una configuracion completa y se usa Dijkstra.

@@ -1,0 +1,56 @@
+\textbf{Que resuelve}
+
+Decidir si un punto esta:
+\begin{itemize}
+\item dentro;
+\item fuera;
+\item sobre el borde
+\end{itemize}
+de un poligono simple.
+
+\textbf{Ray Casting}
+
+Lanzamos un rayo horizontal desde el punto hacia infinito.
+
+Cada vez que cruza una arista del poligono, alternamos:
+\[
+outside \leftrightarrow inside.
+\]
+
+Si el numero de cruces es impar:
+dentro.
+
+\textbf{Cuidado con vertices}
+
+No contar dos veces cuando el rayo pasa exactamente por un vertice.
+
+Una forma robusta es usar la condicion de que los extremos de la arista esten a lados distintos de la horizontal del punto.
+
+\textbf{Borde}
+
+Antes de ray casting, comprobar si el punto esta sobre alguna arista.
+
+\textbf{Complejidad}
+
+Una consulta:
+\[
+O(N).
+\]
+
+Muchas consultas sobre poligono convexo pueden resolverse en:
+\[
+O(\log N)
+\]
+con binary search angular.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item punto dentro de region;
+\item frontera de poligono;
+\item clasificar consultas geometricas.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal de point-in-polygon puro. Se incluye porque es una primitiva geometrica estandar y corta.

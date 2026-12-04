@@ -1,0 +1,201 @@
+\textbf{Rating estimado:} 2600
+
+\textbf{Enunciado resumido:}
+
+La cancha es un rectangulo con lados paralelos a los ejes.
+
+Hay $N\le10^5$ jugadores, todos dentro de la cancha.
+
+Para cada punto $q$ de la cancha juega solamente el jugador mas cercano.
+
+Debemos encontrar:
+
+\[
+\max_{q\in R}
+\min_i dist(q,p_i),
+\]
+
+es decir, la mayor distancia que alguna pelota puede quedar del jugador
+mas cercano.
+
+La respuesta admite error absoluto o relativo de $10^{-5}$.
+
+\textbf{Entrada:}
+
+Los cuatro vertices del rectangulo y luego los $N$ jugadores.
+
+\textbf{Salida:}
+
+La distancia minima $d$ que garantiza que todo punto de la cancha esta
+a distancia como maximo $d$ de algun jugador.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+-1 -1
+1 -1
+1 1
+-1 1
+1
+0 0
+
+Salida:
+1.41421356237
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La funcion:
+
+\[
+f(q)=\min_i dist(q,p_i)
+\]
+
+es la distancia al sitio mas cercano.
+
+Dentro del plano, sus maximos locales ocurren en vertices del
+\textbf{diagrama de Voronoi}: puntos equidistantes de tres o mas sitios.
+
+Pero aqui el dominio esta restringido a un rectangulo. El maximo tambien
+puede quedar sobre un lado o una esquina.
+
+\textbf{Truco de reflexiones:}
+
+En vez de tratar interior, lados y esquinas por separado, agregamos
+copias reflejadas de cada jugador respecto de los cuatro lados del
+rectangulo.
+
+Para un jugador:
+
+\[
+p=(x,y)
+\]
+
+agregamos:
+
+\[
+p,
+\]
+
+\[
+(2L-x,y),\quad(2R-x,y),
+\]
+
+\[
+(x,2B-y),\quad(x,2T-y).
+\]
+
+Para cualquier punto $q$ \textbf{dentro} del rectangulo, una copia
+reflejada nunca esta mas cerca que el jugador original.
+
+Por ejemplo, para la reflexion respecto del lado izquierdo $x=L$:
+
+\[
+dist^2(q,p_{ref})-dist^2(q,p)
+=
+4(q_x-L)(p_x-L)\ge0.
+\]
+
+Por tanto agregar las reflexiones no cambia:
+
+\[
+\min_i dist(q,p_i)
+\]
+
+dentro de la cancha.
+
+La ventaja es que una maxima restringida a un lado se convierte, por
+simetria, en una maxima ordinaria del diagrama de Voronoi del conjunto
+aumentado.
+
+Las esquinas tambien quedan representadas por la interseccion de las
+bisectrices con las reflexiones de los lados adyacentes.
+
+\textbf{Tecnica:}
+
+Voronoi Diagram de puntos enteros + reflexiones.
+
+Construimos el diagrama de Voronoi de:
+
+\[
+\text{jugadores originales}
++
+\text{4 reflexiones por jugador}.
+\]
+
+Usamos \texttt{boost::polygon::voronoi}, que construye el diagrama en
+$O(N\log N)$ para puntos de coordenadas enteras.
+
+Despues recorremos todos los vertices finitos del Voronoi.
+
+Para cada vertice $v$ que cae dentro del rectangulo:
+
+\begin{itemize}
+    \item tomamos cualquier celda incidente;
+    \item su sitio generador esta a la misma distancia que los otros
+    sitios incidentes;
+    \item calculamos esa distancia y actualizamos la respuesta.
+\end{itemize}
+
+Por seguridad tambien evaluamos directamente las cuatro esquinas del
+rectangulo contra todos los jugadores originales.
+
+\textbf{Por que basta mirar vertices:}
+
+Dentro de una celda de Voronoi, $f(q)$ es la distancia a un unico sitio
+y no tiene un maximo interior.
+
+Sobre una arista de Voronoi, el maximo solo puede ocurrir en un extremo
+o en la frontera del dominio.
+
+Las reflexiones convierten esos extremos restringidos de la frontera en
+vertices del diagrama aumentado.
+
+Por tanto el maximo global dentro del rectangulo aparece entre los
+candidatos revisados.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item ``Para cada punto importa el sitio mas cercano'' $\rightarrow$
+    Voronoi.
+    \item Se busca el peor punto respecto del vecino mas cercano
+    $\rightarrow$ largest empty circle / covering radius.
+    \item Dominio rectangular agrega candidatos de frontera.
+    \item Reflejar sitios puede convertir condiciones de frontera en un
+    problema Voronoi sin frontera.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Creamos como maximo $5N$ puntos, antes de eliminar duplicados.
+
+Construir Voronoi:
+
+\[
+O(N\log N).
+\]
+
+Recorrer sus vertices:
+
+\[
+O(N).
+\]
+
+Las cuatro esquinas cuestan:
+
+\[
+O(N).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Largest Empty Circle, Voronoi, Delaunay y metodo de imagen/reflexiones
+para dominios rectangulares.

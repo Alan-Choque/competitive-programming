@@ -1,0 +1,59 @@
+\textbf{Idea}
+
+Sweep Line procesa eventos geometricos ordenados por una coordenada, normalmente $x$.
+
+En vez de comparar todos contra todos, avanzamos una linea imaginaria y mantenemos solo objetos ``activos''.
+
+\textbf{Estructura general}
+
+\begin{enumerate}
+\item crear eventos;
+\item ordenar por coordenada;
+\item al entrar un objeto, insertarlo en estructura activa;
+\item al salir, eliminarlo;
+\item responder interacciones con elementos activos.
+\end{enumerate}
+
+\textbf{Usos clasicos}
+
+\begin{itemize}
+\item union de intervalos;
+\item intersecciones de segmentos;
+\item area cubierta por rectangulos;
+\item closest pair;
+\item contar cruces/inversiones geometricas.
+\end{itemize}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $N$ grande, pairwise $O(N^2)$ no cabe;
+\item objetos tienen inicio/fin en una coordenada;
+\item solo objetos cercanos/activos pueden interactuar.
+\end{itemize}
+
+\textbf{Eventos en mismo punto}
+
+Definir cuidadosamente el orden:
+\begin{itemize}
+\item entrada antes que salida;
+\item salida antes que entrada;
+\item consultas entre ambos;
+\end{itemize}
+segun si los extremos se consideran incluidos.
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 C -- Cortador de Pizza} convierte cruces de cortes en un problema de orden/inversiones, una forma de sweep discreto.
+
+\textbf{2015 H -- Praca do Retangulo} tambien explota un procesamiento ordenado de elementos geometricos.
+
+\textbf{No hay una plantilla universal}
+
+Sweep Line es un \textbf{patron de modelado}; la estructura activa depende del problema:
+\begin{itemize}
+\item multiset;
+\item Fenwick;
+\item Segment Tree;
+\item set ordenado por y.
+\end{itemize}

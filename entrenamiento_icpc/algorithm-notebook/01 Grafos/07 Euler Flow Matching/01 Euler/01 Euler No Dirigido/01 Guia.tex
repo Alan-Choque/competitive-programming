@@ -1,0 +1,73 @@
+\textbf{Que resuelve}
+
+Un camino Euleriano usa \textbf{cada arista exactamente una vez}.
+
+Puede ser:
+\begin{itemize}
+\item \textbf{Euler circuit}: empieza y termina en el mismo vertice.
+\item \textbf{Euler trail}: empieza y termina en vertices distintos.
+\end{itemize}
+
+\textbf{Condiciones en grafo no dirigido}
+
+Ignorando vertices aislados, todas las aristas deben pertenecer a una sola componente conexa.
+
+Luego:
+
+\textbf{Circuito Euleriano}
+\[
+\deg(v)\text{ es par para todo }v.
+\]
+
+\textbf{Camino Euleriano abierto}
+\[
+\text{exactamente dos vertices tienen grado impar}.
+\]
+
+Esos dos vertices deben ser los extremos.
+
+\textbf{Algoritmo: Hierholzer}
+
+Mientras existan aristas sin usar:
+\begin{itemize}
+\item avanzar por cualquier arista disponible;
+\item cuando un vertice ya no tiene aristas libres, agregarlo a la respuesta;
+\item retroceder.
+\end{itemize}
+
+La respuesta se obtiene en orden inverso.
+
+\textbf{Complejidad}
+
+\[
+O(N+M)
+\]
+si cada arista se procesa una sola vez.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``usar todas las calles/aristas exactamente una vez'';
+\item ``recorrer cada puente una vez'';
+\item dominos puestos en cadena;
+\item ordenar pares $(a,b)$ de modo que extremos consecutivos coincidan.
+\end{itemize}
+
+\textbf{Error mental frecuente}
+
+\textbf{Euler = aristas}.  
+\textbf{Hamilton = vertices}.
+
+No confundirlos.
+
+\textbf{Referencia Maratona}
+
+\textbf{2025 D -- Dominos}.
+
+Un subconjunto de fichas puede ordenarse en una cadena si el multigrafo de numeros de domino admite un recorrido Euleriano apropiado. El problema luego agrega conteo por bitmask/SOS DP.
+
+\textbf{Ejercicio minimo de reconocimiento}
+
+Tenemos varias fichas $(a_i,b_i)$. Queremos ordenarlas usando todas una vez, de forma que el segundo numero de una ficha coincida con el primero de la siguiente.
+
+Modelar cada numero como vertice y cada ficha como arista. Preguntar si existe Euler trail/circuit.

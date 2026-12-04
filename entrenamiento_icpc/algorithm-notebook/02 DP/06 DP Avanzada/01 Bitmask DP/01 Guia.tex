@@ -1,0 +1,88 @@
+\textbf{Que es}
+
+Bitmask DP representa un subconjunto con los bits de un entero.
+
+Si $N\le 20$:
+\[
+2^N
+\]
+estados suele ser viable.
+
+El bit $i$ encendido significa que el elemento $i$ ya fue usado, visitado o seleccionado.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $N\le 20$;
+\item ``visitar todos'';
+\item ``usar cada elemento una vez'';
+\item el futuro depende exactamente de cuales elementos ya fueron usados;
+\item permutaciones imposibles de enumerar como $N!$, pero el orden interno previo no importa.
+\end{itemize}
+
+\textbf{Estado clasico: TSP}
+
+\[
+dp[mask][u]
+=
+\text{costo minimo para visitar mask y terminar en }u.
+\]
+
+Transicion:
+\[
+dp[mask\cup\{v\}][v]
+=
+\min(
+dp[mask\cup\{v\}][v],
+dp[mask][u]+cost[u][v]).
+\]
+
+\textbf{Complejidad}
+
+\[
+O(N^2 2^N)
+\]
+para TSP clasico.
+
+Otras Bitmask DP pueden ser:
+\[
+O(N2^N)
+\]
+o incluso
+\[
+O(3^N)
+\]
+si enumeramos submasks por cada mask.
+
+\textbf{Permutacion $\to$ subset DP}
+
+Si el problema habla de $N!$ ordenes, preguntar:
+
+\begin{quote}
+¿Despues de varias decisiones importa el orden exacto o solamente el conjunto elegido?
+\end{quote}
+
+Si solo importa el conjunto, puede reducirse de $N!$ a $2^N$.
+
+\textbf{Referencia Maratona}
+
+\textbf{2016 E -- Estatistica Hexa}.
+
+Hay $16!$ ordenes para eliminar digitos, pero despues de varios pasos el estado depende solo del conjunto de digitos eliminados.
+
+Entonces:
+\[
+16! \quad\Longrightarrow\quad 2^{16}.
+\]
+
+Ese es uno de los mejores patrones para reconocer Bitmask DP.
+
+\textbf{Error comun}
+
+Usar \texttt{int} para:
+\[
+1 << N
+\]
+cuando $N$ es grande. Si corresponde, usar \texttt{1LL << N}.
+
+Para DP tipica, de todos modos $N$ suele ser $\le 22$ aproximadamente.

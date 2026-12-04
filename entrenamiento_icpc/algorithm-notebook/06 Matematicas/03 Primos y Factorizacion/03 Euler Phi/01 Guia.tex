@@ -1,0 +1,75 @@
+\textbf{Funcion Phi de Euler}
+
+\[
+\phi(n)
+=
+\#\{1\le x\le n:\ gcd(x,n)=1\}.
+\]
+
+Si:
+\[
+n=\prod p_i^{e_i},
+\]
+entonces:
+\[
+\phi(n)
+=
+n\prod_{p\mid n}
+\left(1-\frac1p\right).
+\]
+
+Implementacion segura:
+\[
+ans\leftarrow n,
+\]
+y por cada primo distinto $p$:
+\[
+ans\leftarrow ans-\frac{ans}{p}.
+\]
+
+\textbf{Teorema de Euler}
+
+Si:
+\[
+gcd(a,n)=1,
+\]
+entonces:
+\[
+a^{\phi(n)}\equiv1\pmod n.
+\]
+
+\textbf{Caso primo}
+
+Si $p$ es primo:
+\[
+\phi(p)=p-1.
+\]
+
+Esto lleva a Fermat:
+\[
+a^{p-1}\equiv1\pmod p.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item contar numeros coprimos;
+\item exponentes modulo un numero compuesto;
+\item RSA;
+\item inversos/modularidad con factorizacion conocida.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2014 I -- RSA}.
+
+Si:
+\[
+N=pq,
+\]
+entonces:
+\[
+\phi(N)=(p-1)(q-1).
+\]
+
+Luego el exponente secreto es el inverso de $E$ modulo $\phi(N)$.

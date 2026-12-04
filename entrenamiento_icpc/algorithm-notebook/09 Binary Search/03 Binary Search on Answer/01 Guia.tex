@@ -1,0 +1,96 @@
+\textbf{Que es}
+
+No buscamos un valor dentro de un arreglo.
+
+Buscamos la mejor respuesta numerica $X$ tal que una solucion con ese limite sea posible.
+
+\textbf{Patron}
+
+\[
+check(X)=
+\begin{cases}
+false & X<X^\*,\\
+true & X\ge X^\*.
+\end{cases}
+\]
+
+Entonces buscamos:
+\[
+X^\*=\min\{X:check(X)=true\}.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``minimo tiempo suficiente'';
+\item ``minima capacidad necesaria'';
+\item ``maxima distancia minima'';
+\item ``minimo costo maximo'';
+\item la respuesta es un numero y la factibilidad es monotona.
+\end{itemize}
+
+\textbf{Diseno del check}
+
+Esta es la parte importante.
+
+Preguntar:
+\begin{quote}
+Si alguien me regala un candidato X, ¿puedo verificar rapidamente si funciona?
+\end{quote}
+
+El check puede ser:
+\begin{itemize}
+\item greedy;
+\item BFS/DFS;
+\item Flow;
+\item DP;
+\item conteo;
+\item simulacion lineal.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Si el rango es:
+\[
+[0,R],
+\]
+hacemos:
+\[
+O(\log R)
+\]
+checks.
+
+Total:
+\[
+O(check\cdot\log R).
+\]
+
+\textbf{Buscar sobre valores presentes}
+
+Si la respuesta solo puede ser uno de $M$ valores de entrada:
+\begin{itemize}
+\item ordenar y deduplicar esos valores;
+\item binary search sobre indices.
+\end{itemize}
+
+Esto puede ser mas limpio que buscar sobre todo $[0,10^9]$.
+
+\textbf{Referencia Maratona}
+
+\textbf{2019 M -- Maraton Brasileno de Palomitas}.
+
+Para un tiempo maximo $T$, el check decide si los paquetes pueden repartirse entre las personas respetando ese limite.
+
+La factibilidad es monotona:
+si $T$ sirve, cualquier valor mayor tambien.
+
+\textbf{Referencia avanzada}
+
+\textbf{2018 G -- Gasolina}:
+
+check($X$) = construir la red con rutas de tiempo $\le X$ y comprobar:
+\[
+maxflow=\text{demanda total}.
+\]
+
+Es un gran ejemplo de que Binary Search on Answer puede envolver un algoritmo potente.

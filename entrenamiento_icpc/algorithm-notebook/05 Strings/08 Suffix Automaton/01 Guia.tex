@@ -1,0 +1,80 @@
+\textbf{Que es}
+
+Suffix Automaton (SAM) es un automata compacto que representa \textbf{todas las substrings} de una cadena.
+
+Tiene como maximo:
+\[
+2N-1
+\]
+estados.
+
+\textbf{Cada estado}
+
+Representa una clase de substrings con el mismo conjunto de posiciones finales.
+
+Campos clasicos:
+\begin{itemize}
+\item \texttt{len}: longitud maxima representada;
+\item \texttt{link}: suffix link;
+\item transiciones por caracter.
+\end{itemize}
+
+\textbf{Usos}
+
+\begin{itemize}
+\item comprobar si un string es substring;
+\item cantidad de substrings distintas;
+\item longest common substring;
+\item cantidad de ocurrencias;
+\item DP sobre substrings distintas.
+\end{itemize}
+
+\textbf{Substrings distintas}
+
+Cada estado $v\ne root$ aporta:
+\[
+len[v]-len[link[v]]
+\]
+substrings nuevas.
+
+Por tanto:
+\[
+distinct
+=
+\sum_{v\ne root}
+(len[v]-len[link[v]]).
+\]
+
+\textbf{Complejidad}
+
+Construccion:
+\[
+O(N\cdot costoTransicion).
+\]
+
+Con alfabeto fijo/arreglos:
+aproximadamente $O(N)$.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item todas las substrings;
+\item longest common substring;
+\item queries donde muchas substrings comparten estructura;
+\item queremos un automata incremental al agregar caracteres.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2021 B -- Belas Palavras [avanzado]}.
+
+La solucion usa Suffix Automaton para condensar informacion sobre substrings y luego combina esa estructura con otras decisiones.
+
+El problema completo es avanzado, pero la plantilla SAM es suficientemente reusable para conservarla.
+
+\textbf{Suffix Array vs SAM}
+
+\begin{itemize}
+\item Suffix Array: orden lexicografico de sufijos, excelente con LCP/RMQ.
+\item SAM: automata de todas las substrings, excelente para DP y matching incremental.
+\end{itemize}

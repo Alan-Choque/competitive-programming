@@ -1,0 +1,63 @@
+\textbf{Principio}
+
+Para dos conjuntos:
+\[
+|A\cup B|
+=
+|A|+|B|-|A\cap B|.
+\]
+
+Para muchos conjuntos:
+\[
+\left|\bigcup_i A_i\right|
+=
+\sum_{\emptyset\ne S}
+(-1)^{|S|+1}
+\left|\bigcap_{i\in S}A_i\right|.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item contar elementos que cumplen ``al menos una'' propiedad;
+\item divisible por alguno de varios primos;
+\item compartir al menos un factor;
+\item evitar doble conteo entre propiedades superpuestas.
+\end{itemize}
+
+\textbf{Con pocos factores primos}
+
+Si un numero tiene $k$ factores primos distintos, podemos enumerar:
+\[
+2^k-1
+\]
+subconjuntos.
+
+Para valores hasta $10^6$, $k$ es muy pequeno.
+
+\textbf{Referencia Maratona}
+
+\textbf{2024 I -- Ingredients that may Harm You}.
+
+Alimentos invalidos:
+divisibles por al menos uno de los primos de $X$.
+
+Con:
+\[
+cnt[d]=\#\{V_i:d\mid V_i\},
+\]
+se calcula:
+\[
+bad
+=
+\sum_{\emptyset\ne S}
+(-1)^{|S|+1}
+cnt\left[\prod_{p\in S}p\right].
+\]
+
+\textbf{Otra referencia}
+
+\textbf{2022 M -- Maraton de Rayuela [avanzado]} usa Inclusion--Exclusion sobre factores primos para expresar la condicion:
+\[
+gcd(i,c)>1.
+\]

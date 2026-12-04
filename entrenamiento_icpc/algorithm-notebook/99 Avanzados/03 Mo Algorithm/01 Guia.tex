@@ -1,0 +1,83 @@
+\textbf{Que resuelve}
+
+Mo's Algorithm responde muchas consultas de subarreglo sobre un arreglo \textbf{estatico}.
+
+Cada consulta:
+
+\[
+[l,r].
+\]
+
+Si podemos actualizar la respuesta al:
+
+\begin{itemize}
+\item agregar un elemento;
+\item quitar un elemento;
+\end{itemize}
+
+entonces ordenamos las consultas para minimizar cuanto se mueven los extremos.
+
+\textbf{Complejidad tipica}
+
+Con bloque:
+
+\[
+B\approx\sqrt N,
+\]
+
+el costo suele ser:
+
+\[
+O((N+Q)\sqrt N)
+\]
+
+multiplicado por el costo de add/remove.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas queries offline;
+\item arreglo no cambia;
+\item la respuesta de una ventana se puede mantener incrementalmente;
+\item no existe una estructura online sencilla como Prefix/Fenwick/Segment Tree.
+\end{itemize}
+
+\textbf{Ejemplos}
+
+\begin{itemize}
+\item cantidad de valores distintos;
+\item frecuencia maxima;
+\item suma de una funcion de frecuencias;
+\item cantidad de pares iguales.
+\end{itemize}
+
+\textbf{Orden}
+
+Ordenar por:
+
+\[
+block(l),
+\]
+
+y dentro del bloque por $r$.
+
+Una optimizacion comun alterna el sentido de $r$ entre bloques pares/impares.
+
+\textbf{No usar si}
+
+Si la query puede resolverse con:
+
+\begin{itemize}
+\item Prefix Sum en $O(1)$;
+\item Fenwick/Segment Tree en $O(\log N)$;
+\end{itemize}
+
+esas soluciones suelen ser mejores.
+
+\textbf{Con updates}
+
+Existe Mo with Modifications, pero es bastante mas complejo y no lo incluimos en el notebook principal.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema de Maratona con Mo puro. Se incluye porque es una tecnica offline regional clasica y su plantilla es corta.

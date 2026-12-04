@@ -1,0 +1,171 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Tenemos dos conjuntos de nombres de equipos:
+
+\[
+A=\{a_1,\ldots,a_M\},
+\qquad
+B=\{b_1,\ldots,b_N\}.
+\]
+
+Se consideran todas las concatenaciones:
+
+\[
+a_i+b_j.
+\]
+
+Un equipo es \emph{peculiar} si ninguna concatenacion que utiliza su
+nombre puede obtenerse tambien sin utilizar ese equipo.
+
+Debemos contar cuantos equipos peculiares hay en cada universidad.
+
+Se cumple:
+
+\[
+M,N\le10^5
+\]
+
+y la suma total de longitudes de todos los nombres es como maximo
+$10^6$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 3
+xx xxy
+z yz xx
+
+Salida:
+0 1
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Una colision entre dos concatenaciones tiene la forma:
+
+\[
+x+z'=x'+z,
+\]
+
+con $x,x'\in A$ y $z,z'\in B$.
+
+Si $x'$ es prefijo de $x$, podemos escribir:
+
+\[
+x=x'S.
+\]
+
+Para que las concatenaciones coincidan necesitamos:
+
+\[
+z'=Sz.
+\]
+
+Por tanto, la misma cadena $S$ debe aparecer simultaneamente como:
+
+\begin{itemize}
+    \item sufijo extra entre dos nombres de $A$:
+    \[
+    x=x'S;
+    \]
+    \item prefijo extra entre dos nombres de $B$:
+    \[
+    z'=Sz.
+    \]
+\end{itemize}
+
+Cuando existe el mismo $S$ en ambos lados, los cuatro equipos
+involucrados dejan de ser peculiares.
+
+\textbf{Tecnica:}
+
+Rolling Hash + agrupacion por la cadena residual $S$.
+
+Para universidad $A$:
+
+\begin{itemize}
+    \item recorremos cada palabra $x$;
+    \item probamos todos sus prefijos propios;
+    \item si un prefijo $x'$ tambien es nombre de equipo, generamos el
+    triplete:
+    \[
+    (x,x',S)
+    \]
+    donde $S$ es el sufijo restante.
+\end{itemize}
+
+Para universidad $B$ hacemos el analogo al reves:
+
+\begin{itemize}
+    \item recorremos cada palabra $z'$;
+    \item probamos todos sus sufijos propios;
+    \item si el sufijo $z$ tambien pertenece a $B$, generamos:
+    \[
+    (z,z',S)
+    \]
+    donde $S$ es el prefijo restante.
+\end{itemize}
+
+Agrupamos todos los tripletes por:
+
+\[
+(\operatorname{hash}(S),|S|).
+\]
+
+Si una misma clave tiene al menos un triplete de $A$ y uno de $B$,
+marcamos como no peculiares todos los equipos que aparecen en esos
+tripletes.
+
+\textbf{Por que la cantidad de tripletes es lineal:}
+
+Una palabra de longitud $L$ tiene solamente $L-1$ prefijos propios y
+$L-1$ sufijos propios.
+
+Por tanto, la cantidad total de candidatos es proporcional a la suma de
+longitudes de la entrada:
+
+\[
+O(10^6).
+\]
+
+No copiamos explicitamente cada residual $S$, porque la suma de las
+longitudes de todos esos sufijos/prefijos podria ser cuadratica.
+Usamos hash de substring en $O(1)$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Igualdad entre concatenaciones de dos pares distintos.
+    \item Una palabra puede ``ceder'' un sufijo a la otra parte.
+    \item Colisiones de concatenacion suelen convertirse en relaciones
+    prefijo/sufijo.
+    \item La suma de longitudes es pequena, pero copiar todas las substrings
+    puede ser demasiado caro.
+    \item Agrupar substrings por igualdad $\rightarrow$ hashing.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $L$ la suma de las longitudes de todos los nombres.
+
+Tiempo esperado:
+
+\[
+O(L)
+\]
+
+operaciones de hash/map.
+
+Memoria:
+
+\[
+O(L).
+\]
+
+\textbf{Problemas relacionados:}
+
+Colisiones de concatenacion, prefix/suffix hashing y agrupacion de
+substrings sin copiarlas.

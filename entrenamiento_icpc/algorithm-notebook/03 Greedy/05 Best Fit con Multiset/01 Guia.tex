@@ -1,0 +1,56 @@
+\textbf{Patron}
+
+Un elemento necesita asignarse a un recurso/capacidad existente.
+
+Entre varios recursos compatibles, suele ser correcto elegir el que deja \textbf{menos desperdicio} cuando existe una propiedad de dominancia.
+
+Ejemplo clasico:
+
+Tenemos habitaciones/servidores/cajas con capacidades.
+
+Para una demanda $x$, usar la menor capacidad:
+\[
+c\ge x.
+\]
+
+Eso se obtiene con:
+\[
+\texttt{lower\_bound(x)}.
+\]
+
+\textbf{Por que puede ser correcto}
+
+Usar una capacidad mayor de la necesaria desperdicia una opcion que podria ser indispensable para una demanda futura grande.
+
+La capacidad compatible mas pequena deja recursos mas flexibles disponibles.
+
+\textbf{IMPORTANTE}
+
+Best-fit \textbf{no es universal}.
+
+Debe existir una prueba de dominancia/intercambio.
+
+Por ejemplo, Bin Packing general NO se resuelve optimamente solo con best-fit.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item asignacion online/offline de capacidades;
+\item ``usar el recurso mas pequeno que alcance'';
+\item conservar recursos grandes para el futuro.
+\end{itemize}
+
+\textbf{Estructura}
+
+\texttt{multiset}:
+\begin{verbatim}
+auto it = ms.lower_bound(x);
+if (it != ms.end()) {
+    usar *it;
+    ms.erase(it);
+}
+\end{verbatim}
+
+\textbf{Referencia Maratona}
+
+No hay un ejemplo principal limpio de este patron. Se conserva como herramienta reusable, pero siempre acompañado de la advertencia de demostrar el greedy.

@@ -1,0 +1,261 @@
+\textbf{Rating estimado:} 1000
+
+\textbf{Enunciado resumido:}
+
+Hay:
+
+\[
+N
+\]
+
+interruptores y:
+
+\[
+M
+\]
+
+lamparas, con:
+
+\[
+1\le N,M\le1000.
+\]
+
+Cada interruptor esta asociado a un conjunto de lamparas.
+
+Al presionar un interruptor, todas sus lamparas asociadas cambian de
+estado:
+
+\[
+apagada\leftrightarrow encendida.
+\]
+
+Inicialmente algunas lamparas estan encendidas.
+
+El cuidador presiona los interruptores siempre en el mismo orden:
+
+\[
+1,2,3,\ldots,N,1,2,3,\ldots
+\]
+
+y se detiene en el primer momento en que todas las lamparas quedan
+apagadas.
+
+Debemos imprimir cuantas pulsaciones realiza.
+
+Si eso nunca ocurre, imprimimos:
+
+\[
+-1.
+\]
+
+\textbf{Que se pide realmente:}
+
+Tenemos un proceso determinista y periodico.
+
+La pregunta importante no es simular indefinidamente, sino descubrir
+cuanto tiempo necesitamos observar antes de poder asegurar que el
+proceso nunca funcionara.
+
+\textbf{Patron escondido: cada interruptor es un XOR.}
+
+Representemos el estado de todas las lamparas como un vector binario:
+
+\[
+S.
+\]
+
+Presionar un interruptor equivale a hacer XOR con la mascara de sus
+lamparas:
+
+\[
+S\leftarrow S\oplus mask_i.
+\]
+
+Una vuelta completa por los $N$ interruptores aplica:
+
+\[
+K=
+mask_1\oplus mask_2\oplus\cdots\oplus mask_N.
+\]
+
+Por tanto, despues de una vuelta:
+
+\[
+S\leftarrow S\oplus K.
+\]
+
+Despues de una segunda vuelta:
+
+\[
+S
+\leftarrow
+(S\oplus K)\oplus K
+=
+S.
+\]
+
+Es decir:
+
+\[
+\boxed{\text{despues de }2N\text{ pulsaciones volvemos exactamente al estado inicial}}
+\]
+
+y tambien volvemos a estar justo antes del interruptor $1$.
+
+Por eso todo el proceso completo tiene periodo que divide:
+
+\[
+2N.
+\]
+
+\textbf{Consecuencia:}
+
+Solo necesitamos simular:
+
+\[
+2N
+\]
+
+pulsaciones.
+
+Si durante esas pulsaciones nunca aparecen todas las lamparas apagadas,
+el proceso comenzara a repetirse exactamente desde el principio y nunca
+lo conseguira.
+
+\textbf{Tecnica principal:}
+
+Simulacion con deteccion de periodo por algebra XOR.
+
+No hace falta guardar todos los estados visitados.
+
+Mantenemos:
+
+\[
+on=
+\text{cantidad actual de lamparas encendidas}.
+\]
+
+Cuando un interruptor modifica una lampara:
+
+\begin{itemize}
+    \item si estaba encendida:
+    \[
+    on--;
+    \]
+    \item si estaba apagada:
+    \[
+    on++.
+    \]
+\end{itemize}
+
+Despues de cada pulsacion comprobamos:
+
+\[
+on=0.
+\]
+
+Si ocurre, imprimimos el numero de pulsaciones.
+
+Si terminamos $2N$ pulsaciones sin exito:
+
+\[
+-1.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una secuencia fija de operaciones se repite ciclicamente.
+    \item Cada operacion es involutiva:
+    aplicarla dos veces cancela su efecto.
+    \item Las operaciones son XOR/toggle.
+    \item Antes de usar deteccion generica de ciclos, buscar si una vuelta
+    completa tiene una transformacion algebraica sencilla.
+    \item Si la transformacion de una vuelta tiene orden $2$, basta revisar
+    dos vueltas.
+\end{itemize}
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Tenemos $N$ scripts que activan o desactivan distintos flags de un
+servidor.
+
+Los scripts se ejecutan para siempre en el orden:
+
+\[
+1,2,\ldots,N.
+\]
+
+Queremos saber cuando todos los flags quedan desactivados.
+
+Como cada script hace XOR sobre un subconjunto de flags, despues de dos
+rondas completas volvemos al mismo estado inicial.
+
+La solucion es exactamente la misma.
+
+\textbf{Trampa comun:}
+
+Simular hasta que ``parezca'' que el proceso ya no va a funcionar, o
+intentar guardar todos los estados posibles de las $M$ lamparas.
+
+El espacio de estados podria ser:
+
+\[
+2^M,
+\]
+
+pero eso no es necesario.
+
+La estructura de las operaciones demuestra directamente un periodo de
+como maximo:
+
+\[
+2N.
+\]
+
+\textbf{Complejidad:}
+
+Cada interruptor se procesa como maximo dos veces.
+
+Si:
+
+\[
+K_i
+\]
+
+es la cantidad de lamparas controladas por el interruptor $i$, el tiempo
+total es:
+
+\[
+O\left(2\sum_{i=1}^{N}K_i\right).
+\]
+
+Como:
+
+\[
+K_i\le M\le1000,
+\]
+
+entra comodamente.
+
+Memoria:
+
+\[
+O\left(M+\sum K_i\right).
+\]
+
+\textbf{Que debo aprender:}
+
+Cuando una simulacion parece infinita, no asumir inmediatamente que
+necesitamos detectar ciclos con un set.
+
+Primero estudiar la transformacion producida por una ronda completa.
+
+Aqui:
+
+\[
+S\rightarrow S\oplus K
+\]
+
+y como aplicar la misma XOR dos veces se cancela, obtenemos el periodo
+sin almacenar ningun estado.

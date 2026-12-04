@@ -1,0 +1,144 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Tenemos un arbol enraizado.
+
+Cada hoja contiene un valor entero desconocido. Cada nodo interno
+contiene la suma de los valores de sus hijos directos.
+
+Podemos consultar el valor de cualquier nodo.
+
+Primero queremos usar la cantidad minima de consultas necesaria para
+determinar todos los valores del arbol. Luego debemos contar cuantos
+conjuntos distintos de consultas minimas existen.
+
+\textbf{Entrada:}
+
+Un arbol enraizado de $N\le10^5$ nodos, con raiz en el nodo $1$.
+
+\textbf{Salida:}
+
+Numero de conjuntos minimos de consultas, modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5
+1 2 2 2
+
+Salida:
+7
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Los valores realmente independientes son los valores de las hojas.
+
+Si el arbol tiene $L$ hojas, necesitamos como minimo $L$ ecuaciones
+independientes, es decir, $L$ consultas.
+
+Cada nodo representa una ecuacion:
+
+\[
+value(v)
+=
+\sum_{\ell\in leaves(v)} value(\ell).
+\]
+
+Por tanto debemos contar cuantas bases de tamano $L$ pueden formarse con
+estas ecuaciones laminares de subarbol.
+
+La estructura laminar permite una DP muy pequena.
+
+\textbf{Tecnica:}
+
+Tree DP con dos cantidades por nodo.
+
+Sea $L_v$ la cantidad de hojas del subarbol de $v$.
+
+Definimos:
+
+\begin{itemize}
+    \item $B_v$: numero de conjuntos independientes de $L_v$ consultas
+    dentro del subarbol de $v$; necesariamente forman una base completa.
+    \item $D_v$: numero de conjuntos independientes de $L_v-1$ consultas
+    que \textbf{no} permiten reconstruir la suma total del subarbol
+    $value(v)$.
+\end{itemize}
+
+\textbf{Base:}
+
+Si $v$ es hoja:
+
+\[
+B_v=1,\qquad D_v=1.
+\]
+
+\textbf{Transicion:}
+
+Supongamos que $v$ tiene hijos $c_1,\ldots,c_k$.
+
+Si no consultamos $v$, para obtener una base completa debemos tener una
+base completa en cada hijo:
+
+\[
+P_v=\prod_i B_{c_i}.
+\]
+
+Para tener exactamente una ecuacion faltante, esa deficiencia debe
+estar en exactamente un hijo:
+
+\[
+D_v
+=
+\sum_i
+D_{c_i}
+\prod_{j\ne i}B_{c_j}.
+\]
+
+Una base completa de $v$ puede obtenerse de dos maneras:
+
+\begin{enumerate}
+    \item no consultar $v$ y usar bases completas en todos los hijos:
+    $P_v$ formas;
+    \item consultar $v$ y dejar exactamente una ecuacion faltante en uno
+    de los hijos: $D_v$ formas.
+\end{enumerate}
+
+Entonces:
+
+\[
+B_v=P_v+D_v.
+\]
+
+La respuesta final es $B_{raiz}$.
+
+Para calcular los productos ``todos menos uno'' sin division modular,
+usamos productos prefijo y sufijo sobre los hijos.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Valores internos son sumas de hojas/subarboles.
+    \item Consultar un nodo da una ecuacion lineal sobre las hojas.
+    \item Los conjuntos de hojas de los nodos forman una familia laminar.
+    \item Al combinar hijos, solo puede faltar una dimension si luego el
+    nodo padre aporta una ecuacion.
+    \item En arboles, estados de ``completo'' y ``falta exactamente uno''
+    aparecen con frecuencia.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N)
+\]
+
+tiempo y $O(N)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+Tree DP de rangos, bases de sistemas laminares y conteo de conjuntos
+minimos de ecuaciones.

@@ -1,0 +1,265 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le150000$ orbitas circulares.
+
+La estrella esta en el origen y se encuentra estrictamente dentro de
+\textbf{todas} las orbitas.
+
+Las orbitas estan en posicion general:
+
+\begin{itemize}
+    \item si dos circunferencias se intersectan, lo hacen en exactamente
+    dos puntos distintos;
+    \item tres orbitas nunca pasan por el mismo punto.
+\end{itemize}
+
+Debemos contar todos los puntos de interseccion si la cantidad es como
+maximo:
+
+\[
+2N.
+\]
+
+Si supera ese limite, basta imprimir:
+
+\[
+\texttt{greater}.
+\]
+
+\textbf{Entrada:}
+
+Para cada orbita se da centro $(x_i,y_i)$ y radio $r_i$.
+
+Las coordenadas tienen exactamente tres decimales.
+
+\textbf{Salida:}
+
+Cantidad de puntos de interseccion, o \texttt{greater}.
+
+\textbf{Observacion geometrica 1:}
+
+Como el origen esta dentro de todas las circunferencias:
+
+\[
+r_i>\|c_i\|.
+\]
+
+Para dos orbitas $i,j$ siempre se cumple:
+
+\[
+\|c_i-c_j\|<r_i+r_j.
+\]
+
+Por tanto, las circunferencias se intersectan si y solo si ninguna
+contiene completamente a la otra:
+
+\[
+|r_i-r_j|<\|c_i-c_j\|.
+\]
+
+Cada par que cumple esto aporta exactamente dos puntos de interseccion.
+
+Sin embargo, comparar todos los pares seria $O(N^2)$.
+
+\textbf{Observacion geometrica 2: funciones de soporte.}
+
+Para una direccion unitaria:
+
+\[
+u(\theta)=(\cos\theta,\sin\theta),
+\]
+
+la funcion de soporte del disco $i$ es:
+
+\[
+f_i(\theta)
+=
+r_i+x_i\cos\theta+y_i\sin\theta.
+\]
+
+Para dos orbitas:
+
+\[
+f_i(\theta)-f_j(\theta)
+=
+(r_i-r_j)
++
+(x_i-x_j)\cos\theta
++
+(y_i-y_j)\sin\theta.
+\]
+
+Esta diferencia tiene alguna raiz si y solo si:
+
+\[
+|r_i-r_j|
+<
+\sqrt{(x_i-x_j)^2+(y_i-y_j)^2},
+\]
+
+que es exactamente la condicion de interseccion de las circunferencias.
+
+Ademas, cuando se intersectan, las dos funciones se cruzan exactamente
+\textbf{dos} veces durante una vuelta completa.
+
+Por tanto:
+
+\[
+\boxed{
+\text{numero de puntos de interseccion de las orbitas}
+=
+\text{numero de cruces entre las funciones }f_i
+}
+\]
+
+durante $\theta\in[0,2\pi)$.
+
+\textbf{Tecnica:}
+
+Kinetic Sweep / barrido angular del orden de las funciones.
+
+Elegimos un angulo inicial $\theta_0$ que no sea un evento y ordenamos
+todas las funciones por:
+
+\[
+f_i(\theta_0).
+\]
+
+Mientras rotamos $\theta$:
+
+\begin{itemize}
+    \item el orden solo cambia cuando dos funciones se cruzan;
+    \item justo antes de un cruce, esas dos funciones deben ser
+    adyacentes en el orden;
+    \item despues del cruce simplemente intercambian posiciones.
+\end{itemize}
+
+Mantenemos el orden como una lista doblemente enlazada.
+
+Inicialmente solo calculamos el proximo cruce de cada par adyacente.
+
+Cuando ocurre el cruce de $a$ y $b$:
+
+\begin{enumerate}
+    \item incrementamos la respuesta;
+    \item intercambiamos $a$ y $b$ en la lista;
+    \item solo tres relaciones de adyacencia pueden haber cambiado;
+    \item calculamos los proximos eventos para esos nuevos vecinos.
+\end{enumerate}
+
+Los eventos se guardan en una priority queue ordenada por angulo.
+
+Si la respuesta supera $2N$, terminamos inmediatamente con
+\texttt{greater}.
+
+\textbf{Calculo del cruce:}
+
+Para un par definimos:
+
+\[
+A=x_i-x_j,\qquad
+B=y_i-y_j,\qquad
+C=r_i-r_j.
+\]
+
+Debemos resolver:
+
+\[
+A\cos\theta+B\sin\theta+C=0.
+\]
+
+Sea:
+
+\[
+\phi=\operatorname{atan2}(B,A),
+\]
+
+\[
+\alpha=
+\arccos\left(
+-\frac{C}{\sqrt{A^2+B^2}}
+\right).
+\]
+
+Los dos eventos son:
+
+\[
+\theta=\phi-\alpha
+\]
+
+y
+
+\[
+\theta=\phi+\alpha
+\]
+
+modulo $2\pi$.
+
+\textbf{Robustez:}
+
+La condicion de interseccion se verifica de manera exacta usando los
+datos multiplicados por $1000$ y \texttt{\_\_int128}:
+
+\[
+(r_i-r_j)^2
+<
+(x_i-x_j)^2+(y_i-y_j)^2.
+\]
+
+Los angulos solo se usan para ordenar eventos que sabemos de antemano
+que existen.
+
+La implementacion agrega una perturbacion simbolica diminuta a los
+radios solo para desempatar eventos simultaneos del barrido. La
+perturbacion es mucho menor que la separacion minima que pueden producir
+los datos con tres decimales, por lo que no cambia que pares se
+intersectan.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Hay hasta $150000$ curvas, pero solo interesa la respuesta si
+    el numero de intersecciones es pequeno.
+    \item Todas las figuras contienen un punto comun interior.
+    \item La relacion de inclusion puede escribirse mediante funciones de
+    soporte.
+    \item Un barrido puede enumerar solamente los eventos que realmente
+    ocurren.
+    \item Limite de salida $O(N)$ $\rightarrow$ buscar un algoritmo
+    sensible al numero de intersecciones.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $I$ el numero de puntos de interseccion que procesamos.
+
+El barrido cuesta:
+
+\[
+O((N+I)\log N).
+\]
+
+Como detenemos en:
+
+\[
+I>2N,
+\]
+
+el trabajo relevante es:
+
+\[
+O(N\log N).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Kinetic sorting, sweep line sensible a la salida y envolventes/funciones
+de soporte de discos.

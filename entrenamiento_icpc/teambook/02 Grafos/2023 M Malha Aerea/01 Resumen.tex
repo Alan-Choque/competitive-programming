@@ -1,0 +1,86 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Se da una matriz simetrica de costos $C_{ij}$ entre $N\le100$ ciudades.
+La entrada representa el precio de un vuelo directo entre cada par.
+
+La tabla es coherente si ninguna ruta con escalas puede ser mas barata
+que el vuelo directo.
+
+Si es coherente, debemos calcular el maximo numero de vuelos directos
+que pueden eliminarse sin aumentar ningun costo minimo de viaje.
+
+\textbf{Entrada:}
+
+Una matriz completa de costos, con $C_{ii}=0$ y $C_{ij}=C_{ji}$.
+
+\textbf{Salida:}
+
+$-1$ si la tabla es incoherente. En caso contrario, la cantidad maxima
+de vuelos directos eliminables.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+0 1 2
+1 0 1
+2 1 0
+
+Salida:
+1
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La coherencia significa exactamente que la matriz ya satisface todas
+las desigualdades triangulares:
+
+\[
+C_{ij}\le C_{ik}+C_{kj}
+\]
+
+para todo $i,j,k$.
+
+Si alguna desigualdad se viola, existe una ruta de dos vuelos mas barata
+que el vuelo directo, por lo que la respuesta es $-1$.
+
+\textbf{Tecnica:}
+
+Revisar todos los triples $(i,j,k)$.
+
+Para una arista directa $(i,j)$:
+
+\begin{itemize}
+    \item si existe $k\ne i,j$ con
+    \[
+    C_{ij}=C_{ik}+C_{kj},
+    \]
+    entonces el vuelo directo es redundante y puede eliminarse;
+    \item si no existe tal $k$, ese vuelo es necesario.
+\end{itemize}
+
+Es seguro eliminar todos los vuelos redundantes a la vez: en cualquier
+descomposicion por igualdad los costos de las aristas intermedias son
+estrictamente menores, por lo que la representacion termina en vuelos
+necesarios.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se da directamente una matriz de distancias/costos entre todos los pares.
+    \item Se pregunta si realmente representa shortest paths.
+    \item Coherencia de una metrica sugiere desigualdad triangular.
+    \item Una arista es redundante si existe otro camino del mismo costo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N^3)$ tiempo y $O(N^2)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+Reconstruir un grafo minimo a partir de su matriz de distancias y
+detectar aristas redundantes en una metrica.

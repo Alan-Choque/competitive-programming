@@ -1,0 +1,71 @@
+\textbf{Problema}
+
+Dados segmentos:
+\[
+AB,\quad CD,
+\]
+decidir si se intersectan, incluyendo extremos y solapamiento colineal.
+
+\textbf{Orientaciones}
+
+Definimos:
+\[
+o_1=orient(A,B,C),
+\]
+\[
+o_2=orient(A,B,D),
+\]
+\[
+o_3=orient(C,D,A),
+\]
+\[
+o_4=orient(C,D,B).
+\]
+
+En el caso general no colineal:
+\[
+o_1o_2<0
+\quad\text{y}\quad
+o_3o_4<0.
+\]
+
+\textbf{Casos colineales}
+
+Si alguna orientacion es 0, comprobar si el punto pertenece al bounding box del segmento.
+
+\textbf{Punto sobre segmento}
+
+$P$ esta sobre $AB$ si:
+\[
+cross(A,B,P)=0
+\]
+y:
+\[
+\min(A_x,B_x)\le P_x\le\max(A_x,B_x),
+\]
+\[
+\min(A_y,B_y)\le P_y\le\max(A_y,B_y).
+\]
+
+\textbf{Complejidad}
+
+\[
+O(1).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item segmentos se cruzan;
+\item caminos/paredes;
+\item detectar intersecciones pairwise con $N$ pequeno;
+\item geometria combinatoria.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 C -- Cortes con Laser} usa propiedades geometricas de cortes antes de transformar la configuracion a regiones manejables.
+
+\textbf{Error comun}
+
+Usar interseccion de rectas infinitas cuando el problema pregunta segmentos finitos.

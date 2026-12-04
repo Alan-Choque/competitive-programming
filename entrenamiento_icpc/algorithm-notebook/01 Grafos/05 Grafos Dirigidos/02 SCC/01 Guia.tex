@@ -1,0 +1,57 @@
+\textbf{Que resuelve}
+
+Una Strongly Connected Component (SCC) es un conjunto maximal de vertices donde cada vertice puede alcanzar a todos los demas.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item grafo dirigido;
+\item ``u alcanza a v y v alcanza a u'';
+\item queremos comprimir ciclos;
+\item despues de agrupar ciclos queremos un DAG;
+\item ``hacer el grafo fuertemente conexo''.
+\end{itemize}
+
+\textbf{Propiedad clave}
+
+Al contraer cada SCC a un solo vertice, el grafo resultante es siempre un DAG.
+
+Ese DAG se llama \textbf{grafo condensado}.
+
+\textbf{Algoritmos clasicos}
+
+\begin{itemize}
+\item Kosaraju: dos DFS, uno en el grafo original y otro en el reverso.
+\item Tarjan SCC: un DFS con \texttt{low-link}.
+\end{itemize}
+
+Para un notebook de competencia, Kosaraju suele ser mas facil de recordar y depurar.
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{Patron frecuente despues de SCC}
+
+\begin{enumerate}
+\item calcular SCC;
+\item construir indegree/outdegree entre componentes;
+\item resolver algo sobre el DAG condensado.
+\end{enumerate}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 H -- Habilitando el movimiento}.
+
+Para agregar el minimo numero de aristas y hacer el grafo fuertemente conexo:
+\begin{itemize}
+\item comprimir SCC;
+\item si queda una sola componente, respuesta 0;
+\item contar fuentes y sumideros del DAG;
+\item respuesta:
+\[
+\max(\#fuentes,\#sumideros).
+\]
+\end{itemize}

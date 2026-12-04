@@ -1,0 +1,58 @@
+\textbf{Rating estimado:} 900
+
+\textbf{Enunciado resumido:}
+
+Dos pilotos parten juntos. El rapido tarda $X$ segundos por vuelta y el lento tarda $Y$ segundos por vuelta, con $X<Y$.
+
+Se pide determinar en que vuelta del piloto rapido este alcanza por primera vez una vuelta completa de ventaja sobre el piloto lento.
+
+\textbf{Entrada:}
+
+Dos enteros $X$ y $Y$, con $1 \le X < Y \le 10000$.
+
+\textbf{Salida:}
+
+La primera vuelta en la que el piloto lento pasa a estar una vuelta por detras.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 7
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Movimiento relativo. No hace falta simular ambos pilotos: basta medir cuanto terreno gana el rapido respecto al lento.
+
+\textbf{Tecnica:}
+
+Matematica directa.
+
+Despues de $k$ vueltas del rapido han pasado $kX$ segundos. La condicion para haber ganado una vuelta completa se reduce a
+
+\[
+k(Y-X) \ge Y.
+\]
+
+Por lo tanto,
+
+\[
+k=\left\lceil \frac{Y}{Y-X} \right\rceil.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Dos objetos avanzan a ritmos constantes.
+    \item Se pregunta cuando uno obtiene cierta ventaja sobre el otro.
+    \item No existen cambios de velocidad ni eventos complejos.
+    \item Antes de simular, pensar en progreso o velocidad relativa.
+\end{itemize}
+
+\textbf{Complejidad:} $O(1)$.
+
+\textbf{Problemas hermanos:} problemas de alcance y movimiento relativo.

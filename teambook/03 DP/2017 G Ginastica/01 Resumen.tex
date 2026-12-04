@@ -1,0 +1,118 @@
+\textbf{Rating estimado:} 1200
+
+\textbf{Enunciado resumido:}
+
+Un programa de ejercicio dura exactamente $T$ minutos.
+
+En cada minuto se elige un nivel de dificultad entre $M$ y $N$.
+Entre dos minutos consecutivos, el nivel debe cambiar exactamente en
+$1$: subir un nivel o bajar un nivel.
+
+Contar cuantos programas distintos de longitud $T$ existen, modulo
+$10^9+7$.
+
+\textbf{Entrada:}
+
+Tres enteros
+
+\[
+1\le T\le50,\qquad 1\le M<N\le10^5.
+\]
+
+\textbf{Salida:}
+
+Cantidad de secuencias validas modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 2 5
+
+Salida:
+10
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Los niveles forman un camino:
+
+\[
+M - (M+1) - (M+2) - \cdots - N.
+\]
+
+Un programa de $T$ minutos es exactamente un paseo de longitud
+$T-1$ sobre ese camino.
+
+La secuencia solo necesita recordar el nivel actual.
+
+\textbf{Tecnica:}
+
+DP por tiempo y nivel.
+
+Sea
+
+\[
+dp[x]
+\]
+
+la cantidad de programas que terminan en el nivel $x$ despues del
+minuto actual.
+
+Para el primer minuto podemos empezar en cualquier nivel:
+
+\[
+dp[x]=1.
+\]
+
+En cada minuto siguiente:
+
+\[
+ndp[x]
+=
+dp[x-1]+dp[x+1],
+\]
+
+ignorando niveles fuera del intervalo $[M,N]$.
+
+Al terminar los $T$ minutos, la respuesta es
+
+\[
+\sum_{x=M}^{N} dp[x].
+\]
+
+Como solo necesitamos la capa anterior, usamos dos vectores.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Secuencia de longitud pequena/moderada.
+    \item El siguiente valor depende solo del valor actual.
+    \item Movimientos locales $+1/-1$.
+    \item Limites inferior y superior.
+    \item Contar caminos en un grafo de estados lineal.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $L=N-M+1$ la cantidad de niveles.
+
+\[
+O(TL)
+\]
+
+tiempo y
+
+\[
+O(L)
+\]
+
+memoria.
+
+Con $T\le50$ y $L\le10^5$ son como maximo $5\cdot10^6$
+transiciones.
+
+\textbf{Problemas relacionados:}
+
+Conteo de caminatas en una linea, DP por capas y caminos de longitud
+fija en grafos pequenos.

@@ -1,0 +1,145 @@
+\textbf{Rating estimado:} 1100
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le5\cdot10^5$ globos ordenados de izquierda a derecha.
+
+El globo $i$ esta a altura:
+
+\[
+H_i,\qquad 1\le H_i\le10^6.
+\]
+
+Una flecha se dispara desde la izquierda a una altura elegida.
+
+Cuando una flecha golpea un globo a altura $h$:
+
+\begin{itemize}
+    \item destruye el globo;
+    \item continua hacia la derecha a altura
+    \[
+    h-1.
+    \]
+\end{itemize}
+
+Debemos destruir todos los globos usando la menor cantidad posible de
+flechas.
+
+\textbf{Entrada:}
+
+$N$ y las alturas $H_1,\ldots,H_N$, ya en el orden horizontal en que
+aparecen los globos.
+
+\textbf{Salida:}
+
+Numero minimo de flechas necesarias.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5
+3 2 1 5 4
+
+Salida:
+2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Procesamos los globos obligatoriamente de izquierda a derecha.
+
+Cuando llegamos a un globo de altura $h$ solo existen dos casos:
+
+\begin{enumerate}
+    \item ya existe una flecha activa exactamente a altura $h$;
+    \item no existe ninguna.
+\end{enumerate}
+
+Si existe una flecha en $h$, usarla es siempre optimo.
+
+No ganamos nada disparando una flecha nueva mientras dejamos pasar una
+flecha que ya puede destruir el globo actual: ambas terminarian despues
+del impacto a altura $h-1$, pero disparar una nueva aumenta la cantidad
+total de flechas.
+
+Si no existe ninguna flecha a altura $h$, es obligatorio disparar una
+nueva, porque ninguna flecha a otra altura puede golpear este globo.
+
+\textbf{Tecnica:}
+
+Greedy + conteo de flechas activas por altura.
+
+Mantenemos:
+
+\[
+arrows[h]
+=
+\text{cantidad de flechas que actualmente viajan a altura }h.
+\]
+
+Para cada globo de altura $h$:
+
+\begin{itemize}
+    \item si
+    \[
+    arrows[h]>0,
+    \]
+    reutilizamos una:
+    \[
+    arrows[h]--;
+    \]
+    \item si no:
+    \[
+    ans++;
+    \]
+    porque debemos disparar una nueva.
+\end{itemize}
+
+Despues de destruir el globo, la flecha queda disponible a altura:
+
+\[
+h-1,
+\]
+
+por lo que hacemos:
+
+\[
+arrows[h-1]++.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Objetos llegan en un orden fijo.
+    \item Un recurso reutilizable cambia deterministamente de estado
+    despues de atender un objeto.
+    \item Si un recurso existente puede atender el objeto actual, crear
+    uno nuevo nunca mejora el futuro.
+    \item Mantener cuantos recursos existen en cada estado suele dar un
+    greedy muy directo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Con alturas de hasta $10^6$ usamos un arreglo de frecuencias.
+
+Tiempo:
+
+\[
+O(N).
+\]
+
+Memoria:
+
+\[
+O(10^6).
+\]
+
+Tambien puede usarse un \texttt{unordered\_map} si las alturas fueran
+mucho mayores.
+
+\textbf{Problemas relacionados:}
+
+Greedy de reutilizacion de recursos, multiset de estados activos y
+simulaciones en las que cada recurso cambia de estado despues de usarse.

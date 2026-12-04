@@ -1,0 +1,63 @@
+\textbf{Que resuelve}
+
+LCA (Lowest Common Ancestor) de $u$ y $v$ es el ancestro comun mas profundo de ambos.
+
+Es una pieza central para consultas sobre caminos en arboles.
+
+\textbf{Distancia}
+
+Si cada arista vale 1:
+\[
+dist(u,v)=depth[u]+depth[v]-2depth[lca(u,v)].
+\]
+
+Si hay pesos, reemplazar \texttt{depth} por distancia acumulada desde la raiz.
+
+\textbf{Pertenencia a un camino}
+
+$x$ pertenece al camino entre $u$ y $v$ si:
+\[
+dist(u,x)+dist(x,v)=dist(u,v).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas consultas entre pares de nodos;
+\item distancia en arbol;
+\item interseccion de caminos;
+\item ancestro comun;
+\item saber si un nodo pertenece al camino de otros dos.
+\end{itemize}
+
+\textbf{LCA con Binary Lifting}
+
+\begin{enumerate}
+\item Subir el nodo mas profundo hasta igualar profundidades.
+\item Si ya coinciden, ese nodo es el LCA.
+\item Desde la potencia mas grande hacia abajo, subir ambos cuando sus ancestros sean distintos.
+\item El padre inmediato es el LCA.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+Preproceso:
+\[
+O(N\log N).
+\]
+
+Cada consulta:
+\[
+O(\log N).
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 L -- Linhas de Metro}.
+
+Cada consulta pide la interseccion de dos caminos en un arbol. Se usa LCA para:
+\begin{itemize}
+\item calcular distancias;
+\item comprobar pertenencia a caminos;
+\item obtener la longitud de la interseccion.
+\end{itemize}

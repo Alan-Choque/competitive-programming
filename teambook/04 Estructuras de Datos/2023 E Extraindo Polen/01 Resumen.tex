@@ -1,0 +1,184 @@
+\textbf{Rating estimado:} 1300
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^6$ flores. La flor $i$ comienza con $F_i$ granos de polen,
+donde
+
+\[
+1\le F_i\le10^6.
+\]
+
+Las abejas actuan una por una.
+
+En cada turno:
+
+\begin{enumerate}
+    \item se elige una flor que actualmente tenga la maxima cantidad de
+    polen;
+    \item si esa cantidad es $x$, la abeja recoge
+    \[
+    digitSum(x)
+    \]
+    granos;
+    \item la flor queda con
+    \[
+    x-digitSum(x).
+    \]
+\end{enumerate}
+
+Gertrude es la abeja numero $K$, con
+
+\[
+1\le K\le10^9.
+\]
+
+Determinar cuantos granos recogera en su turno.
+
+\textbf{Entrada:}
+
+$N$, $K$ y los valores iniciales $F_i$.
+
+\textbf{Salida:}
+
+Cantidad de polen recogida por la abeja numero $K$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 3
+22 15 7 2 1
+
+Salida:
+6
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La simulacion ingenua hace una operacion por abeja, pero $K$ puede ser
+$10^9$.
+
+La observacion clave es procesar \textbf{todas las flores que tienen el
+mismo maximo como un bloque}.
+
+Supongamos que el maximo actual es $x$ y existen $c$ flores con ese
+valor.
+
+Cuando una de ellas se procesa pasa a:
+
+\[
+y=x-digitSum(x)<x.
+\]
+
+Mientras quede alguna de las otras $c-1$ flores con valor $x$, el
+maximo sigue siendo $x$.
+
+Por tanto, las siguientes $c$ abejas recogeran exactamente:
+
+\[
+digitSum(x)
+\]
+
+antes de que el maximo pueda bajar.
+
+Podemos saltar esas $c$ operaciones de una sola vez.
+
+\textbf{Tecnica:}
+
+Frequency Array / Buckets + procesamiento por lotes.
+
+Como todos los valores cumplen
+
+\[
+F_i\le10^6,
+\]
+
+mantenemos:
+
+\[
+cnt[x]
+=
+\text{numero de flores que actualmente tienen }x\text{ granos}.
+\]
+
+Recorremos $x$ de mayor a menor.
+
+Si $cnt[x]=c$:
+
+\begin{itemize}
+    \item si
+    \[
+    K\le c,
+    \]
+    Gertrude actua mientras el maximo sigue siendo $x$, por lo que la
+    respuesta es
+    \[
+    digitSum(x);
+    \]
+    \item en otro caso:
+    \[
+    K\leftarrow K-c
+    \]
+    y movemos las $c$ flores al bucket
+    \[
+    x-digitSum(x).
+    \]
+\end{itemize}
+
+Como el nuevo valor siempre es menor que $x$, nunca necesitamos volver
+hacia arriba.
+
+Si agotamos todos los valores positivos, todas las flores estan en
+cero. Cualquier abeja posterior recoge $0$.
+
+\textbf{Por que no hace falta priority queue:}
+
+Una priority queue tambien modela correctamente el proceso, pero
+seguiría necesitando una extraccion por abeja.
+
+La cota pequena sobre $F_i$ permite una estructura mejor:
+
+\[
+\text{valor} \rightarrow \text{frecuencia}.
+\]
+
+El bucket array elimina tanto el heap como la simulacion de $K$ turnos.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Siempre se procesa el elemento de valor maximo.
+    \item Muchos elementos pueden compartir exactamente el mismo valor.
+    \item Una operacion siempre reduce el valor.
+    \item El valor maximo posible es pequeno, aunque la cantidad de
+    operaciones sea enorme.
+    \item Pensar en frecuencias por valor y procesar iguales en lote.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea
+
+\[
+V=\max F_i\le10^6.
+\]
+
+Tiempo:
+
+\[
+O(N+V).
+\]
+
+Memoria:
+
+\[
+O(V).
+\]
+
+La complejidad no depende de $K$.
+
+\textbf{Problemas relacionados:}
+
+Bucket queues, counting frequencies y simulaciones monotonicamente
+decrecientes procesadas por lotes.

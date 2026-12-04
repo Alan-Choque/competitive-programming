@@ -1,0 +1,158 @@
+\textbf{Rating estimado:} 1700
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^5$ mesas y $Q\le10^5$ comandos.
+
+Cada comando contiene solamente un valor $X_i$.
+Independientemente, el robot interpreta ese comando con probabilidad
+$1/2$ como:
+
+\begin{itemize}
+    \item \texttt{ali na mesa X}: moverse a la mesa $X_i$;
+    \item \texttt{a milanesa X}: pedir $X_i$ platos para la mesa actual.
+\end{itemize}
+
+Inicialmente el robot esta en la mesa $1$.
+
+Para cada mesa, calcular el valor esperado de la cantidad total de
+platos pedidos y escribirlo modulo $10^9+7$.
+
+\textbf{Entrada:}
+
+$N$, $Q$ y la secuencia
+
+\[
+X_1,X_2,\ldots,X_Q.
+\]
+
+\textbf{Salida:}
+
+Una linea por mesa con su esperanza modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 3
+1 2 1
+
+Salida:
+750000007
+250000002
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+No necesitamos mantener la distribucion completa de la mesa actual.
+
+Usamos linealidad de la esperanza y calculamos la contribucion de cada
+posible ultimo comando de movimiento.
+
+Supongamos que el comando $i$ es interpretado como movimiento hacia la
+mesa $X_i$.
+
+Para que un comando posterior $j>i$ produzca un pedido en esa mesa:
+
+\begin{itemize}
+    \item el comando $i$ debe ser movimiento;
+    \item todos los comandos $i+1,\ldots,j$ deben ser pedidos.
+\end{itemize}
+
+La probabilidad es
+
+\[
+2^{-(j-i+1)}.
+\]
+
+Por tanto, la contribucion esperada causada por el movimiento $i$ es
+
+\[
+f_i=
+\sum_{j=i+1}^{Q}
+\frac{X_j}{2^{j-i+1}}.
+\]
+
+Esa cantidad se suma a la respuesta de la mesa $X_i$.
+
+\textbf{DP de sufijos:}
+
+Definimos
+
+\[
+h_i=
+\sum_{j=i}^{Q}
+\frac{X_j}{2^{j-i+1}}.
+\]
+
+Entonces:
+
+\[
+h_i=
+\frac{X_i+h_{i+1}}{2},
+\qquad
+h_{Q+1}=0.
+\]
+
+Y la contribucion del movimiento en $i$ es simplemente
+
+\[
+f_i=\frac{h_{i+1}}{2}.
+\]
+
+Ademas, la mesa $1$ tiene una contribucion especial: antes de que ocurra
+el primer movimiento, el robot ya esta en la mesa $1$.
+
+La esperanza de todos los pedidos realizados antes de cualquier
+movimiento es exactamente
+
+\[
+h_1.
+\]
+
+Por tanto:
+
+\begin{itemize}
+    \item inicializamos $ans[1]\gets h_1$;
+    \item para cada $i$:
+    \[
+    ans[X_i]\mathrel{+}=\frac{h_{i+1}}2.
+    \]
+\end{itemize}
+
+\textbf{Aritmetica modular:}
+
+Como cada probabilidad usa potencias de $1/2$, trabajamos modulo
+
+\[
+MOD=10^9+7
+\]
+
+usando
+
+\[
+inv2=2^{-1}\pmod{MOD}.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Un proceso aleatorio parece tener muchos estados posibles.
+    \item Solo se pide esperanza, no probabilidades completas.
+    \item Linealidad de la esperanza permite sumar contribuciones por evento.
+    \item Probabilidad de ``ultimo evento especial'' produce una serie geometrica.
+    \item Una suma geometrica sobre sufijos suele colapsar a una recurrencia $O(1)$.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N+Q)
+\]
+
+tiempo y $O(N+Q)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+Linealidad de la esperanza, DP de sufijos y procesos aleatorios donde
+solo importa el ultimo evento de cambio de estado.

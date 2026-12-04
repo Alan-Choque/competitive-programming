@@ -1,0 +1,58 @@
+\textbf{Mapa rapido: Bitmask y Subsets}
+
+Este bloque no repite Bitmask DP ni SOS DP completos. Esas plantillas ya estan en:
+
+\begin{verbatim}
+02 DP/
+  06 DP Avanzada/
+    01 Bitmask DP/
+    02 SOS DP/
+\end{verbatim}
+
+Aqui guardamos las herramientas de manipulacion y enumeracion de subconjuntos.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+$N\le 20$ y cada elemento esta/no esta & Mascara de bits \\
+Recorrer todos los subconjuntos & $0..(1<<N)-1$ \\
+Recorrer todos los submasks de una mascara & $(sub-1)\&mask$ \\
+Recorrer todos los supermasks & complemento / iteracion por bits libres \\
+$N\approx 35$--$45$ y $2^N$ no cabe & Meet in the Middle \\
+Contar por OR/AND contenido & SOS DP / Zeta Transform \\
+Convolucion XOR/OR/AND & FWT [avanzado] \\
+Inclusion--Exclusion sobre pocas propiedades & mascaras + paridad de popcount \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿N <= 20?
+    -> pensar inmediatamente en 2^N
+
+¿N alrededor de 40?
+    -> dividir en dos mitades
+
+¿Para cada mask necesito todos sus submasks?
+    -> SOS DP, no O(3^N) si puede evitarse
+
+¿Cada estado solo necesita saber "quienes estan activos"?
+    -> bitmask
+
+¿La operacion combinatoria principal es XOR/OR/AND?
+    -> revisar FWT o transformadas de subconjuntos
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2024 H -- Harmonics with Interference: universo pequeno de decisiones binarias.
+\item 2025 C -- Collatz polinomial: polinomio binario representado mediante mascara.
+\item 2025 D -- Dominos: propiedades Eulerianas combinadas con procesamiento por mascaras.
+\item 2025 H -- Habilidades especiales: Zeta/SOS + inversion sobre subconjuntos.
+\item 2016 E -- Estatistica Hexa: $16!$ reducido a $2^{16}$ estados.
+\end{itemize}

@@ -1,0 +1,60 @@
+\textbf{Que resuelve}
+
+Shortest Path cuando cada arista tiene peso \textbf{0 o 1}.
+
+Es mas eficiente y mas simple que Dijkstra en este caso.
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{Idea}
+
+Usamos un \texttt{deque}.
+
+Si relajamos una arista de peso:
+\begin{itemize}
+\item 0: insertar el nuevo vertice al frente;
+\item 1: insertar al final.
+\end{itemize}
+
+Asi mantenemos una propiedad equivalente al orden de Dijkstra, pero sin heap.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item costos exactamente 0/1;
+\item ``gratis'' o ``pagar 1'';
+\item cambiar algo cuesta 1, mantenerlo cuesta 0;
+\item numero minimo de cambios, giros, paredes rotas, colores modificados.
+\end{itemize}
+
+\textbf{Ejemplo de modelado}
+
+Moverse en la direccion actual cuesta 0 y cambiar de direccion cuesta 1.
+
+Estado:
+\[
+(celda,direccion).
+\]
+
+Transiciones de costo 0 o 1 $\Rightarrow$ 0-1 BFS.
+
+\textbf{Cuando NO usarlo}
+
+\begin{itemize}
+\item todos pesan 1 $\Rightarrow$ BFS normal;
+\item existe algun peso 2,3,\ldots $\Rightarrow$ Dijkstra.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema de Maratona que sea un ejemplo limpio de 0-1 BFS. Por eso esta ficha incluye un ejercicio artificial de reconocimiento.
+
+\textbf{Ejercicio minimo de reconocimiento}
+
+En una grilla, pasar por una celda blanca cuesta 0 y atravesar una celda negra cuesta 1. Encontrar el minimo numero de celdas negras atravesadas entre S y T.
+
+Pista: cada movimiento tiene costo 0 o 1 $\Rightarrow$ 0-1 BFS.

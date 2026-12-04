@@ -1,0 +1,108 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+Tenemos un arbol de $N$ vertices. Cada vertice posee un color.
+
+Un camino es tedioso si sus dos extremos tienen el mismo color.
+Los colores de los vertices intermedios no importan.
+
+Para cada arista, debemos contar cuantos caminos tediosos pasan por ella.
+
+\textbf{Entrada:}
+
+$1 \le N \le 10^5$.
+
+Se dan los $N$ colores y las $N-1$ aristas del arbol.
+
+\textbf{Salida:}
+
+Para cada arista, en el orden original, imprimir la cantidad de caminos
+con extremos del mismo color que la atraviesan.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+6
+1 1 1 2 2 1
+1 2
+2 3
+4 6
+2 4
+1 5
+
+Salida:
+4 3 3 4 1
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Quitar una arista de un arbol separa el grafo en exactamente dos
+componentes.
+
+Un camino pasa por esa arista si y solo si sus extremos quedan en lados
+opuestos del corte.
+
+Para un color $c$, si un lado contiene $x_c$ vertices de ese color y en
+todo el arbol existen $T_c$, entonces ese color aporta
+
+\[
+x_c(T_c-x_c)
+\]
+
+caminos que cruzan la arista.
+
+Por tanto, para cada subarbol necesitamos calcular
+
+\[
+\sum_c x_c(T_c-x_c).
+\]
+
+\textbf{Tecnica:}
+
+Enraizamos el arbol.
+
+Para cada nodo $v$, la arista que lo conecta con su padre induce el
+corte:
+
+\[
+subarbol(v) \mid resto.
+\]
+
+Mantenemos un mapa color $\rightarrow$ frecuencia dentro de cada
+subarbol y tambien el valor
+
+\[
+score(v)=\sum_c cnt_v[c](T_c-cnt_v[c]).
+\]
+
+Construimos los mapas de abajo hacia arriba usando small-to-large:
+
+\begin{itemize}
+    \item reutilizamos el mapa mas grande de los hijos;
+    \item fusionamos en el los mapas pequenos;
+    \item cada elemento cambia de mapa solo $O(\log N)$ veces.
+\end{itemize}
+
+Al terminar el nodo $v$, $score(v)$ es directamente la respuesta de
+la arista $(parent(v),v)$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Pregunta una respuesta para cada arista de un arbol.
+    \item Un camino atraviesa una arista dependiendo de en que lado estan sus extremos.
+    \item Los pares se agrupan por color/tipo.
+    \item Al cortar una arista aparecen expresiones $x(T-x)$.
+    \item Frecuencias por subarbol sugieren DSU on Tree o small-to-large.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N\log N)$ esperado usando \texttt{unordered\_map} y small-to-large.
+
+\textbf{Problemas relacionados:}
+
+Conteo de pares separados por una arista, DSU on Tree y merge de mapas
+por subarbol.

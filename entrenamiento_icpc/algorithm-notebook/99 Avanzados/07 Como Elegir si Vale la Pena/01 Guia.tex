@@ -1,0 +1,55 @@
+\textbf{Checklist antes de usar una tecnica avanzada}
+
+\textbf{Convex Hull Trick / Li Chao}
+
+\begin{itemize}
+\item ¿La transicion realmente se puede escribir como $m_jx_i+b_j$?
+\item ¿CHT monotono basta?
+\item ¿La complejidad anterior es realmente demasiado grande?
+\end{itemize}
+
+\textbf{Mo}
+
+\begin{itemize}
+\item ¿Las queries son offline?
+\item ¿No hay updates?
+\item ¿add/remove son baratos?
+\item ¿Fenwick/Segment Tree no solucionan de forma mas limpia?
+\end{itemize}
+
+\textbf{Centroid}
+
+\begin{itemize}
+\item ¿Es un arbol?
+\item ¿La query es global por distancia?
+\item ¿Cada nodo puede combinar informacion de $O(\log N)$ centroid ancestors?
+\end{itemize}
+
+\textbf{CDQ}
+
+\begin{itemize}
+\item ¿Es offline?
+\item ¿Hay condiciones tipo $\le$ en varias dimensiones?
+\item ¿Una dimension puede manejarse con el orden de recursion?
+\item ¿otra con sorting y otra con Fenwick?
+\end{itemize}
+
+\textbf{DSU Rollback}
+
+\begin{itemize}
+\item ¿Necesitamos deshacer uniones?
+\item ¿el problema puede procesarse offline?
+\item ¿podemos evitar path compression?
+\end{itemize}
+
+\textbf{Regla para competencia}
+
+Si reconocemos la tecnica pero nadie del equipo puede explicar:
+
+\begin{quote}
+por que se cumplen sus precondiciones
+\end{quote}
+
+no deberia ser la primera opcion de implementacion.
+
+Primero buscar una solucion mas estandar.

@@ -1,0 +1,115 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Sea
+
+\[
+X=A+\sqrt B,
+\]
+
+con $A,B>0$ y
+
+\[
+-1<A-\sqrt B<1.
+\]
+
+Dados $N\le10^9$ y $1\le K\le4$, encontrar el $K$-esimo digito menos significativo de
+
+\[
+\left\lfloor X^N\right\rfloor.
+\]
+
+\textbf{Entrada:}
+
+Cuatro enteros $A,B,N,K$.
+
+\textbf{Salida:}
+
+El digito solicitado.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 10 2 1
+
+Salida:
+7
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cuando aparece $A+\sqrt B$, conviene introducir su conjugado
+
+\[
+Y=A-\sqrt B.
+\]
+
+La suma
+
+\[
+S_n=X^n+Y^n
+\]
+
+es entera y satisface una recurrencia lineal de orden $2$.
+Ademas, por la condicion del enunciado, $|Y|<1$, asi que $Y^N$ solo decide si debemos restar $1$ al entero $S_N$.
+
+\textbf{Tecnica:}
+
+Como $X$ y $Y$ son raices de
+
+\[
+t^2-2At+(A^2-B)=0,
+\]
+
+la secuencia cumple
+
+\[
+S_n=2A\,S_{n-1}+(B-A^2)S_{n-2},
+\]
+
+con
+
+\[
+S_0=2,\qquad S_1=2A.
+\]
+
+Solo necesitamos los ultimos $K$ digitos, por lo que calculamos la recurrencia modulo
+
+\[
+10^K
+\]
+
+usando exponenciacion de una matriz $2\times2$.
+
+Finalmente,
+
+\[
+X^N=S_N-Y^N.
+\]
+
+Si $Y^N>0$, entonces $X^N$ esta apenas por debajo del entero $S_N$ y
+
+\[
+\lfloor X^N\rfloor=S_N-1.
+\]
+
+Si $Y^N<0$, entonces $\lfloor X^N\rfloor=S_N$. Si $Y=0$, tampoco hay correccion.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Potencias enormes de expresiones con radicales conjugados.
+    \item Se pide solo un numero pequeno de digitos finales.
+    \item $N$ es demasiado grande para iterar.
+    \item Buscar una secuencia entera obtenida al sumar potencias conjugadas y una recurrencia lineal.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(\log N)$ tiempo y $O(1)$ memoria.
+
+\textbf{Patron reutilizable:}
+
+Conjugados algebraicos + potencia gigante $\Rightarrow$ recurrencia lineal + matrix exponentiation.

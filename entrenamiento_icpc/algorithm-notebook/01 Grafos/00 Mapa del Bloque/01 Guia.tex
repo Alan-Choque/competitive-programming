@@ -1,0 +1,42 @@
+\textbf{Mapa rapido: recorridos y shortest paths}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Algoritmo} & \textbf{Complejidad} \\
+\hline
+Recorrer/conectividad & DFS/BFS & $O(N+M)$ \\
+Distancia, todas las aristas cuestan 1 & BFS & $O(N+M)$ \\
+Pesos solo 0/1 & 0-1 BFS & $O(N+M)$ \\
+Pesos no negativos & Dijkstra & $O((N+M)\log N)$ \\
+Shortest path + condicion pequena & Dijkstra con estado & depende del estado extra \\
+Todos los pares, $N$ pequeno & Floyd-Warshall & $O(N^3)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿Solo conectividad?
+    DFS/BFS
+
+¿Shortest path?
+    pesos = 1        -> BFS
+    pesos en {0,1}   -> 0-1 BFS
+    pesos >= 0       -> Dijkstra
+    muchos pares y N pequeño -> Floyd
+
+¿El camino tiene una condición adicional pequeña?
+    -> agregar esa información al estado
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2014 G -- Letras: mascara pequena + BFS.
+\item 2015 A -- Mania de Par: Dijkstra + paridad.
+\item 2016 C -- Containers: Dijkstra sobre configuraciones.
+\item 2019 I -- Interplanetario: Floyd incremental offline.
+\item 2024 B -- Bacon Number: compresion + BFS.
+\end{itemize}

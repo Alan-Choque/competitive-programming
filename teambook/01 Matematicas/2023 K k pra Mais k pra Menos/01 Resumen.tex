@@ -1,0 +1,111 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+Se dan dos polinomios $t(x)$ y $p(x)$ de grado $N$ y un entero $K$.
+Hay que calcular los coeficientes de
+
+\[
+q(x)=t(x+K)+p(x-K)
+\]
+
+modulo $998244353$.
+
+Los coeficientes se entregan en orden creciente de grado y
+$N\le 10^5$.
+
+\textbf{Entrada:}
+
+$N$, $K$, luego los $N+1$ coeficientes de $t$ y los $N+1$
+coeficientes de $p$.
+
+\textbf{Salida:}
+
+Los $N+1$ coeficientes de $q(x)$ modulo $998244353$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 -1
+3 3 3
+1 0 0
+
+Salida:
+4 998244350 3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Expandir directamente
+
+\[
+f(x+c)=\sum_{i=0}^{N}a_i(x+c)^i
+\]
+
+cuesta $O(N^2)$.
+
+El coeficiente de $x^j$ es
+
+\[
+b_j=\sum_{i=j}^{N}a_i\binom{i}{j}c^{i-j}.
+\]
+
+Usando factoriales,
+
+\[
+\binom{i}{j}=\frac{i!}{j!(i-j)!},
+\]
+
+por lo que
+
+\[
+b_j=\frac{1}{j!}
+\sum_{i=j}^{N}(a_i i!)\frac{c^{i-j}}{(i-j)!}.
+\]
+
+La suma interior es una convolucion.
+
+Definimos
+
+\[
+A_{N-i}=a_i i!,
+\qquad
+B_r=\frac{c^r}{r!}.
+\]
+
+Si $C=A*B$, entonces
+
+\[
+b_j=C_{N-j}\frac{1}{j!}.
+\]
+
+Como el modulo es $998244353$, podemos calcular la convolucion
+con NTT en $O(N\log N)$.
+
+Aplicamos Taylor Shift una vez con $c=K$ para $t$ y otra con
+$c=-K$ para $p$, y sumamos coeficiente a coeficiente.
+
+\textbf{Tecnica:}
+
+Taylor Shift + factoriales + convolucion NTT.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Polinomio de grado cercano a $10^5$.
+    \item Se pide sustituir $x$ por $x+c$.
+    \item La formula contiene binomiales $\binom{i}{j}$.
+    \item El modulo es $998244353$, una pista muy fuerte de NTT.
+    \item Una doble suma con termino que depende de $i-j$ suele poder convertirse en convolucion.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N\log N)$ tiempo y $O(N)$ memoria.
+
+\textbf{Nota de implementacion:}
+
+Esta ficha incluye una NTT completa para $998244353$ y una rutina
+generica \texttt{shift\_poly(a,c)} que puede reutilizarse en otros
+problemas de Taylor Shift.

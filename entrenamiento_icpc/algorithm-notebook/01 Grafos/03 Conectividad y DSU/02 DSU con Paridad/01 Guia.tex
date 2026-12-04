@@ -1,0 +1,62 @@
+\textbf{Que resuelve}
+
+DSU con paridad mantiene, ademas de la componente, una relacion binaria entre cada vertice y su representante.
+
+Sirve para restricciones como:
+\begin{itemize}
+\item $u$ y $v$ deben tener el mismo color;
+\item $u$ y $v$ deben tener colores distintos;
+\item XOR entre dos variables debe valer 0/1;
+\item mantener biparticion incremental.
+\end{itemize}
+
+\textbf{Estado}
+
+Guardamos:
+\[
+xr[x] = color(x)\oplus color(parent(x)).
+\]
+
+Despues de \texttt{find(x)}, podemos obtener:
+\[
+color(x)\oplus color(root).
+\]
+
+\textbf{Union con restriccion}
+
+Queremos imponer:
+\[
+color(a)\oplus color(b)=w,
+\]
+donde:
+\begin{itemize}
+\item $w=0$: mismo color;
+\item $w=1$: distinto color.
+\end{itemize}
+
+Si ya estan en la misma componente, verificamos consistencia.
+
+Si estan en componentes distintas, conectamos las raices y calculamos el XOR necesario.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item bipartito incremental;
+\item restricciones ``igual/diferente'';
+\item ``enemigos/amigos'';
+\item XOR entre vertices mientras se agregan aristas.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Igual que DSU normal:
+\[
+O(\alpha(N))
+\]
+amortizado por operacion.
+
+\textbf{Referencia Maratona}
+
+\textbf{2021 D -- Dividindo o Reino [avanzado]}.
+
+Al procesar aristas por peso, las aristas por encima de cierto umbral obligan a que sus extremos esten en lados opuestos. Eso se mantiene incrementalmente con DSU con paridad.

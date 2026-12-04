@@ -1,0 +1,72 @@
+\textbf{Que resuelve}
+
+Expected Value DP calcula el valor esperado de un proceso aleatorio.
+
+Estado tipico:
+\[
+E[s] = \text{numero esperado de pasos/costo restante desde }s.
+\]
+
+\textbf{Ecuacion basica}
+
+Si desde $s$ hacemos una accion y pasamos a $t_i$ con probabilidad $p_i$:
+\[
+E[s]
+=
+cost(s)
++
+\sum_i p_iE[t_i].
+\]
+
+\textbf{Alarma importante: self-loop}
+
+A veces existe probabilidad $p$ de quedarse en el mismo estado:
+\[
+E[s]
+=
+1+pE[s]+\sum_i p_iE[t_i].
+\]
+
+No podemos usar directamente el lado derecho como una transicion DP.
+
+Hay que despejar:
+\[
+E[s]
+=
+\frac{1+\sum_i p_iE[t_i]}{1-p}.
+\]
+
+\textbf{Linealidad de la esperanza}
+
+Si solo queremos esperanza, muchas veces no necesitamos la distribucion completa.
+
+Para variables aleatorias:
+\[
+E[X+Y]=E[X]+E[Y]
+\]
+sin necesitar independencia.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``en promedio'';
+\item ``numero esperado'';
+\item probabilidad de transiciones;
+\item proceso se repite hasta alcanzar una meta.
+\end{itemize}
+
+\textbf{Referencias Maratona}
+
+\textbf{2020 A -- Album de Figurinhas}.
+
+$E[r]$ depende del promedio de estados anteriores. Si el paquete puede contener 0 figuritas, aparece un self-loop y hay que despejar $E[r]$.
+
+Ademas la suma de transicion se optimiza con prefix sums.
+
+\textbf{2025 F -- Frangolino ali na mesa} usa linealidad de la esperanza y una DP de sufijos para sumar contribuciones de eventos.
+
+\textbf{Error comun}
+
+Simular probabilidades completas cuando solo se pide esperanza.
+
+Primero intentar escribir una ecuacion para $E[state]$.

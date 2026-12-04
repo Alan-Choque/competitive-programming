@@ -1,0 +1,94 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N$ posiciones. Desde cada posicion $i$, la papa siempre pasa a una posicion fija $p_i$.
+Por lo tanto, desde cualquier inicio se sigue una unica trayectoria y eventualmente se entra en un ciclo.
+
+El profesor elige un umbral $X$. El juego termina si en algun momento la papa llega a una posicion
+menor o igual a $X$.
+
+Para cada consulta $[L,R]$, la posicion inicial se elige uniformemente entre esas posiciones. Debemos
+elegir $X$ para que la probabilidad de terminar sea lo mas cercana posible a la probabilidad de no
+terminar. En empate se escoge el menor $X$.
+
+\textbf{Entrada:}
+
+$N\le 50000$, $Q\le 10^5$, el arreglo funcional $p_1,\ldots,p_N$ y luego $Q$ intervalos $[L,R]$.
+
+\textbf{Salida:}
+
+Para cada consulta, el mejor valor de $X$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 3
+1 3 3
+1 1
+1 2
+2 3
+
+Salida:
+1
+1
+2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+El grafo tiene out-degree exactamente uno: es un \textbf{functional graph}.
+
+Para cada posicion $v$, solo importa
+
+\[
+a_v = \min\{u : u \text{ aparece en la orbita de } v\}.
+\]
+
+El juego iniciado en $v$ termina para un umbral $X$ si y solo si
+
+\[
+a_v \le X.
+\]
+
+Despues de precalcular $a_v$, cada consulta deja de ser un problema de grafos: se convierte en una
+consulta de estadistica de orden sobre el subarreglo $a_L,\ldots,a_R$.
+
+\textbf{Tecnica:}
+
+\begin{enumerate}
+    \item Recorremos el functional graph detectando ciclos y calculamos el menor indice alcanzable desde cada nodo.
+    \item Construimos un Segment Tree persistente sobre los prefijos de $a$.
+    \item Para una consulta $[L,R]$, buscamos el valor donde la cantidad de $a_i\le X$ cruza la mitad del intervalo.
+    \item Comparamos ese salto con el valor inmediatamente anterior. En empate tomamos el menor $X$.
+\end{enumerate}
+
+Si $c(X)$ es la cantidad de inicios que terminan, queremos minimizar
+
+\[
+|2c(X)-(R-L+1)|.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Cada nodo tiene exactamente una salida.
+    \item Seguir transiciones termina en un ciclo.
+    \item La propiedad de un inicio depende de algun minimo/maximo de toda su orbita.
+    \item Luego aparecen muchas consultas de rango sobre esos valores precalculados.
+    \item Pensar en functional graph + estructura persistente/order statistics.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Precalculo del functional graph: $O(N)$.
+Construccion persistente: $O(N\log N)$.
+Cada consulta: $O(\log N)$.
+
+Total: $O((N+Q)\log N)$.
+
+\textbf{Problemas hermanos:}
+
+Problemas de functional graph donde cada nodo termina en un ciclo, y problemas de kth-order statistic
+en subarreglos mediante Segment Tree persistente.

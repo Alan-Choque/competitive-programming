@@ -1,0 +1,94 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Se da un numero $N$ escrito en base $B$ mediante $L$ digitos
+$D_1,D_2,\ldots,D_L$. Podemos disminuir como maximo un digito.
+
+Debemos obtener un numero $M$ divisible por $B+1$. Si existen varias
+modificaciones validas, debemos escoger la que produzca el menor $M$.
+Si $N$ ya es divisible por $B+1$, la respuesta es \texttt{0 0}.
+
+\textbf{Entrada:}
+
+$B,L$ y luego los $L$ digitos de $N$, del mas significativo al menos
+significativo.
+
+\textbf{Salida:}
+
+El indice del digito modificado y su nuevo valor. Si no existe una
+modificacion valida, imprimir \texttt{-1 -1}.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+10 5
+2 3 4 5 6
+
+Salida:
+3 0
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Divisibilidad en una base especial. Como trabajamos modulo $B+1$,
+se cumple
+
+\[
+B \equiv -1 \pmod{B+1}.
+\]
+
+Por tanto, las potencias de $B$ alternan entre $1$ y $-1$. El residuo
+del numero depende solamente de una suma alternada de sus digitos.
+Es la generalizacion de la regla de divisibilidad por 11 en base 10.
+
+\textbf{Tecnica:}
+
+Calculamos
+
+\[
+r=N\bmod(B+1).
+\]
+
+Si $r=0$, no modificamos nada.
+
+Supongamos que reducimos el digito $D_i$ en una cantidad $\Delta>0$.
+Su potencia es $B^{L-i}$.
+
+Si $L-i$ es par, su contribucion tiene signo $+1$ y necesitamos
+
+\[
+\Delta = r.
+\]
+
+Si $L-i$ es impar, su contribucion tiene signo $-1$ y necesitamos
+
+\[
+\Delta = (B+1)-r.
+\]
+
+La reduccion es posible solamente si $1\le\Delta\le D_i$.
+
+Para minimizar el numero final, conviene modificar el digito mas
+significativo posible. Por eso recorremos $i=1,2,\ldots,L$ y tomamos
+la primera posicion valida. El nuevo digito es $D_i-\Delta$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Numero escrito explicitamente en base $B$.
+    \item Se pide divisibilidad por $B+1$ o $B-1$.
+    \item El numero puede tener demasiados digitos para convertirlo a entero.
+    \item Una unica modificacion de digito debe arreglar el residuo.
+    \item Recordar: modulo $B+1$, $B\equiv-1$; modulo $B-1$, $B\equiv1$.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(L)$ tiempo y $O(L)$ memoria para guardar los digitos.
+
+\textbf{Problemas hermanos:}
+
+Problemas de divisibilidad por $B+1$ y $B-1$, reglas de suma alternada
+de digitos y modificaciones de un solo digito para corregir un residuo.

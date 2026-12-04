@@ -1,0 +1,92 @@
+\textbf{Que resuelve}
+
+DSU normal usa path compression y no puede deshacer facilmente una union.
+
+DSU Rollback permite:
+
+\begin{itemize}
+\item unir componentes;
+\item tomar un snapshot;
+\item volver exactamente a ese estado.
+\end{itemize}
+
+\textbf{Idea}
+
+No usamos path compression.
+
+Usamos union by size/rank para mantener altura:
+
+\[
+O(\log N)
+\]
+
+en el peor caso.
+
+Cada union guarda en una pila los cambios realizados.
+
+Rollback restaura esos valores.
+
+\textbf{Operaciones}
+
+\begin{verbatim}
+snap = dsu.snapshot();
+
+... varias uniones ...
+
+dsu.rollback(snap);
+\end{verbatim}
+
+\textbf{Aplicacion principal}
+
+\textbf{Dynamic Connectivity Offline}.
+
+Cada arista existe durante un intervalo de tiempo:
+
+\[
+[l,r).
+\]
+
+Insertamos la arista en los nodos de un Segment Tree sobre el tiempo que cubren completamente ese intervalo.
+
+DFS sobre el Segment Tree:
+
+\begin{itemize}
+\item aplicar aristas del nodo;
+\item bajar a hijos;
+\item rollback al salir.
+\end{itemize}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item agregar y eliminar aristas;
+\item consultas de conectividad entre cambios;
+\item todo el historial se conoce offline;
+\item divide-and-conquer donde cada rama necesita cambios temporales.
+\end{itemize}
+
+\textbf{Complejidad}
+
+DSU Rollback:
+
+\[
+O(\log N)
+\]
+
+por find sin path compression, aunque en practica es muy rapido con union by size.
+
+Dynamic connectivity offline suele quedar cerca de:
+
+\[
+O((Q+K)\log Q\log N).
+\]
+
+\textbf{No usar path compression}
+
+Path compression modifica muchos padres sin registrarlos.
+
+Eso rompe rollback.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal de DSU Rollback. Se incluye porque es una de las herramientas offline avanzadas mas reutilizables y su nucleo es corto.

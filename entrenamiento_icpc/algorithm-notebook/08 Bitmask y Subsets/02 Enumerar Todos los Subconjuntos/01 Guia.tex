@@ -1,0 +1,76 @@
+\textbf{Enumeracion completa}
+
+Para $N$ elementos:
+\[
+mask=0,1,\ldots,2^N-1.
+\]
+
+Cada mascara representa un subconjunto.
+
+\textbf{Complejidad}
+
+Solo recorrer mascaras:
+\[
+O(2^N).
+\]
+
+Si dentro revisamos los $N$ bits:
+\[
+O(N2^N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $N\le20$;
+\item probar todas las selecciones posibles;
+\item cada elemento tiene dos estados;
+\item no existe dependencia compleja entre decisiones.
+\end{itemize}
+
+\textbf{Enumerar solo bits encendidos}
+
+En vez de:
+\begin{verbatim}
+for (i=0;i<n;i++)
+    if (mask>>i&1)
+\end{verbatim}
+
+podemos recorrer:
+\begin{verbatim}
+x = mask;
+while (x) {
+    int b = __builtin_ctz(x);
+    x &= x - 1;
+}
+\end{verbatim}
+
+Costo proporcional a:
+\[
+popcount(mask).
+\]
+
+\textbf{Paridad del subconjunto}
+
+Inclusion--Exclusion usa frecuentemente:
+\begin{verbatim}
+if (__builtin_popcount(mask) & 1)
+\end{verbatim}
+
+\textbf{Referencia Maratona}
+
+\textbf{2024 H -- Harmonics with Interference} tiene un numero pequeno de decisiones binarias, por lo que enumerar configuraciones por mascara es viable.
+
+\textbf{Regla mental}
+
+Si hay 16 decisiones binarias:
+\[
+2^{16}=65536,
+\]
+es pequeno.
+
+Si hay 30:
+\[
+2^{30}\approx10^9,
+\]
+ya no.

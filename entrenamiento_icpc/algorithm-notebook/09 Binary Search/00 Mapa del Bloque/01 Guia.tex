@@ -1,0 +1,77 @@
+\textbf{Mapa rapido: Binary Search}
+
+Binary Search no significa solamente ``buscar un numero en un arreglo ordenado''.
+
+La idea general es:
+
+\begin{quote}
+Encontrar la frontera donde una propiedad monotona cambia de falso a verdadero, o de verdadero a falso.
+\end{quote}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+Buscar valor exacto en arreglo ordenado & Binary Search clasico \\
+Primera posicion $\ge x$ & lower\_bound \\
+Primera posicion $>x$ & upper\_bound \\
+Minimo $X$ que hace algo posible & Binary Search on Answer \\
+Maximo $X$ que todavia funciona & Last True Binary Search \\
+Respuesta real continua & Binary Search sobre doubles \\
+Muchas entidades buscan su primer instante valido & Parallel Binary Search \\
+Busqueda por capas/indices monotonicamente validos & Binary Search sobre estructura implicita \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿La respuesta ya esta en un arreglo ordenado?
+    -> binary_search / lower_bound / upper_bound
+
+¿Busco minimo X tal que check(X)=true?
+    -> first true
+
+¿Busco maximo X tal que check(X)=true?
+    -> last true
+
+¿Si X funciona, cualquier valor mayor tambien?
+    -> Binary Search on Answer
+
+¿Muchas personas/objetos buscan el primer tiempo valido
+sobre el MISMO historial de actualizaciones?
+    -> Parallel Binary Search
+\end{verbatim}
+
+\textbf{Regla principal}
+
+Antes de programar Binary Search on Answer, demostrar monotonicidad:
+
+\[
+false,false,\ldots,false,true,true,\ldots,true
+\]
+
+o:
+
+\[
+true,true,\ldots,true,false,false,\ldots,false.
+\]
+
+Si el predicado no es monotono, Binary Search no es correcto.
+
+\textbf{Antes de usar Binary Search}
+
+Intentar despejar una formula directa.
+
+Si la respuesta puede obtenerse en $O(1)$, Binary Search solo agrega complejidad.
+
+\textbf{Referencias del teambook Maratona}
+
+\begin{itemize}
+\item 2019 M -- Maraton Brasileno de Palomitas: Binary Search on Answer clasico.
+\item 2018 G -- Gasolina: Binary Search on Answer + Max Flow como check.
+\item 2022 M -- Maraton de Rayuela [avanzado]: Parallel Binary Search.
+\item 2015 E -- Espiral: buscar una capa mediante una funcion monotona sin simular toda la matriz.
+\end{itemize}

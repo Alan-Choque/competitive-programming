@@ -1,0 +1,67 @@
+\textbf{Mapa rapido: Ad-Hoc, Simulation y Constructive}
+
+Este bloque es diferente a Grafos/DP/Strings: muchas veces no existe un algoritmo con nombre.
+
+La habilidad principal es reconocer \textbf{la estructura exacta del proceso} y eliminar trabajo innecesario.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Patron candidato} \\
+\hline
+Reglas deterministas y limites pequenos & Simulacion directa \\
+Muchos eventos, pero solo importa cuando algo cambia & Event-driven simulation \\
+Una decision forzada provoca nuevas decisiones & Constraint propagation + queue \\
+Estado determinista y muchisimos pasos & Detectar periodo/ciclo \\
+Operaciones de toggle / interruptores & XOR + paridad + periodicidad \\
+Resultado depende de acumulados & Prefix sums / precomputacion \\
+Piden imprimir cualquier construccion valida & Constructive \\
+Proceso directo es complicado pero inverso simple & Reverse process \\
+Historia enorme pero quedan 1--2 invariantes & Structural / Ad-Hoc \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿Puedo simular todos los pasos dentro del limite?
+    -> simular, no sobrecomplicar
+
+¿Solo pasan cosas en ciertos tiempos?
+    -> procesar eventos, no cada segundo
+
+¿El mismo estado puede reaparecer?
+    -> detectar ciclo y saltar periodos
+
+¿Una variable queda forzada y eso fuerza otras?
+    -> queue de propagacion
+
+¿La operacion se aplica dos veces y se cancela?
+    -> XOR / involucion / paridad
+
+¿Piden "construya cualquier respuesta"?
+    -> buscar una representacion/invariante, no optimizacion
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2015 D -- Quebra-cabeca: propagacion de restricciones con cola.
+\item 2016 F -- Fundindo Arvores: observacion estructural antes que algoritmo pesado.
+\item 2017 B -- Brincadeira: proceso determinista acelerado con informacion acumulada/modular.
+\item 2018 I -- Interruptores: toggles, XOR e involucion/periodicidad.
+\item 2021 E -- Escada Rolante: simulacion basada en eventos.
+\item 2021 G -- Garantindo o Treino: construccion mediante estructura Fibonacci.
+\end{itemize}
+
+\textbf{Regla principal}
+
+Antes de buscar un algoritmo avanzado:
+\begin{enumerate}
+\item escribir exactamente que cambia en un paso;
+\item identificar que informacion del pasado realmente importa;
+\item buscar invariantes;
+\item buscar estados repetidos;
+\item comprobar si podemos saltarnos intervalos donde no pasa nada.
+\end{enumerate}

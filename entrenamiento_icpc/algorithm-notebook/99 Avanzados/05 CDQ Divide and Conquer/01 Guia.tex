@@ -1,0 +1,77 @@
+\textbf{Que es}
+
+CDQ Divide and Conquer es una tecnica offline para problemas donde:
+
+\begin{itemize}
+\item existe un orden natural/temporal;
+\item queremos contar contribuciones desde elementos anteriores;
+\item quedan una o dos dimensiones adicionales que pueden manejarse con sorting/Fenwick.
+\end{itemize}
+
+\textbf{Ejemplo clasico: dominancia 3D}
+
+Para cada punto:
+
+\[
+(x_i,y_i,z_i),
+\]
+
+contar cuantos puntos $j$ cumplen:
+
+\[
+x_j\le x_i,
+\quad
+y_j\le y_i,
+\quad
+z_j\le z_i.
+\]
+
+Ordenamos inicialmente por $x$.
+
+CDQ divide el rango en mitad izquierda/derecha.
+
+Durante el merge:
+
+\begin{itemize}
+\item izquierda representa contribuyentes ya validos en $x$;
+\item ordenamos/mezclamos por $y$;
+\item Fenwick sobre $z$ cuenta cuantos cumplen tambien la tercera condicion.
+\end{itemize}
+
+\textbf{Complejidad}
+
+\[
+O(N\log^2N)
+\]
+
+tipicamente.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item offline;
+\item 3 dimensiones;
+\item contar puntos dominados/dominantes;
+\item ``eventos anteriores'' + otra desigualdad;
+\item una solucion $O(N^2)$ compara pares con varias condiciones monotonicamente ordenables.
+\end{itemize}
+
+\textbf{Diferencia con Sweep}
+
+Sweep suele eliminar una dimension ordenandola una vez.
+
+CDQ permite respetar una dimension adicional de ``tiempo/indice'' mientras procesa otra durante el merge.
+
+\textbf{Nivel}
+
+Tecnica avanzada. Lo importante es reconocer:
+
+\begin{quote}
+una dimension por recursion + una por sorting + una por Fenwick.
+\end{quote}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema puro de CDQ. Se incluye como patron offline avanzado de Regional.
+
+La plantilla implementa dominancia 3D, uno de sus ejemplos canonicos.

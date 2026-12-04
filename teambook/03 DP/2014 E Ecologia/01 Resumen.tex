@@ -1,0 +1,102 @@
+\textbf{Rating estimado:} 2400
+
+\textbf{Enunciado resumido:}
+
+Tenemos una grilla $N\times N$, con $2\le N\le50$.
+Cada celda contiene una cantidad positiva de arboles.
+
+Debemos escoger exactamente $M$ celdas, con $1\le M\le10$, de forma
+que las celdas elegidas sean conexas ortogonalmente.
+
+Maximizar la suma de arboles dentro de las celdas escogidas.
+
+\textbf{Entrada:}
+
+$N$, $M$ y la matriz de pesos.
+
+\textbf{Salida:}
+
+La maxima suma posible de una region conexa de exactamente $M$ celdas.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 6
+31 12 7 1 14
+23 98 3 87 1
+5 31 8 2 99
+12 3 42 17 88
+120 2 7 5 7
+
+Salida:
+377
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+$N$ es grande para enumerar subconjuntos de la grilla, pero $M$ es
+muy pequeno.
+
+Una region conexa de $M$ celdas es simplemente un \emph{polyomino}
+de tamano $M$ trasladado sobre la grilla.
+
+Para $M=10$ existen solamente $36446$ polyominos fijos distintos
+si consideramos iguales solo las traslaciones.
+
+Por tanto podemos enumerar primero todas las formas conexas posibles y
+luego buscar la mejor traslacion de cada forma.
+
+\textbf{Tecnica:}
+
+Enumeracion incremental de estados conectados.
+
+Partimos del unico polyomino de una celda. Para generar uno de tamano
+$k+1$, agregamos una celda vecina a cualquier celda del estado actual.
+
+Cada forma se normaliza trasladandola hasta que su fila minima y columna
+minima sean cero. Esa representacion canonica elimina duplicados.
+
+Para que evaluar todas las traslaciones sea rapido, junto a cada forma
+mantenemos un arreglo:
+
+\[
+sum[r][c]=\text{suma de la forma colocada con esquina en }(r,c).
+\]
+
+Si un hijo se obtiene agregando una sola celda, su arreglo de sumas se
+construye desde el del padre con una sola suma por traslacion.
+
+Asi no recalculamos las $M$ celdas completas para cada forma.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item La grilla puede ser grande, pero la cantidad de celdas escogidas es muy pequena.
+    \item Se exige conectividad ortogonal de un subconjunto de tamano fijo.
+    \item El valor depende de la posicion, pero la forma combinatoria es pequena.
+    \item Separar ``forma'' de ``traslacion'' puede reducir brutalmente el espacio.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $P_M$ la cantidad total de polyominos generados hasta tamano $M$.
+
+El costo es aproximadamente
+
+\[
+O(P_M N^2),
+\]
+
+y para $M\le10$ hay menos de $5.1\cdot10^4$ formas acumuladas.
+
+\textbf{Nota de clasificacion:}
+
+Este problema es mas una enumeracion de estados/ad-hoc que una DP
+clasica, pero la reutilizacion incremental del estado hace que sea muy
+util para este bloque.
+
+\textbf{Problemas relacionados:}
+
+Profile/state enumeration, polyominos, connected-subset DP con parametro
+pequeno.

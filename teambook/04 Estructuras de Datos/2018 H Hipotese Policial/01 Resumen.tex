@@ -1,0 +1,142 @@
+\textbf{Rating estimado:} 2700
+
+\textbf{Enunciado resumido:}
+
+Tenemos un arbol con $N\le10^5$ vertices. Cada vertice contiene una
+letra.
+
+Hay un patron fijo $P$, con
+
+\[
+1\le |P|\le100.
+\]
+
+Debemos soportar $Q\le10^5$ operaciones:
+
+\begin{itemize}
+    \item \texttt{1 u v}: contar cuantas veces aparece $P$ en la cadena
+    formada por las letras del camino dirigido de $u$ hasta $v$;
+    \item \texttt{2 u c}: cambiar la letra del vertice $u$ por $c$.
+\end{itemize}
+
+Las ocurrencias pueden solaparse y la direccion del camino importa.
+
+\textbf{Patron escondido:}
+
+Hay dos dificultades distintas:
+
+\begin{enumerate}
+    \item convertir un camino arbitrario del arbol en pocos intervalos
+    contiguos;
+    \item mantener ocurrencias de un patron corto bajo actualizaciones
+    puntuales.
+\end{enumerate}
+
+La primera es exactamente Heavy-Light Decomposition.
+
+Para la segunda, una actualizacion de una sola letra solo puede cambiar
+las ocurrencias cuyo inicio esta a menos de $|P|$ posiciones de esa
+letra.
+
+Como $|P|\le100$, podemos actualizar localmente las ocurrencias.
+
+\textbf{Tecnica:}
+
+Heavy-Light Decomposition + Fenwick Trees + KMP local.
+
+Cada cadena pesada se almacena como un intervalo contiguo del arreglo
+base de HLD.
+
+Mantenemos dos Fenwick globales:
+
+\begin{itemize}
+    \item \texttt{FW}: vale $1$ en una posicion si $P$ comienza ahi en
+    direccion normal dentro de su cadena pesada;
+    \item \texttt{BW}: vale $1$ si $\operatorname{reverse}(P)$ comienza
+    ahi en direccion normal.
+\end{itemize}
+
+El segundo Fenwick sirve para consultas que recorren una cadena pesada
+en direccion inversa.
+
+\textbf{Actualizacion:}
+
+Si cambia la letra de la posicion $p$, solo pueden modificarse inicios
+
+\[
+p-|P|+1,\ldots,p
+\]
+
+dentro de esa misma cadena pesada.
+
+Tomamos una ventana de longitud como maximo
+
+\[
+2|P|-1
+\]
+
+alrededor de $p$ y ejecutamos KMP una vez para $P$ y otra para
+$\operatorname{reverse}(P)$.
+
+Actualizamos en los Fenwick solamente esos $O(|P|)$ inicios afectados.
+
+\textbf{Consulta de camino:}
+
+HLD descompone el camino $u\rightarrow v$ en $O(\log N)$ segmentos de
+cadenas pesadas, ya en el orden correcto del recorrido.
+
+Para cada segmento:
+
+\begin{itemize}
+    \item las ocurrencias completamente internas se cuentan con una
+    consulta de rango al Fenwick correspondiente;
+    \item guardamos solo los primeros y ultimos $|P|-1$ caracteres del
+    segmento.
+\end{itemize}
+
+Entre dos segmentos consecutivos solo pueden aparecer ocurrencias que
+crucen su frontera. Para contarlas, concatenamos:
+
+\[
+suffix_{anterior}+prefix_{nuevo}
+\]
+
+(cada uno de longitud menor que $|P|$) y corremos KMP sobre esa cadena
+corta.
+
+De esta forma no necesitamos concatenar todo el camino.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Consultas y updates sobre caminos de un arbol.
+    \item HLD convierte caminos en intervalos.
+    \item Patron fijo y muy corto.
+    \item Un point update solo afecta ocurrencias cercanas.
+    \item Para consultas invertidas, mantener tambien el patron reverso.
+    \item Las coincidencias que atraviesan fronteras solo dependen de
+    prefijos/sufijos cortos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $m=|P|\le100$.
+
+Actualizacion:
+
+\[
+O(m\log N).
+\]
+
+Consulta:
+
+\[
+O(\log^2 N+m\log N).
+\]
+
+Con $N,Q\le10^5$ y $m\le100$ es viable.
+
+\textbf{Problemas relacionados:}
+
+HLD, dynamic string matching, Fenwick sobre cadenas pesadas y patrones
+cortos bajo point updates.

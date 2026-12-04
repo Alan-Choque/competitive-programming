@@ -1,0 +1,195 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+Se usa el conjunto tradicional de domino, con numeros entre $1$ y $6$.
+
+Cada tipo de pieza es:
+
+\[
+(a,b),
+\qquad
+1\le a\le b\le6.
+\]
+
+Por tanto existen exactamente:
+
+\[
+21
+\]
+
+tipos posibles de piezas.
+
+En cada caso de prueba Alice posee $N\le21$ piezas distintas y puede
+elegir cualquier subconjunto de ellas para jugar.
+
+Despues de mezclar ese subconjunto, las piezas se retiran una por una.
+La primera se coloca libremente y cada siguiente debe conectarse en uno
+de los dos extremos de la cadena.
+
+Debemos contar cuantos subconjuntos tienen una probabilidad no nula de
+ser completados con exito, es decir, para cuantos subconjuntos existe
+\textbf{alguna} ordenacion ganadora.
+
+Hay hasta:
+
+\[
+T\le10^4
+\]
+
+casos de prueba.
+
+\textbf{Patron escondido 1: Domino = grafo.}
+
+Representamos cada subconjunto como un multigrafo no dirigido:
+
+\begin{itemize}
+    \item vertices $1,\ldots,6$;
+    \item una pieza $(a,b)$ es una arista entre $a$ y $b$;
+    \item una pieza $(a,a)$ es un loop.
+\end{itemize}
+
+Poder colocar todas las piezas en alguna secuencia equivale a poder
+recorrer todas las aristas exactamente una vez.
+
+Eso es un:
+
+\[
+\textbf{Euler Trail}.
+\]
+
+Un subconjunto no vacio es valido si y solo si:
+
+\begin{enumerate}
+    \item todos los vertices con grado positivo pertenecen a una sola
+    componente conexa;
+    \item existen $0$ o $2$ vertices de grado impar.
+\end{enumerate}
+
+\textbf{Patron escondido 2: universo fijo de 21 objetos.}
+
+Como no existen piezas duplicadas, cualquier conjunto de domino
+tradicional es una mascara de $21$ bits:
+
+\[
+0\le mask<2^{21}.
+\]
+
+Podemos precomputar una sola vez si \textbf{cada una} de las
+$2^{21}$ mascaras es euleriana.
+
+Definimos:
+
+\[
+good[mask]=
+\begin{cases}
+1,&\text{si el subconjunto es ganable},\\
+0,&\text{si no}.
+\end{cases}
+\]
+
+\textbf{Como precalcular good:}
+
+Para cada mascara usamos:
+
+\[
+prev=mask\&(mask-1)
+\]
+
+y agregamos solamente la arista correspondiente al bit menos
+significativo.
+
+Mantenemos:
+
+\begin{itemize}
+    \item vertices usados;
+    \item paridad del grado de cada uno de los $6$ vertices;
+    \item componentes conexas de esos $6$ vertices.
+\end{itemize}
+
+Como solo existen $6$ numeros posibles, actualizar la conectividad es
+barato.
+
+\textbf{SOS DP:}
+
+Para un caso de prueba recibimos una mascara $A$ de piezas disponibles.
+
+Queremos contar:
+
+\[
+\sum_{S\subseteq A}good[S].
+\]
+
+Eso es exactamente una suma sobre submascaras.
+
+Inicializamos:
+
+\[
+dp[mask]=good[mask].
+\]
+
+Aplicamos la Zeta Transform:
+
+\[
+\text{para cada bit }b:
+\]
+
+\[
+\text{para cada }mask\text{ que contiene }b:
+\qquad
+dp[mask]
+\mathrel{+}=
+dp[mask\setminus\{b\}].
+\]
+
+Al final:
+
+\[
+dp[A]
+\]
+
+es la respuesta del caso de prueba.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Universo global de solo $21$ objetos posibles.
+    \item Miles de consultas sobre subconjuntos del mismo universo.
+    \item Se pregunta cuantos subsubconjuntos cumplen una propiedad.
+    \item ``Sumar sobre todas las submascaras'' $\rightarrow$ SOS DP.
+    \item Domino puede modelarse como aristas $\rightarrow$ Euler.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Precalculo de SOS:
+
+\[
+O(21\cdot2^{21}).
+\]
+
+Luego cada caso se responde en:
+
+\[
+O(N)
+\]
+
+para construir su mascara y:
+
+\[
+O(1)
+\]
+
+para consultar la respuesta.
+
+Memoria:
+
+\[
+O(2^{21}).
+\]
+
+\textbf{Que debo aprender:}
+
+Cuando el universo completo es pequeno y existen muchas consultas,
+puede ser mejor precomputar una respuesta para \textbf{todas} las
+mascaras que resolver cada caso de forma independiente.

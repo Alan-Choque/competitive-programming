@@ -1,0 +1,63 @@
+\textbf{Mapa rapido: estructuras de datos}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+Suma de rangos, sin updates & Prefix Sum \\
+Muchas actualizaciones de rango offline & Difference Array \\
+Updates puntuales + sumas de prefijo/rango & Fenwick Tree \\
+Consultas/updates generales de rango & Segment Tree \\
+Range updates + range queries & Lazy Segment Tree \\
+Consultas min/max/gcd sin updates & Sparse Table \\
+K-esimo / cantidad menor que x dinamico & Ordered Set (PBDS) \\
+Mantener grupos dinamicos ordenados & Multiset \\
+Siguiente mayor/menor & Monotonic Stack \\
+Min/max en ventana deslizante & Monotonic Queue \\
+K-esimo en subarreglo / versiones historicas & Persistent Segment Tree \\
+Valores enormes pero pocos distintos & Coordinate Compression \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿No hay updates?
+    suma -> Prefix Sum
+    min/max/gcd -> Sparse Table
+
+¿Update puntual + suma?
+    -> Fenwick
+
+¿Operacion general asociativa?
+    -> Segment Tree
+
+¿Update afecta todo un rango?
+    -> Lazy Segment Tree
+    -> Difference Array si todo es offline y simple
+
+¿Necesito orden estadistico dinamico?
+    -> PBDS / multiset
+
+¿Siguiente mayor/menor?
+    -> Monotonic Stack
+
+¿Min/max de una ventana que se mueve?
+    -> Monotonic Queue
+
+¿K-esimo en [l,r] y muchos queries?
+    -> Persistent Segment Tree / Wavelet Tree
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2017 A -- Acordes intergalacticos: Segment Tree + Lazy + histograma de 9 valores.
+\item 2018 C -- Cortador de Pizza: conteo de inversiones con Fenwick.
+\item 2020 M -- Metralhadora: Segment Tree para reportar intervalos.
+\item 2021 N -- Na Trave: sweep line + Fenwick.
+\item 2022 N -- Numeros al otro lado: dos multisets para mantener los mejores elementos.
+\item 2016 B -- Batata Quente [avanzado]: Persistent Segment Tree para order statistics en subarreglos.
+\end{itemize}

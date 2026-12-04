@@ -1,0 +1,106 @@
+\textbf{Objetivo}
+
+Convertir frases del enunciado en una lista corta de tecnicas candidatas antes de programar.
+
+\textbf{Paso 1: identificar que se pide}
+\begin{itemize}
+\item Minimo/maximo costo de un camino $\Rightarrow$ shortest path.
+\item Conectar todos con costo minimo $\Rightarrow$ MST.
+\item Uniones y conectividad $\Rightarrow$ DSU.
+\item Dependencias antes/despues $\Rightarrow$ DAG / Toposort.
+\item Todos alcanzan a todos en dirigido $\Rightarrow$ SCC.
+\item Asignar recursos con capacidades $\Rightarrow$ Flow / Matching.
+\item Muchas consultas de rango $\Rightarrow$ estructura de datos u offline.
+\item Subarreglos contiguos $\Rightarrow$ prefix sums, two pointers, sliding window.
+\item Subconjuntos con $N$ pequeno $\Rightarrow$ bitmask.
+\end{itemize}
+
+\textbf{Grafos: decision rapida}
+\begin{verbatim}
+¿Sin pesos?
+  -> BFS si importa distancia por numero de aristas
+  -> DFS/BFS si solo importa conectividad
+
+¿Pesos 0/1?
+  -> 0-1 BFS
+
+¿Pesos no negativos?
+  -> Dijkstra
+
+¿Pesos negativos?
+  -> Bellman-Ford; si es DAG, DP sobre Toposort
+
+¿Muchos pares y N <= ~400?
+  -> Floyd-Warshall
+
+¿Es un arbol?
+  -> DFS de subarbol / LCA / Binary Lifting / Tree DP
+
+¿Dirigido y queremos componentes mutuamente alcanzables?
+  -> SCC
+
+¿Agregar aristas y consultar conectividad?
+  -> DSU
+\end{verbatim}
+
+\textbf{DP: decision rapida}
+\begin{verbatim}
+¿Estado por posicion y pocas variables?
+  -> DP 1D/2D
+¿Elegir objetos con capacidad/suma?
+  -> Knapsack
+¿Subsecuencia creciente?
+  -> LIS
+¿Subproblema [l,r]?
+  -> Interval DP
+¿N <= 20 y depende del conjunto usado?
+  -> Bitmask DP
+¿Arbol?
+  -> Tree DP
+¿Rango enorme y se procesa digito a digito?
+  -> Digit DP
+¿Pasos enormes y transicion lineal fija?
+  -> Matrix Exponentiation
+\end{verbatim}
+
+\textbf{Strings: decision rapida}
+\begin{verbatim}
+Patron exacto en texto -> KMP / Z
+Muchos patrones -> Trie / Aho-Corasick
+Comparar substrings -> Rolling Hash
+Todas las substrings/sufijos -> Suffix Array / Suffix Automaton
+LCP entre sufijos -> Suffix Array + LCP
+Coincidencias masivas por desplazamiento -> FFT / NTT
+\end{verbatim}
+
+\textbf{Rangos y consultas}
+\begin{verbatim}
+Sin updates -> Prefix Sum / Sparse Table
+Updates puntuales + sumas -> Fenwick
+Range query + updates -> Segment Tree
+Range updates + range queries -> Lazy Segment Tree
+Queries reordenables offline -> Sweep / Mo / DSU offline / PBS
+\end{verbatim}
+
+\textbf{Binary Search on Answer}
+
+Usarlo cuando existe un predicado monotono:
+\[
+false,false,\ldots,false,true,true,\ldots,true.
+\]
+
+Preguntas tipicas: minimo tiempo, maxima distancia minima, minima capacidad suficiente, minimo $X$ que vuelve factible una asignacion.
+
+Antes de usarlo, intentar despejar una formula directa.
+
+\textbf{Greedy}
+
+Buscar una justificacion de intercambio, dominancia, earliest finish, recurso reutilizable o una ordenacion que vuelva seguras las decisiones locales. Si no aparece una justificacion clara, sospechar de DP.
+
+\textbf{Referencias del teambook Maratona}
+\begin{itemize}
+\item 2015 A -- Mania de Par: shortest path + informacion pequena $\Rightarrow$ Dijkstra sobre $(nodo,paridad)$.
+\item 2018 G -- Gasolina: minimo umbral factible $\Rightarrow$ Binary Search + Flow.
+\item 2014 J -- Corte y 2015 K -- Palindromo: extremos/intervalos $\Rightarrow$ Interval DP.
+\item 2022 E -- Eliminando Globos: reutilizacion dominante $\Rightarrow$ Greedy.
+\end{itemize}

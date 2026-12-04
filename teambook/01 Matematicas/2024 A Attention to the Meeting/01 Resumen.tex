@@ -1,0 +1,68 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ directores. Cada uno habla exactamente la misma cantidad
+entera de minutos y entre dos discursos consecutivos hay una pausa
+de 1 minuto.
+
+Determinar la duracion maxima posible de cada discurso para que la
+reunion dure como maximo $K$ minutos.
+
+\textbf{Entrada:}
+
+Dos enteros $N$ y $K$, con $1 \le N \le 100$ y $K \le 1000$.
+
+\textbf{Salida:}
+
+La duracion maxima, en minutos, de cada discurso.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+7
+120
+
+Salida:
+16
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Separar el tiempo fijo del tiempo que queremos maximizar.
+
+Hay $N-1$ pausas obligatorias. Si cada discurso dura $T$ minutos,
+entonces
+
+\[
+N\cdot T+(N-1)\le K.
+\]
+
+\textbf{Tecnica:}
+
+Matematica directa.
+
+Restamos primero el tiempo fijo de las pausas y repartimos el tiempo
+restante entre los $N$ directores:
+
+\[
+T=\left\lfloor\frac{K-(N-1)}{N}\right\rfloor.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Todos los participantes reciben la misma cantidad.
+    \item Existe un coste fijo entre elementos consecutivos.
+    \item Se pide maximizar una cantidad entera bajo una cota total.
+    \item Antes de usar Binary Search, intenta despejar la desigualdad.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(1)$ tiempo y $O(1)$ memoria.
+
+\textbf{Problemas hermanos:}
+
+Problemas de repartir un presupuesto despues de descontar costes fijos.

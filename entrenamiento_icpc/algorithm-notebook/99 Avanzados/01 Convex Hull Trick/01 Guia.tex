@@ -1,0 +1,110 @@
+\textbf{Que resuelve}
+
+Tenemos muchas funciones lineales:
+
+\[
+y=mx+b
+\]
+
+y queremos responder:
+
+\[
+\min_i(m_i x+b_i)
+\]
+
+o maximo.
+
+Evaluar todas las rectas por consulta cuesta:
+
+\[
+O(N).
+\]
+
+Convex Hull Trick puede reducirlo a:
+
+\[
+O(\log N)
+\]
+
+o incluso $O(1)$ amortizado bajo monotonicidad.
+
+\textbf{Caso de la plantilla}
+
+La plantilla incluida es la version mas corta:
+
+\begin{itemize}
+\item pendientes insertadas en orden monotono;
+\item consultas $x$ tambien en orden monotono;
+\item buscamos minimo.
+\end{itemize}
+
+Entonces usamos una deque.
+
+\textbf{Cuando aparece en DP}
+
+Si:
+
+\[
+dp[i]
+=
+\min_{j<i}
+\left(
+dp[j]+A_jB_i+C_j
+\right),
+\]
+
+para un $j$ fijo podemos verlo como una recta:
+
+\[
+m_j=A_j,
+\qquad
+b_j=dp[j]+C_j,
+\qquad
+x=B_i.
+\]
+
+Entonces:
+
+\[
+dp[i]=\min_j(m_jx+b_j).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item DP $O(N^2)$;
+\item la transicion contiene producto ``algo de j'' por ``algo de i'';
+\item despues de expandir algebraicamente aparece:
+\[
+m_jx_i+b_j;
+\]
+\item pendientes y/o queries tienen orden.
+\end{itemize}
+
+\textbf{Condiciones}
+
+CHT no aparece porque haya una multiplicacion cualquiera.
+
+Hay que poder separar:
+
+\[
+\text{parte de }j
++
+(\text{parte de }j)(\text{parte de }i)
++
+\text{parte solo de }i.
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2016 J -- Jogos Olimpicos} es la referencia mas cercana del teambook para este tipo de optimizacion geometrica/algebraica.
+
+\textbf{Si no hay monotonicidad}
+
+Usar Li Chao Tree o una variante de CHT con binary search.
+
+\textbf{Error comun}
+
+Usar una plantilla de maximo cuando necesitamos minimo, o insertar pendientes en el orden contrario.
+
+Estas variantes cambian las desigualdades.

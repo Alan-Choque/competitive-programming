@@ -1,0 +1,247 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Tenemos dos arboles ternarios enraizados.
+
+El primero es un arbol \textbf{zurdo}: cada vertice puede tener hijo
+izquierdo y central, pero nunca hijo derecho.
+
+El segundo es un arbol \textbf{diestro}: cada vertice puede tener hijo
+central y derecho, pero nunca hijo izquierdo.
+
+La raiz de cada arbol ocupa la posicion central.
+
+Podemos superponer ambos arboles para formar un unico arbol ternario.
+Cuando dos vertices se superponen, pasan a ser un solo vertice del arbol
+final.
+
+Debemos minimizar la cantidad total de vertices del arbol resultante.
+
+Los dos arboles tienen como maximo:
+
+\[
+10^4
+\]
+
+vertices cada uno.
+
+\textbf{Que se pide realmente:}
+
+Si los arboles tienen $N$ y $M$ vertices, sin superponer nada
+necesitariamos:
+
+\[
+N+M
+\]
+
+vertices.
+
+Cada par de vertices que logramos superponer reduce el resultado en uno.
+
+Entonces:
+
+\[
+respuesta=N+M-\text{maximo numero de vertices superpuestos}.
+\]
+
+\textbf{Patron escondido: solo puede continuar por hijos centrales.}
+
+El arbol zurdo tiene aristas de tipo:
+
+\[
+izquierda,\ central.
+\]
+
+El arbol diestro tiene:
+
+\[
+central,\ derecha.
+\]
+
+La unica clase de arista que existe en ambos es:
+
+\[
+\boxed{central}.
+\]
+
+Por eso, una vez que superponemos dos vertices, si queremos seguir
+superponiendo sus descendientes, solo podemos avanzar simultaneamente por
+sus hijos centrales.
+
+Los vertices superpuestos forman una sola \textbf{cadena central}:
+
+\[
+v,\ central(v),\ central^2(v),\ldots
+\]
+
+\textbf{La raiz obliga a que una cadena empiece en una raiz original.}
+
+La raiz del arbol final debe ser la raiz del arbol zurdo, la raiz del
+arbol diestro o ambas superpuestas.
+
+Eso produce dos posibilidades:
+
+\begin{enumerate}
+    \item la cadena central de la raiz del arbol zurdo se superpone con
+    la mejor cadena central que empiece en cualquier vertice del arbol
+    diestro;
+
+    \item la cadena central de la raiz del arbol diestro se superpone con
+    la mejor cadena central que empiece en cualquier vertice del arbol
+    zurdo.
+\end{enumerate}
+
+\textbf{Cuatro valores bastan:}
+
+Para el arbol zurdo calculamos:
+
+\[
+L_{root}
+=
+\text{longitud de la cadena central que empieza en la raiz},
+\]
+
+\[
+L_{max}
+=
+\text{mayor longitud de cadena central que empieza en cualquier vertice}.
+\]
+
+Para el arbol diestro:
+
+\[
+R_{root},\qquad R_{max}.
+\]
+
+La cantidad maxima de vertices que podemos superponer es:
+
+\[
+\boxed{
+overlap=
+\max(
+\min(L_{root},R_{max}),
+\min(R_{root},L_{max})
+)
+}
+\]
+
+y la respuesta:
+
+\[
+\boxed{
+N+M-overlap
+}
+\]
+
+\textbf{Tecnica principal:}
+
+Ad-Hoc estructural + recorrido lineal del arbol.
+
+Para este calculo solo necesitamos conocer:
+
+\[
+central[v].
+\]
+
+Definimos:
+
+\[
+len[v]=1
+\]
+
+si $v$ no tiene hijo central.
+
+Si tiene hijo central $c$:
+
+\[
+len[v]=1+len[c].
+\]
+
+Despues:
+
+\[
+rootLen=len[1]
+\]
+
+y:
+
+\[
+maxLen=\max_v len[v].
+\]
+
+Como cada vertice tiene a lo sumo un hijo central, calcular todas estas
+longitudes es simplemente recorrer cadenas; no hace falta una DP entre
+ambos arboles.
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Tenemos dos organigramas.
+
+En el primero cada empleado puede tener un asistente izquierdo y un
+sucesor central.
+
+En el segundo puede tener un sucesor central y un asistente derecho.
+
+Queremos fusionar ambos organigramas haciendo coincidir la mayor cantidad
+posible de empleados.
+
+Las coincidencias consecutivas solo pueden continuar por relaciones
+centrales, asi que nuevamente basta comparar cadenas centrales.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Dos estructuras similares usan tipos de aristas diferentes.
+    \item Se pide fusionar/superponer minimizando el tamano final.
+    \item Antes de crear un estado $dp[u][v]$, buscar que relaciones
+    pueden existir simultaneamente en ambas estructuras.
+    \item Si solo un tipo de arista es compatible, una aparente DP de
+    arboles puede reducirse a cadenas.
+    \item La raiz del resultado fuerza que una de las cadenas comparadas
+    empiece en una raiz.
+\end{itemize}
+
+\textbf{Trampa comun:}
+
+Intentar:
+
+\[
+dp[u][v]
+\]
+
+para todos los pares de nodos.
+
+Con dos arboles de $10^4$ vertices esto puede producir del orden de:
+
+\[
+10^8
+\]
+
+estados.
+
+La reduccion importante es reconocer que no necesitamos comparar
+subarboles completos: solo las cadenas de hijos centrales pueden
+coincidir.
+
+\textbf{Complejidad:}
+
+\[
+O(N+M)
+\]
+
+tiempo y:
+
+\[
+O(N+M)
+\]
+
+memoria.
+
+\textbf{Que debo aprender:}
+
+Cuando dos estructuras deben superponerse, primero intersecta sus reglas
+locales.
+
+La parte comun puede ser mucho mas simple que cada estructura por
+separado.

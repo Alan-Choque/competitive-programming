@@ -1,0 +1,79 @@
+\textbf{Problema}
+
+Dada una mascara:
+\[
+mask,
+\]
+queremos recorrer todos:
+\[
+sub\subseteq mask.
+\]
+
+\textbf{Patron estandar}
+
+\begin{verbatim}
+for (int sub = mask; sub; sub = (sub - 1) & mask) {
+    ...
+}
+\end{verbatim}
+
+El submask 0 se trata aparte si es necesario.
+
+Version incluyendo 0:
+\begin{verbatim}
+for (int sub = mask; ; sub = (sub - 1) & mask) {
+    ...
+    if (sub == 0) break;
+}
+\end{verbatim}
+
+\textbf{Complejidad para una mascara}
+
+\[
+O(2^{popcount(mask)}).
+\]
+
+\textbf{Todas las mascaras + todos sus submasks}
+
+\[
+\sum_{mask}2^{popcount(mask)}
+=
+3^N.
+\]
+
+Por eso:
+\begin{quote}
+enumerar submasks dentro de cada mask produce normalmente $O(3^N)$.
+\end{quote}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item dividir un conjunto en dos partes;
+\item transicion:
+\[
+dp[mask]=\min_{sub\subseteq mask}(\ldots);
+\]
+\item combinar dos grupos disjuntos.
+\end{itemize}
+
+\textbf{Cuando SOS DP puede reemplazarlo}
+
+Si solo necesitamos una suma/maximo simple sobre todos los submasks:
+\[
+F[mask]=\sum_{sub\subseteq mask}A[sub],
+\]
+SOS DP reduce:
+\[
+O(3^N)\to O(N2^N).
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 J -- Juntando Capitais [avanzado]} tiene una DP Steiner donde se separa una mascara de terminales en submasks para fusionar soluciones.
+
+Ese es un patron clasico de:
+\[
+3^K
+\]
+con $K$ pequeno.

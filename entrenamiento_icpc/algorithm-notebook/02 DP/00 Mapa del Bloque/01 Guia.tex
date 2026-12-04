@@ -1,0 +1,65 @@
+\textbf{Mapa rapido: DP clasica}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+Estado depende de posiciones anteriores & DP 1D \\
+Estado depende de dos parametros pequenos & DP 2D \\
+Elegir/no elegir objetos con capacidad & Knapsack 0/1 \\
+Usar objetos ilimitadamente & Unbounded Knapsack \\
+Subsecuencia creciente & LIS \\
+Subproblema definido por $[l,r]$ & Interval DP \\
+Transicion suma un rango de estados & Prefix Sum / Sliding Window DP \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿Puedo describir el futuro usando pocos datos del pasado?
+    -> esos datos son candidatos al estado DP
+
+¿Hay N objetos y capacidad W?
+    -> Knapsack
+
+¿Se pide subsecuencia creciente?
+    -> LIS
+
+¿El problema se rompe por extremos o cortes dentro de [l,r]?
+    -> Interval DP
+
+¿Cada dp[i] suma/minimiza muchos estados consecutivos?
+    -> buscar Prefix Sum / Sliding Window / deque
+\end{verbatim}
+
+\textbf{Regla principal para inventar una DP}
+
+Antes de escribir una formula, definir con precision:
+
+\begin{quote}
+¿Qué significa exactamente dp[estado]?
+\end{quote}
+
+Luego responder:
+
+\begin{enumerate}
+\item ¿Cual es la base?
+\item ¿Desde que estados puedo llegar?
+\item ¿Que decisiones tengo?
+\item ¿En que orden deben calcularse los estados?
+\item ¿La complejidad total cabe?
+\end{enumerate}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2016 I -- Isosceles: DP lineal en dos direcciones.
+\item 2016 G -- Go: DP 2D sobre grilla.
+\item 2014 J -- Corte: Interval DP.
+\item 2015 K -- Palindromo: Interval DP.
+\item 2020 A -- Album de Figurinhas: DP de esperanza optimizada con prefix sums.
+\item 2023 C -- Caminhada na Montanha: LIS $O(N\log N)$ con rollback sobre arbol.
+\end{itemize}

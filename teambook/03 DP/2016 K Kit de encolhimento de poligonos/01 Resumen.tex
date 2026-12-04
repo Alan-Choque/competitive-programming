@@ -1,0 +1,111 @@
+\textbf{Rating estimado:} 2400
+
+\textbf{Enunciado resumido:}
+
+Tenemos un poligono convexo con $N\le10^5$ vertices y dos puntos
+especiales $A$ y $B$.
+
+Cada vertice original $P_i$ debe moverse exactamente una vez a uno de
+los dos puntos medios:
+
+\[
+\frac{P_i+A}{2}
+\qquad\text{o}\qquad
+\frac{P_i+B}{2}.
+\]
+
+La secuencia final de vertices debe seguir formando un poligono convexo
+en el mismo orden relativo.
+
+Minimizar su area.
+
+\textbf{Entrada:}
+
+Los vertices del poligono en orden y las coordenadas de $A$ y $B$.
+
+\textbf{Salida:}
+
+Area minima con tres decimales.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+20 6
+4 8
+2 6
+0 0 4 0
+
+Salida:
+3.500
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada vertice tiene solo dos estados.
+
+Para verificar si al agregar el vertice actual seguimos siendo convexos
+solo necesitamos conocer las elecciones de los dos vertices anteriores.
+
+Sin embargo, al cerrar el poligono tambien necesitamos recordar las
+elecciones de los dos primeros vertices.
+
+Eso deja solamente una cantidad constante de estados por posicion.
+
+\textbf{Tecnica:}
+
+Geometry + DP de estado pequeno.
+
+Trabajamos con coordenadas duplicadas:
+
+\[
+Q_i=P_i+A
+\quad\text{o}\quad
+Q_i=P_i+B.
+\]
+
+Asi evitamos fracciones. El area real al final sera el area calculada
+con los $Q_i$ dividida por $4$; usando producto cruzado doble, la
+respuesta se divide por $8$.
+
+Ejecutamos la DP dos veces, una para cada posible orientacion global del
+poligono.
+
+El estado guarda:
+
+\begin{itemize}
+    \item eleccion del vertice $0$;
+    \item eleccion del vertice $1$;
+    \item eleccion del vertice anterior;
+    \item eleccion del anteanterior.
+\end{itemize}
+
+Son solo $2^4=16$ estados.
+
+Al elegir la opcion del vertice actual comprobamos mediante producto
+cruzado que la orientacion siga siendo la misma. Al mismo tiempo
+sumamos el area del triangulo formado por el primer vertice, el anterior
+y el actual.
+
+Al terminar comprobamos la convexidad del cierre del poligono.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Cada elemento tiene solo dos transformaciones posibles.
+    \item La validez global puede verificarse con una ventana local de pocos elementos.
+    \item Al ser ciclico, hay que fijar/recordar las primeras elecciones.
+    \item Convexidad en orden se verifica con orientaciones de triples.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo, ya que hay una cantidad constante de estados y
+transiciones por vertice.
+
+\textbf{Problemas relacionados:}
+
+DP sobre ciclos con primeros estados fijados, geometria con producto
+cruzado y restricciones locales de convexidad.
+

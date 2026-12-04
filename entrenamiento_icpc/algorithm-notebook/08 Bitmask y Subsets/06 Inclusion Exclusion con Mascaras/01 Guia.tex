@@ -1,0 +1,63 @@
+\textbf{Patron}
+
+Si existen $K$ propiedades pequenas:
+\[
+P_0,P_1,\ldots,P_{K-1},
+\]
+podemos representar un subconjunto de propiedades con una mascara.
+
+Inclusion--Exclusion:
+\[
+\left|\bigcup_iP_i\right|
+=
+\sum_{\emptyset\ne S}
+(-1)^{|S|+1}
+\left|\bigcap_{i\in S}P_i\right|.
+\]
+
+La paridad se obtiene con:
+\[
+popcount(mask).
+\]
+
+\textbf{Complejidad}
+
+\[
+O(2^K\cdot check).
+\]
+
+Si $K\le20$ puede ser razonable.
+
+Si $K$ representa los factores primos distintos de un numero pequeno, suele ser mucho menor.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``al menos una propiedad'';
+\item divisible por alguno de varios primos;
+\item contar union de pocos conjuntos;
+\item evitar doble conteo.
+\end{itemize}
+
+\textbf{Referencia cruzada}
+
+La teoria general y una plantilla numerica estan en:
+
+\begin{verbatim}
+06 Matematicas/
+  06 Inclusion Exclusion y Mobius/
+\end{verbatim}
+
+Aqui la idea importante es:
+\begin{quote}
+mascara = subconjunto de propiedades.
+\end{quote}
+
+\textbf{Referencia Maratona}
+
+\textbf{2024 I -- Ingredients that may Harm You} enumera subconjuntos de los factores primos distintos de cada consulta.
+
+El signo depende exactamente de:
+\[
+(-1)^{popcount(mask)+1}.
+\]

@@ -1,0 +1,89 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Hay $R$ refinerias con existencias $E_j$ y $P$ estaciones con demandas $D_i$.
+Solo ciertos pares refineria-estacion pueden conectarse; para cada par permitido se conoce
+el tiempo de viaje $T_{ij}$.
+
+Una estacion puede recibir gasolina desde varias refinerias y una refineria puede repartir
+su stock entre varias estaciones. Se pide el menor tiempo $X$ tal que usando solamente
+rutas con tiempo a lo sumo $X$ sea posible satisfacer completamente todas las demandas.
+Si ni siquiera usando todas las rutas es posible, imprimir $-1$.
+
+\textbf{Entrada:}
+
+$1 \le P,R \le 1000$, $1 \le C \le 20000$.
+Luego las demandas, los stocks y los $C$ pares permitidos $(i,j,t)$.
+
+\textbf{Salida:}
+
+El menor tiempo que permite abastecer todos los puestos, o $-1$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+3 2 5
+20 10 10
+30 20
+1 1 2
+2 1 1
+2 2 3
+3 1 4
+3 2 5
+
+Respuesta: 4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Minimizar un umbral $X$ donde la factibilidad es monotona.
+
+Si podemos abastecer todo usando rutas de tiempo $\le X$, tambien podremos hacerlo para
+cualquier $X' > X$. Por tanto, podemos hacer Binary Search sobre el tiempo.
+
+La pregunta de factibilidad no es greedy: es un problema de distribuir cantidades entre dos
+conjuntos con capacidades. Eso es exactamente un flujo maximo bipartito.
+
+\textbf{Tecnica:}
+
+Binary Search + Max Flow (Dinic).
+
+Para un tiempo limite $X$ construimos:
+
+\begin{itemize}
+    \item fuente $\rightarrow$ refineria $j$, capacidad $E_j$;
+    \item refineria $j \rightarrow$ puesto $i$ si $T_{ij} \le X$, capacidad infinita;
+    \item puesto $i \rightarrow$ sumidero, capacidad $D_i$.
+\end{itemize}
+
+Sea
+
+\[
+D = \sum_i D_i.
+\]
+
+El tiempo $X$ es factible si y solo si el flujo maximo vale exactamente $D$.
+
+Como la respuesta solo puede cambiar cuando habilitamos alguna ruta, basta buscar entre los
+tiempos que aparecen en la entrada.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide minimizar el maximo costo/tiempo permitido.
+    \item Si un limite funciona, cualquier limite mayor tambien funciona.
+    \item Hay oferta en un conjunto y demanda en otro.
+    \item Una unidad de recurso puede repartirse entre distintos destinos.
+    \item Las restricciones de compatibilidad forman un grafo bipartito.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Se hacen $O(\log C)$ verificaciones de flujo. Cada red tiene
+$O(P+R)$ vertices y $O(C+P+R)$ aristas.
+
+\textbf{Patron reutilizable:}
+
+\texttt{Binary Search on Answer + Flow} aparece cuando queremos el menor umbral que hace
+posible una asignacion con capacidades.

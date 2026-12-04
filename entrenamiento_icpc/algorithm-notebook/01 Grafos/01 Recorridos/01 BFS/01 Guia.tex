@@ -1,0 +1,98 @@
+\textbf{Que resuelve}
+
+BFS encuentra distancias minimas por \textbf{cantidad de aristas} en un grafo no ponderado, o equivalentemente cuando todas las aristas tienen el mismo costo.
+
+Tambien sirve para:
+\begin{itemize}
+\item conectividad;
+\item componentes conexas;
+\item niveles desde una fuente;
+\item reconstruccion de un camino minimo;
+\item BFS multi-source.
+\end{itemize}
+
+\textbf{Alarmas para reconocerlo}
+
+\begin{itemize}
+\item ``minimo numero de pasos/movimientos/aristas'';
+\item todas las transiciones cuestan lo mismo;
+\item grilla con movimientos ortogonales;
+\item queremos expandir por capas: distancia 0, luego 1, luego 2, etc.
+\end{itemize}
+
+\textbf{Limites tipicos}
+
+Con lista de adyacencia:
+\[
+O(N+M).
+\]
+
+Con $N,M\le 2\cdot10^5$ normalmente es una opcion natural.
+
+En una grilla $H\times W$:
+\[
+O(HW).
+\]
+
+\textbf{Idea}
+
+La cola garantiza que procesamos primero los vertices de menor distancia.
+
+Si visitamos $v$ por primera vez desde $u$:
+\[
+dist[v] = dist[u] + 1.
+\]
+
+Como BFS procesa por capas, esa primera visita ya es optima.
+
+\textbf{Versiones importantes}
+
+\begin{itemize}
+\item \textbf{BFS normal}: una fuente.
+\item \textbf{BFS multi-source}: insertar todas las fuentes inicialmente con distancia 0.
+\item \textbf{Reconstruccion}: guardar \texttt{parent[v]} cuando descubrimos $v$.
+\item \textbf{BFS sobre estados}: el vertice puede ser $(posicion, mascara)$, $(x,y,llaves)$, etc.
+\end{itemize}
+
+\textbf{Multi-source BFS}
+
+Si queremos la distancia al elemento especial mas cercano, no ejecutar un BFS por cada fuente.
+
+Insertamos todas las fuentes al inicio:
+\begin{verbatim}
+for (s : fuentes) {
+    dist[s] = 0;
+    q.push(s);
+}
+\end{verbatim}
+
+Luego un unico BFS propaga la distancia al origen mas cercano.
+
+\textbf{Cuando NO usarlo}
+
+\begin{itemize}
+\item Pesos distintos positivos $\Rightarrow$ Dijkstra.
+\item Pesos solo 0/1 $\Rightarrow$ 0-1 BFS.
+\item Solo queremos recorrer sin importar distancia: DFS tambien puede servir.
+\end{itemize}
+
+\textbf{Errores comunes}
+
+\begin{itemize}
+\item Marcar visitado al sacar de la cola en vez de al insertar: puede duplicar mucho trabajo.
+\item Confundir cantidad de vertices con cantidad de aristas en la distancia.
+\item En grillas, olvidar limites o celdas bloqueadas.
+\end{itemize}
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item \textbf{2014 G -- Letras}: fija una mascara global pequena y luego ejecuta BFS sobre la grilla permitida.
+\item \textbf{2024 B -- Bacon Number}: comprime actores/peliculas y usa BFS en el grafo reducido para reconstruir conexiones.
+\end{itemize}
+
+\textbf{Ejercicio minimo de reconocimiento}
+
+Hay una grilla con paredes. Moverse arriba, abajo, izquierda o derecha cuesta 1. Encontrar el minimo numero de movimientos de S a T.
+
+Pista: cada celda libre es un vertice y cada movimiento es una arista de costo 1. Usar BFS.

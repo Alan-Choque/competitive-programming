@@ -1,0 +1,42 @@
+\textbf{Que resuelve}
+
+Prim tambien construye un Minimum Spanning Tree.
+
+En vez de ordenar todas las aristas globalmente, mantiene un conjunto de vertices ya incluidos y siempre toma la arista mas barata que sale hacia un vertice nuevo.
+
+\textbf{Complejidad}
+
+Con lista de adyacencia + heap:
+\[
+O(M\log N).
+\]
+
+\textbf{Idea}
+
+\begin{itemize}
+\item empezar desde cualquier vertice;
+\item insertar sus aristas;
+\item sacar la arista mas barata que llega a un vertice no usado;
+\item incluir ese vertice y agregar sus nuevas aristas.
+\end{itemize}
+
+\textbf{Kruskal vs Prim}
+
+\begin{itemize}
+\item Kruskal: pensa en aristas globalmente, usa DSU.
+\item Prim: pensa en crecer una sola componente, usa heap.
+\end{itemize}
+
+Ambos producen un MST.
+
+\textbf{Cuando Prim es comodo}
+
+\begin{itemize}
+\item grafo ya representado con listas de adyacencia;
+\item queremos una plantilla parecida a Dijkstra;
+\item el grafo es denso y podemos usar incluso una version $O(N^2)$.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No hay un problema conservado que sea un Prim clasico puro. Mantener esta ficha porque MST es una tecnica base de ICPC.

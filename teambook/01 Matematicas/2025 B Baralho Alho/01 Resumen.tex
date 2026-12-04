@@ -1,0 +1,65 @@
+\textbf{Rating estimado:} 2700
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ posiciones. La configuracion inicial es $A$ y se desea obtener $B$. Una permutacion $P$ indica que, en una aplicacion del shuffle, la carta que estaba en $i$ pasa a $P_i$.
+
+Se puede aplicar exactamente el mismo shuffle cualquier cantidad de veces. Hallar el menor $k\ge 0$ que transforma $A$ en $B$, o indicar que es imposible. Si el menor $k>10^9$, imprimir \texttt{DEMAIS}.
+
+\textbf{Entrada:}
+
+$N\le 10^6$, los arreglos $A,B$ y una permutacion $P$.
+
+\textbf{Salida:}
+
+El minimo numero de aplicaciones, \texttt{IMPOSSIVEL}, o \texttt{DEMAIS}.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+6
+8 6 5 5 1 3
+5 1 8 5 3 6
+2 3 6 5 1 4
+
+Respuesta: 2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Una permutacion repetida se separa en ciclos independientes. Cada ciclo impone una congruencia sobre el numero global de aplicaciones.
+
+\textbf{Tecnica:}
+
+Descomponer $P$ en ciclos. Para un ciclo de longitud $m$, escribir las secuencias de valores de $A$ y $B$ siguiendo el orden del ciclo.
+
+Despues de $k$ aplicaciones, el ciclo solo sufre una rotacion. Buscamos todas las rotaciones $k$ tales que
+\[
+A[t]=B[(t+k)\bmod m].
+\]
+Se encuentran en $O(m)$ con KMP (o Z) buscando $A$ dentro de $B+B$.
+
+Si no existe ninguna rotacion valida, la respuesta es imposible. Si existen, forman una clase
+\[
+k\equiv c \pmod p,
+\]
+donde $c$ es una rotacion valida y $p$ es el periodo minimo de las rotaciones validas.
+
+Cada ciclo produce una congruencia. Finalmente se combinan todas mediante CRT generalizado, porque los modulos no tienen por que ser coprimos.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item La misma permutacion se aplica repetidamente.
+    \item Los valores pueden repetirse, por lo que un ciclo puede tener periodo menor que su longitud.
+    \item Cada ciclo da una condicion periodica independiente.
+    \item Varias periodicidades deben cumplirse simultaneamente: pensar en congruencias y CRT.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N\log N)$ en el peor caso por el manejo de periodos/CRT, con busqueda lineal total sobre los ciclos.
+
+\textbf{Problemas hermanos:}
+
+2014 B -- Baralho Embaralhado: ciclos y periodo de una permutacion. Este problema agrega valores repetidos, matching ciclico y CRT.

@@ -1,0 +1,93 @@
+\textbf{Que resuelve}
+
+SOS DP (Sum Over Subsets DP) permite, para cada mascara, combinar informacion de \textbf{todos sus submasks}.
+
+Ejemplo:
+\[
+F[mask]
+=
+\sum_{sub\subseteq mask} A[sub].
+\]
+
+Enumerar todos los submasks para cada mask cuesta:
+\[
+O(3^N).
+\]
+
+SOS DP reduce esto a:
+\[
+O(N2^N).
+\]
+
+\textbf{Transformacion}
+
+Inicialmente:
+\[
+F[mask]=A[mask].
+\]
+
+Para cada bit $i$:
+\[
+\text{si }mask\text{ contiene }i:
+\quad
+F[mask] += F[mask\setminus\{i\}].
+\]
+
+Al final:
+\[
+F[mask]=\sum_{sub\subseteq mask}A[sub].
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item para cada mascara necesitamos todos sus submasks;
+\item ``compatible si conjunto $\subseteq$ mask'';
+\item contar objetos cuya mascara esta contenida en otra;
+\item consultas masivas sobre subsets/supersets.
+\end{itemize}
+
+\textbf{Version sobre supermasks}
+
+Tambien podemos calcular:
+\[
+F[mask]
+=
+\sum_{sup\supseteq mask}A[sup].
+\]
+
+Solo cambia la direccion de la transicion.
+
+\textbf{Mobius inversion}
+
+La transformacion SOS puede invertirse cambiando suma por resta:
+\[
+F[mask] -= F[mask\setminus\{i\}].
+\]
+
+Sirve para pasar de:
+\begin{quote}
+cantidad para subconjuntos contenidos
+\end{quote}
+a:
+\begin{quote}
+cantidad exacta por mascara.
+\end{quote}
+
+\textbf{Referencia Maratona}
+
+\textbf{2025 H -- Habilidades especiales}.
+
+El problema utiliza transformaciones sobre mascaras y una inversion tipo Mobius para pasar entre condiciones de OR contenido y OR exacto.
+
+\textbf{Otra referencia}
+
+\textbf{2025 D -- Dominos} combina propiedades Eulerianas con procesamiento por mascaras/SOS.
+
+\textbf{Regla mental}
+
+Si aparece:
+\[
+\text{para cada mask, todos los submasks}
+\]
+y $N\le 20$--$22$, pensar SOS DP antes de aceptar un $O(3^N)$.

@@ -1,0 +1,205 @@
+\textbf{Rating estimado:} 1200
+
+\textbf{Enunciado resumido:}
+
+Tenemos:
+
+\begin{itemize}
+    \item un diccionario de $N\le10^3$ palabras;
+    \item cada palabra $d$ del diccionario tiene un vector
+    \[
+    v(d)=(x_d,y_d);
+    \]
+    \item una base de conocimiento de $M\le10^3$ palabras;
+    \item $Q\le10$ consultas;
+    \item una ventana de contexto inicial $K\le5$.
+\end{itemize}
+
+Para una consulta, tomamos sus ultimas $K$ palabras y buscamos todas sus
+apariciones consecutivas dentro de la base de conocimiento.
+
+Cada vez que aparece ese contexto, la palabra inmediatamente posterior
+se convierte en candidata.
+
+Si no hay ninguna candidata, reducimos $K$ en uno y repetimos.
+Si tampoco existe candidata para $K=1$, respondemos \texttt{*}.
+
+Para cada palabra $d$ del diccionario, su similitud es:
+
+\[
+S(d)=\sum_i v(d)\cdot v(c_i).
+\]
+
+La palabra candidata que no pertenece al diccionario se considera con
+vector:
+
+\[
+(0,0).
+\]
+
+Elegimos la palabra del diccionario con mayor similitud; en empate,
+gana la que aparece antes en el diccionario.
+
+\textbf{Entrada:}
+
+Diccionario, texto de conocimiento, $Q$, $K$ y las consultas.
+
+Las palabras tienen como maximo $12$ caracteres.
+
+\textbf{Salida:}
+
+Para cada consulta, imprimir la consulta original seguida de la palabra
+predicha o de \texttt{*}.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+6
+the -15 0
+world 7 6
+star -4 2
+wars 10 12
+peace 10 -11
+trek 13 1
+12
+the peace the war the trek the star
+star wars star peace
+4 3
+3 i love star
+3 this is the
+4 star trek is very
+3 star star star
+
+Salida:
+i love star trek
+this is the peace
+star trek is very *
+star star star wars
+\end{verbatim}
+
+\textbf{Patron escondido 1: contexto pequeno.}
+
+Aunque el problema habla de un modelo de lenguaje, los limites son
+minusculos:
+
+\[
+M\le1000,\qquad Q\le10,\qquad K\le5.
+\]
+
+No necesitamos suffix array, hashing ni automatas.
+
+Para cada valor de $K$ podemos recorrer todo el texto y comparar el
+contexto directamente.
+
+\textbf{Patron escondido 2: linealidad del producto interno.}
+
+La formula:
+
+\[
+S(d)=\sum_i d\cdot c_i
+\]
+
+puede reescribirse como:
+
+\[
+S(d)
+=
+d\cdot
+\left(\sum_i c_i\right).
+\]
+
+Por tanto, no necesitamos comparar cada palabra del diccionario contra
+cada candidata individualmente.
+
+Solo acumulamos un unico vector:
+
+\[
+C=
+\left(
+\sum_i x_{c_i},
+\sum_i y_{c_i}
+\right).
+\]
+
+Despues:
+
+\[
+S(d)=x_dC_x+y_dC_y.
+\]
+
+Una candidata fuera del diccionario aporta $(0,0)$, pero sigue contando
+como candidata: por eso, si existe una ocurrencia del contexto seguida
+por una palabra desconocida, no debemos reducir $K$.
+
+\textbf{Tecnica:}
+
+Brute force acotado + agregacion vectorial.
+
+Para cada consulta:
+
+\begin{enumerate}
+    \item probar $k=K,K-1,\ldots,1$;
+    \item tomar las ultimas $k$ palabras de la consulta;
+    \item recorrer todas las posiciones del texto donde todavia existe
+    una palabra posterior;
+    \item comparar las $k$ palabras;
+    \item por cada match, marcar que existe candidata y sumar su vector
+    si pertenece al diccionario;
+    \item en cuanto algun $k$ produce al menos una candidata, dejar de
+    disminuir el contexto;
+    \item recorrer el diccionario y maximizar:
+    \[
+    x_dC_x+y_dC_y.
+    \]
+\end{enumerate}
+
+El recorrido del diccionario ya respeta el desempate por palabra mas
+comun: solo reemplazamos la respuesta cuando encontramos un valor
+\textbf{estrictamente} mayor.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Contexto de longitud maxima muy pequena.
+    \item Texto y cantidad de consultas tambien pequenos.
+    \item No sobreoptimizar strings cuando un scan directo entra.
+    \item Una suma de productos internos con el mismo vector $d$ puede
+    factorizarse:
+    \[
+    \sum d\cdot c_i=d\cdot\sum c_i.
+    \]
+    \item El desempate coincide con el orden original del diccionario.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Para cada consulta probamos como maximo $K\le5$ contextos.
+
+La busqueda cuesta:
+
+\[
+O(K^2M)
+\]
+
+en el peor caso por consulta, porque cada posicion compara como maximo
+$K$ palabras.
+
+Elegir la prediccion cuesta:
+
+\[
+O(N).
+\]
+
+Total:
+
+\[
+O(Q(K^2M+N)),
+\]
+
+muy por debajo de los limites.
+
+\textbf{Problemas relacionados:}
+
+Context matching, n-grams pequenos, brute force acotado y linealidad del
+producto interno.

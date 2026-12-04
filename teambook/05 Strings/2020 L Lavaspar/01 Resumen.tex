@@ -1,0 +1,120 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Tenemos una matriz de letras de hasta
+
+\[
+40\times40
+\]
+
+y una coleccion de hasta $20$ palabras.
+
+Una palabra aparece si alguna permutacion de sus letras, es decir, un
+anagrama, ocupa un segmento contiguo de la matriz en:
+
+\begin{itemize}
+    \item una fila;
+    \item una columna;
+    \item una diagonal.
+\end{itemize}
+
+Una celda es \emph{especial} si pertenece a una aparicion de al menos
+\textbf{dos palabras diferentes} de la coleccion.
+
+Debemos contar las celdas especiales.
+
+Cada palabra tiene longitud como maximo $15$.
+
+\textbf{Patron escondido:}
+
+Como buscamos anagramas, el orden de las letras no importa.
+
+Una ventana de longitud $P$ representa un anagrama de una palabra si y
+solo si ambas tienen exactamente el mismo vector de frecuencias:
+
+\[
+cnt[0],cnt[1],\ldots,cnt[25].
+\]
+
+Por tanto no debemos generar las $P!$ permutaciones.
+
+\textbf{Tecnica:}
+
+Sliding Window de frecuencias sobre lineas de la matriz.
+
+Para cada palabra:
+
+\begin{enumerate}
+    \item calculamos sus $26$ frecuencias;
+    \item recorremos todas las filas con ventanas de longitud $P$;
+    \item hacemos lo mismo con columnas y las dos familias de diagonales;
+    \item cuando una ventana tiene exactamente las mismas frecuencias,
+    marcamos todas sus celdas como cubiertas por esa palabra.
+\end{enumerate}
+
+Usamos una matriz booleana temporal:
+
+\[
+covered[r][c].
+\]
+
+Esto es importante: aunque una misma celda pertenezca a varios
+anagramas de la \textbf{misma} palabra, debe sumar solo una vez para esa
+palabra.
+
+Despues de terminar una palabra:
+
+\[
+hits[r][c] += covered[r][c].
+\]
+
+Al final una celda es especial si:
+
+\[
+hits[r][c]\ge2.
+\]
+
+\textbf{Sliding Window:}
+
+Dentro de una misma linea, al mover la ventana una posicion:
+
+\begin{itemize}
+    \item quitamos una letra;
+    \item agregamos una letra.
+\end{itemize}
+
+Asi cada ventana se actualiza en $O(1)$ y podemos comprobar las $26$
+frecuencias, o mantener directamente la cantidad de frecuencias que
+coinciden.
+
+Como los limites son pequenos, una implementacion clara comparando los
+26 valores ya es suficientemente rapida.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide encontrar anagramas.
+    \item El orden no importa: comparar histogramas, no strings.
+    \item Ventanas contiguas de longitud fija $\rightarrow$ sliding window.
+    \item Una misma entidad puede aparecer muchas veces pero solo debe
+    marcarse una vez por palabra $\rightarrow$ matriz temporal booleana.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Con $W\le20$ palabras y matriz $L\times C$:
+
+\[
+O(26\cdot W\cdot L\cdot C)
+\]
+
+usando sliding windows.
+
+La marca de las celdas de cada coincidencia agrega un factor pequeno de
+como maximo $P\le15$ y sigue siendo holgadamente viable.
+
+\textbf{Problemas relacionados:}
+
+Anagram matching, frequency vectors, sliding window y word search en
+multiples direcciones.

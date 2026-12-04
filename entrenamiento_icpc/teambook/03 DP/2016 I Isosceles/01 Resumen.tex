@@ -1,0 +1,85 @@
+\textbf{Rating estimado:} 1300
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N\le50000$ columnas con alturas $A_i$.
+
+Solo podemos quitar cubos.
+
+Queremos dejar un triangulo isosceles completo, cuyas alturas sean
+
+\[
+1,2,\ldots,H-1,H,H-1,\ldots,2,1.
+\]
+
+Encontrar la maxima altura $H$ posible.
+
+\textbf{Entrada:}
+
+$N$ y las alturas de las columnas.
+
+\textbf{Salida:}
+
+Altura maxima del triangulo.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+16
+5 6 5 8 9 10 5 8 9 5 7 9 9 9 6 3
+
+Salida:
+6
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Si el pico esta en $i$, necesitamos poder bajar de altura en altura
+hasta $1$ tanto hacia la izquierda como hacia la derecha.
+
+Podemos calcular ambas restricciones independientemente.
+
+\textbf{Tecnica:}
+
+DP lineal en dos direcciones.
+
+Sea $L[i]$ la maxima altura que puede tener un pico en $i$ considerando
+solo el lado izquierdo.
+
+\[
+L[i]=\min(A_i,L[i-1]+1).
+\]
+
+Analogamente, de derecha a izquierda:
+
+\[
+R[i]=\min(A_i,R[i+1]+1).
+\]
+
+Si el centro esta en $i$, la altura maxima compatible con ambos lados
+es
+
+\[
+\min(L[i],R[i]).
+\]
+
+La respuesta es el maximo de ese valor.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se busca una montana/triangulo limitado por pendientes de $1$.
+    \item Cada posicion depende solamente de la posicion anterior.
+    \item Hay una restriccion desde la izquierda y otra simetrica desde la derecha.
+    \item Combinar dos pasadas suele dar la respuesta por centro.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo y $O(N)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+DP de prefijo/sufijo, montanas y propagacion de limites locales.
+

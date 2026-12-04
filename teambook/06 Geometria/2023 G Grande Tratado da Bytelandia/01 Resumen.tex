@@ -1,0 +1,127 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^5$ capitales, todas en puntos distintos del plano.
+
+Cada punto del mundo pertenece al reino cuya capital es la mas cercana.
+Los puntos empatados forman fronteras.
+
+Debemos imprimir todos los reinos cuyo territorio es \textbf{infinito}.
+
+\textbf{Entrada:}
+
+$N$ puntos $(x_i,y_i)$, con:
+
+\[
+0\le x_i,y_i\le10^4.
+\]
+
+\textbf{Salida:}
+
+Los identificadores de las capitales con territorio infinito, en orden
+creciente.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+6
+2 1
+3 3
+1 4
+4 5
+6 3
+4 3
+
+Salida:
+1 3 4 5
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+El tratado descrito por el enunciado es exactamente un
+\textbf{diagrama de Voronoi}.
+
+Una celda de Voronoi es ilimitada si y solo si su punto generador esta
+sobre la \textbf{frontera del Convex Hull} del conjunto de capitales.
+
+Importante: no basta con los vertices estrictos del casco.
+
+Si varias capitales son colineales sobre un lado del Convex Hull, todas
+ellas tienen territorio infinito.
+
+El primer ejemplo lo muestra: una capital puede estar en medio de un
+lado del casco y aun asi debe imprimirse.
+
+\textbf{Tecnica:}
+
+Convex Hull incluyendo puntos colineales de la frontera.
+
+Ordenamos los puntos lexicograficamente.
+
+Para construir la parte inferior mantenemos una pila y eliminamos el
+ultimo punto solo cuando aparece un giro estrictamente horario:
+
+\[
+cross(a,b,c)<0.
+\]
+
+No eliminamos cuando:
+
+\[
+cross(a,b,c)=0,
+\]
+
+porque queremos conservar todos los puntos colineales que estan sobre
+la frontera.
+
+Construimos analogamente la parte superior recorriendo en orden
+inverso.
+
+Marcamos todos los identificadores que aparecen en cualquiera de las
+dos cadenas y finalmente los imprimimos ordenados por identificador.
+
+\textbf{Caso totalmente colineal:}
+
+Todos los puntos quedan sobre la frontera del Convex Hull.
+
+El mismo algoritmo los conserva, por lo que todos los reinos obtienen
+territorio infinito.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item ``Cada punto pertenece al centro mas cercano'' $\rightarrow$
+    Voronoi.
+    \item Se pregunta cuales celdas de Voronoi son ilimitadas.
+    \item Celdas Voronoi ilimitadas $\leftrightarrow$ puntos sobre la
+    frontera del Convex Hull.
+    \item Si se deben conservar puntos colineales de la frontera, no
+    usar el hull que elimina todos los colineales.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Ordenamiento:
+
+\[
+O(N\log N).
+\]
+
+Construccion del hull:
+
+\[
+O(N).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Voronoi duality, Convex Hull y deteccion de puntos sobre la frontera de
+un casco convexo.

@@ -1,0 +1,75 @@
+\textbf{Rating estimado: 2100}
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ mesas y un robot camarero que comienza en la mesa 1. Para cada comando se da un valor $X$. Debido a un defecto, con probabilidad $1/2$ el robot interpreta el comando como ``ir a la mesa $X$'' y con probabilidad $1/2$ lo interpreta como ``pedir $X$ pollos para la mesa actual''.
+
+Se reciben $Q$ comandos y hay que calcular, para cada mesa, el valor esperado del numero total de pollos pedidos. La respuesta se imprime modulo $10^9+7$.
+
+\textbf{Entrada:}
+
+$N,Q \le 10^5$ y una secuencia $X_1,\ldots,X_Q$ con $1 \le X_i \le N$.
+
+\textbf{Salida:}
+
+Para cada mesa, el valor esperado del numero de pollos pedidos, representado modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 3
+1 2 1
+
+Salida:
+750000007
+250000002
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Sea $p_i$ la probabilidad de que el robot este en la mesa $i$ antes de procesar un comando $X$.
+
+La contribucion esperada del comando a la mesa $i$ es
+\[
+\frac{X}{2}p_i.
+\]
+
+Despues del comando, la distribucion cambia a
+\[
+p'_i=\frac{p_i}{2}+\frac{[i=X]}{2}.
+\]
+
+La operacion parece requerir actualizar las $N$ probabilidades en cada comando, pero casi toda la transformacion es uniforme: todas las probabilidades antiguas se multiplican por $1/2$ y solo la mesa $X$ recibe una correccion puntual.
+
+\textbf{Tecnica:}
+
+Linealidad de la esperanza + factor global lazy.
+
+Representamos
+\[
+p_i=\text{scale}\cdot w_i.
+\]
+
+Inicialmente \texttt{scale=1} y \texttt{w[1]=1}. En cada comando, la parte antigua de toda la distribucion se divide entre 2, lo que se representa con una sola actualizacion global de \texttt{scale}.
+
+Para acumular pedidos, mantenemos otro valor global con la suma de los coeficientes
+\[
+\frac{X}{2}\cdot\text{scale}.
+\]
+Cada mesa recuerda el ultimo valor global que ya materializo. Antes de modificar $w_X$, aplicamos su contribucion pendiente; despues hacemos la correccion puntual correspondiente al salto a la mesa $X$.
+
+Asi, cada comando modifica solo $O(1)$ variables.
+
+\textbf{Senales para reconocerlo:}
+\begin{itemize}
+    \item Hay una distribucion de probabilidad grande que cambia en cada evento.
+    \item Casi todas las posiciones reciben exactamente la misma multiplicacion.
+    \item Solo una posicion recibe una correccion adicional.
+    \item Se piden valores esperados: usar linealidad antes de enumerar escenarios.
+    \item Una actualizacion global uniforme puede guardarse como un factor lazy.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N+Q)$ tiempo y $O(N)$ memoria.

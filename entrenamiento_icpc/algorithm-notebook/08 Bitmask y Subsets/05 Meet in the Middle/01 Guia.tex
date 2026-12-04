@@ -1,0 +1,84 @@
+\textbf{Que resuelve}
+
+Cuando:
+\[
+N\approx 35\text{--}45,
+\]
+enumerar:
+\[
+2^N
+\]
+es demasiado grande.
+
+Meet in the Middle divide los elementos en dos grupos.
+
+Si cada mitad tiene:
+\[
+N/2,
+\]
+enumeramos:
+\[
+2^{N/2}
+\]
+subconjuntos por lado.
+
+\textbf{Complejidad tipica}
+
+\[
+O(2^{N/2}\cdot poly(N)).
+\]
+
+Para $N=40$:
+\[
+2^{20}\approx10^6,
+\]
+totalmente manejable.
+
+\textbf{Subset Sum clasico}
+
+Queremos saber si existe subconjunto con suma $X$.
+
+\begin{enumerate}
+\item enumerar todas las sumas de la mitad izquierda;
+\item enumerar todas las sumas de la mitad derecha;
+\item ordenar una lista;
+\item para cada suma izquierda $a$, buscar:
+\[
+X-a
+\]
+en la derecha.
+\end{enumerate}
+
+\textbf{Version max suma $\le X$}
+
+Para cada suma izquierda:
+buscar con \texttt{upper\_bound} la mayor suma derecha:
+\[
+\le X-left.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $N$ alrededor de 40;
+\item subconjuntos;
+\item cada valor puede ser enorme;
+\item DP por suma no sirve porque la suma total es gigantesca.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal cuyo nucleo sea MITM puro. Se incluye porque es una de las respuestas mas importantes a la pista:
+\[
+N\approx40.
+\]
+
+\textbf{Regla mental}
+
+\[
+N\le20 \Rightarrow 2^N.
+\]
+
+\[
+N\approx40 \Rightarrow 2^{N/2}.
+\]

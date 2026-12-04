@@ -1,0 +1,57 @@
+\textbf{Que resuelve}
+
+Aho--Corasick busca \textbf{muchos patrones} simultaneamente dentro de un texto.
+
+Si ejecutamos KMP por cada patron, puede ser demasiado lento.
+
+Aho construye un automata basado en Trie.
+
+\textbf{Componentes}
+
+\begin{itemize}
+\item Trie de todos los patrones.
+\item \textbf{failure link}: a que estado saltar cuando falla la siguiente letra.
+\item informacion de patrones que terminan en el estado o en sus failure ancestors.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Construccion:
+aproximadamente
+\[
+O(\text{suma de longitudes de patrones}\cdot alfabeto)
+\]
+en la plantilla con transiciones completas.
+
+Procesar texto:
+\[
+O(|texto|+\text{ocurrencias})
+\]
+si reportamos ocurrencias.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchos patrones;
+\item un solo texto grande;
+\item contar ocurrencias de cada patron;
+\item detectar si aparece cualquiera de miles de palabras.
+\end{itemize}
+
+\textbf{Idea del failure link}
+
+Si estamos en un prefijo $P$ y la siguiente letra no existe, no volvemos necesariamente a raiz.
+
+Saltamos al sufijo mas largo de $P$ que tambien sea prefijo de algun patron.
+
+Es KMP generalizado a un Trie.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema de Maratona cuyo nucleo sea Aho-Corasick. Por eso usamos un ejemplo artificial.
+
+\textbf{Ejercicio minimo}
+
+Dadas $10^5$ palabras con longitud total $2\cdot10^5$ y un texto de longitud $2\cdot10^5$, contar cuantas veces aparece cada palabra.
+
+Pista: Aho-Corasick.

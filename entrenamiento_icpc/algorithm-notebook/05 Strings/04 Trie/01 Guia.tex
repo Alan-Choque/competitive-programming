@@ -1,0 +1,54 @@
+\textbf{Que resuelve}
+
+Trie almacena un conjunto de strings compartiendo prefijos.
+
+Cada nodo representa un prefijo.
+
+\textbf{Operaciones}
+
+\begin{itemize}
+\item insertar palabra;
+\item comprobar si una palabra existe;
+\item comprobar si existe algun string con cierto prefijo;
+\item contar palabras que pasan por un prefijo.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Para una palabra de longitud $L$:
+\[
+O(L).
+\]
+
+La memoria es proporcional a la suma de longitudes insertadas.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item diccionario;
+\item muchas consultas por prefijo;
+\item palabras comparten prefijos;
+\item construir automata de muchos patrones.
+\end{itemize}
+
+\textbf{Representacion}
+
+Si el alfabeto es pequeno:
+\[
+next[node][character].
+\]
+
+Si el alfabeto es grande:
+usar mapas, aunque aumenta constante.
+
+\textbf{Relacion con Aho--Corasick}
+
+Aho-Corasick comienza con un Trie y agrega enlaces de fallo para buscar muchos patrones simultaneamente en un texto.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal de Trie puro. Se incluye porque es la base conceptual de Aho-Corasick y aparece frecuentemente en problemas de prefijos.
+
+\textbf{Ejercicio minimo}
+
+Insertar $N$ palabras y responder si alguna palabra comienza con un prefijo dado.

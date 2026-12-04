@@ -1,0 +1,252 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+El autobus visita $N\le10^5$ estaciones en orden y luego vuelve a la
+primera.
+
+Entre estaciones consecutivas viaja en linea recta a velocidad:
+
+\[
+1\text{ metro por segundo}.
+\]
+
+El autobus es circular y cada asiento queda fijo respecto del
+``frente'' del vehiculo.
+
+El frente siempre apunta en la direccion de movimiento.
+
+La luz solar llega siempre desde el este.
+
+Si la ventana del asiento apunta en una direccion $D$, la tasa de luz
+recibida es:
+
+\[
+\max(0,\cos\theta),
+\]
+
+donde $\theta$ es el angulo entre $D$ y el eje $+X$.
+
+Debemos escoger un unico asiento que minimice la cantidad total de luz
+recibida durante toda la ruta.
+
+\textbf{Entrada:}
+
+Las $N$ estaciones $(x_i,y_i)$ en orden.
+
+\textbf{Salida:}
+
+La luz minima con exactamente dos decimales.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+2 5
+17 5
+11 11
+
+Salida:
+6.00
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Sea $x$ el angulo fijo del asiento respecto del frente del autobus.
+
+Consideremos un tramo con desplazamiento:
+
+\[
+(\Delta x,\Delta y)
+\]
+
+y longitud:
+
+\[
+L=
+\sqrt{\Delta x^2+\Delta y^2}.
+\]
+
+Si el tramo tiene direccion $\alpha$, su contribucion es:
+
+\[
+L\max(0,\cos(x+\alpha)).
+\]
+
+Usando:
+
+\[
+L\cos\alpha=\Delta x,
+\qquad
+L\sin\alpha=\Delta y,
+\]
+
+la parte no truncada queda:
+
+\[
+L\cos(x+\alpha)
+=
+\Delta x\cos x-\Delta y\sin x.
+\]
+
+Cada tramo aporta por tanto una funcion:
+
+\[
+\max(
+0,
+A_i\cos x+B_i\sin x
+),
+\]
+
+con:
+
+\[
+A_i=\Delta x,
+\qquad
+B_i=-\Delta y.
+\]
+
+\textbf{Intervalos de actividad:}
+
+Una funcion:
+
+\[
+A\cos x+B\sin x
+\]
+
+es positiva exactamente durante un semicirculo de angulos.
+
+Sus dos extremos son los angulos donde:
+
+\[
+A\cos x+B\sin x=0.
+\]
+
+Por tanto cada tramo genera:
+
+\begin{itemize}
+    \item un evento donde comienza a recibir sol;
+    \item un evento donde deja de recibir sol.
+\end{itemize}
+
+\textbf{Tecnica:}
+
+Line Sweep angular sobre el circulo.
+
+Ordenamos los $2N$ eventos.
+
+Entre dos eventos consecutivos, el conjunto de tramos que aportan luz
+es constante.
+
+En ese intervalo la luz total es:
+
+\[
+F(x)
+=
+A\cos x+B\sin x,
+\]
+
+donde:
+
+\[
+A=\sum A_i,
+\qquad
+B=\sum B_i
+\]
+
+sobre los tramos activos.
+
+Esto es una unica senoide.
+
+Como dentro del intervalo todos los terminos activos son positivos:
+
+\[
+F(x)>0.
+\]
+
+Una senoide positiva no puede tener un minimo local en el interior del
+intervalo: un punto critico interior positivo corresponde al maximo.
+
+Por tanto el minimo de cada intervalo aparece en uno de sus extremos.
+
+Solo necesitamos evaluar la funcion total en todos los angulos de
+evento.
+
+\textbf{Barrido:}
+
+Para un tramo definimos:
+
+\[
+\phi=\operatorname{atan2}(B,A).
+\]
+
+Esta activo en:
+
+\[
+\left(
+\phi-\frac{\pi}{2},
+\phi+\frac{\pi}{2}
+\right)
+\pmod{2\pi}.
+\]
+
+Creamos eventos:
+
+\begin{itemize}
+    \item \texttt{+} en el inicio;
+    \item \texttt{-} en el final.
+\end{itemize}
+
+Mantenemos las sumas actuales:
+
+\[
+sumA,\qquad sumB.
+\]
+
+En un evento de angulo $\theta$ evaluamos:
+
+\[
+sumA\cos\theta+sumB\sin\theta.
+\]
+
+Despues aplicamos todos los cambios asociados a ese mismo angulo.
+
+La funcion total es continua porque el tramo que entra o sale vale
+exactamente $0$ en su frontera.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una orientacion global $x$ debe optimizarse.
+    \item Cada segmento aporta un coseno truncado por cero.
+    \item La suma de cosenos de igual frecuencia vuelve a ser una sola
+    senoide.
+    \item Cada termino solo esta activo durante un intervalo angular.
+    \item Cambia el conjunto activo en pocos eventos $\rightarrow$ sweep
+    line sobre angulos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Generamos $2N$ eventos y los ordenamos:
+
+\[
+O(N\log N).
+\]
+
+El barrido es:
+
+\[
+O(N).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Angular sweep, suma de sinusoides y optimizacion piecewise-trigonometric.

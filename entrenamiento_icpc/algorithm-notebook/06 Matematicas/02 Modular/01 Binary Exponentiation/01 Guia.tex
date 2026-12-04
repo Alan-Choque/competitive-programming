@@ -1,0 +1,66 @@
+\textbf{Que resuelve}
+
+Calcula:
+\[
+a^e \pmod m
+\]
+en tiempo logaritmico.
+
+\textbf{Idea}
+
+Escribir $e$ en binario.
+
+Mientras $e>0$:
+\begin{itemize}
+\item si el bit actual es 1, multiplicar respuesta por $a$;
+\item elevar $a$ al cuadrado;
+\item dividir $e$ entre 2.
+\end{itemize}
+
+\textbf{Complejidad}
+
+\[
+O(\log e).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item exponente hasta $10^{18}$;
+\item potencias modulo primo;
+\item inverso modular via Fermat;
+\item Matrix Exponentiation usa exactamente la misma idea, pero con matrices.
+\end{itemize}
+
+\textbf{Overflow modular}
+
+Si:
+\[
+m\le10^9+7,
+\]
+producto de dos residuos cabe en \texttt{long long}.
+
+Para modulo de 64 bits, puede requerirse:
+\[
+\texttt{\_\_int128}.
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2014 I -- RSA}:
+despues de obtener el exponente secreto $D$, calcula:
+\[
+C^D\bmod N
+\]
+con binary exponentiation.
+
+\textbf{Referencia cruzada}
+
+Matrix Exponentiation esta en:
+\begin{verbatim}
+02 DP/
+  06 DP Avanzada/
+    04 Matrix Exponentiation/
+\end{verbatim}
+
+No duplicamos esa plantilla.

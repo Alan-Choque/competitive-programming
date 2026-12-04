@@ -1,0 +1,56 @@
+\textbf{Condiciones en grafo dirigido}
+
+Tambien necesitamos que todas las aristas relevantes pertenezcan a una sola componente del grafo subyacente (ignorando direcciones), o una condicion equivalente de alcanzabilidad apropiada.
+
+\textbf{Circuito Euleriano dirigido}
+
+Para todo vertice:
+\[
+indeg(v)=outdeg(v).
+\]
+
+\textbf{Camino Euleriano abierto dirigido}
+
+Debe existir:
+\begin{itemize}
+\item un vertice inicio $s$ con
+\[
+outdeg(s)=indeg(s)+1;
+\]
+\item un vertice fin $t$ con
+\[
+indeg(t)=outdeg(t)+1;
+\]
+\item todos los demas con
+\[
+indeg(v)=outdeg(v).
+\]
+\end{itemize}
+
+\textbf{Algoritmo}
+
+Hierholzer funciona igual, pero cada arista aparece solo en la lista del origen.
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item transiciones dirigidas que deben usarse todas;
+\item reconstruir una secuencia usando cada palabra/arista una vez;
+\item pares ordenados $(u,v)$ que deben encadenarse.
+\end{itemize}
+
+\textbf{Ejemplo clasico}
+
+Reconstruir una cadena de palabras donde el ultimo caracter de una palabra es el primero de la siguiente, usando cada palabra exactamente una vez.
+
+Cada caracter es vertice y cada palabra es una arista dirigida.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal de Euler dirigido puro. Se mantiene la plantilla porque es una tecnica base y la diferencia con Euler no dirigido es pequena pero importante.

@@ -1,0 +1,92 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+Se da una cadena de como maximo $50$ letras minusculas.
+
+Las consonantes no importan.
+
+Debemos conservar solamente las vocales:
+
+\[
+a,e,i,o,u.
+\]
+
+La risa es considerada divertida si la secuencia de vocales obtenida
+se lee igual de izquierda a derecha y de derecha a izquierda.
+
+\textbf{Entrada:}
+
+Una cadena con al menos una vocal.
+
+\textbf{Salida:}
+
+\texttt{S} si la secuencia de vocales es palindroma y \texttt{N} en
+caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+huaauhahhuahau
+
+Salida:
+S
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La historia contiene caracteres irrelevantes.
+
+Primero debemos proyectar la entrada a la informacion que realmente
+afecta la respuesta.
+
+En este caso:
+
+\[
+s
+\longrightarrow
+\text{solo las vocales}.
+\]
+
+Despues el problema es simplemente comprobar si esa nueva cadena es un
+palindromo.
+
+\textbf{Tecnica:}
+
+Filtrado + Two Pointers.
+
+Podemos construir una cadena auxiliar con las vocales y comparar:
+
+\[
+v[l]=v[r].
+\]
+
+Otra opcion es usar dos punteros directamente sobre la cadena original,
+saltando consonantes.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item El enunciado dice explicitamente que cierta informacion no afecta la respuesta.
+    \item Se pide comparar una secuencia en orden normal e inverso.
+    \item Antes de aplicar un algoritmo, eliminar caracteres irrelevantes.
+    \item Palindromo simple $\rightarrow$ Two Pointers.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(|S|)
+\]
+
+tiempo y $O(|S|)$ memoria si construimos la cadena de vocales.
+
+\textbf{Nota para el teambook:}
+
+Es un problema muy facil, pero lo conservamos como plantilla minima del
+patron:
+
+\[
+\text{filtrar informacion}+\text{palindromo}.
+\]

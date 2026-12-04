@@ -1,0 +1,89 @@
+\textbf{Que resuelve}
+
+Tenemos $N$ objetos.
+
+Objeto $i$:
+\begin{itemize}
+\item peso/costo $w_i$;
+\item valor $v_i$.
+\end{itemize}
+
+Cada objeto se usa como maximo una vez.
+
+Capacidad total:
+\[
+W.
+\]
+
+Maximizar valor.
+
+\textbf{Estado}
+
+\[
+dp[c] = \text{maximo valor usando capacidad total a lo sumo }c.
+\]
+
+\textbf{Transicion}
+
+Para cada objeto:
+\[
+dp[c] = \max(dp[c],dp[c-w_i]+v_i).
+\]
+
+\textbf{Orden CRITICO}
+
+Para 0/1 Knapsack:
+\[
+c=W,W-1,\ldots,w_i.
+\]
+
+Recorrer hacia abajo evita usar el mismo objeto varias veces en la misma iteracion.
+
+\textbf{Complejidad}
+
+\[
+O(NW)
+\]
+tiempo,
+\[
+O(W)
+\]
+memoria.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item elegir subconjunto;
+\item cada objeto una vez;
+\item capacidad/suma maxima;
+\item maximizar beneficio.
+\end{itemize}
+
+\textbf{Si W es enorme}
+
+Si $W$ llega a $10^9$, esta DP no sirve.
+
+Preguntar:
+\begin{itemize}
+\item ¿los valores totales son pequenos? $\Rightarrow$ DP por valor;
+\item ¿N\le40? $\Rightarrow$ Meet in the Middle;
+\item ¿pesos tienen estructura especial? $\Rightarrow$ greedy/matematica;
+\item ¿solo necesitamos existencia y suma total pequena? $\Rightarrow$ bitset.
+\end{itemize}
+
+\textbf{Version existencia con bitset}
+
+Para Subset Sum:
+\[
+possible \leftarrow possible \lor (possible \ll w_i).
+\]
+
+Puede ser extremadamente rapida.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema cuyo nucleo sea un Knapsack 0/1 clasico limpio. Se incluye como tecnica fundamental.
+
+\textbf{Ejercicio minimo}
+
+Elegir algunas cajas, cada una una sola vez, sin superar peso $W$, maximizando beneficio.

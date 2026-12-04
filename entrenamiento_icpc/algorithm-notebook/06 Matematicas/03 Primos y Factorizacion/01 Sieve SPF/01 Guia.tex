@@ -1,0 +1,50 @@
+\textbf{Sieve of Eratosthenes}
+
+Encuentra todos los primos hasta $N$.
+
+Complejidad:
+\[
+O(N\log\log N).
+\]
+
+\textbf{SPF}
+
+\[
+spf[x]=\text{menor factor primo de }x.
+\]
+
+Despues del preproceso, factorizar un numero $x\le N$ cuesta:
+\[
+O(\log x)
+\]
+aproximadamente, porque vamos dividiendo por factores.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchos numeros hasta $10^6$/$10^7$;
+\item muchas consultas de factorizacion;
+\item necesitamos factores primos distintos;
+\item inclusion-exclusion por factores de cada consulta.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2024 I -- Ingredients that may Harm You}.
+
+Con $X\le10^6$, se factoriza cada consulta rapidamente con SPF para obtener sus primos distintos y enumerar subconjuntos.
+
+\textbf{Otra referencia}
+
+\textbf{2022 M -- Maraton de Rayuela [avanzado]} usa SPF para descomponer valores hasta $10^5$ repetidamente.
+
+\textbf{Regla de limites}
+
+Muchos numeros pequenos:
+SPF.
+
+Un unico numero hasta $10^{12}$:
+trial division puede bastar.
+
+Numeros de 64 bits grandes:
+Pollard Rho.

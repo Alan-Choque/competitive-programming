@@ -1,0 +1,56 @@
+\textbf{Funcion de Mobius}
+
+\[
+\mu(n)=
+\begin{cases}
+1 & n=1,\\
+0 & \text{si algun primo divide a }n\text{ al cuadrado},\\
+(-1)^k & \text{si }n\text{ es producto de }k\text{ primos distintos}.
+\end{cases}
+\]
+
+\textbf{Identidad clave}
+
+\[
+[gcd(a,b)=1]
+=
+\sum_{d\mid a,\ d\mid b}\mu(d).
+\]
+
+Esto permite transformar condiciones de coprimalidad en sumas sobre divisores.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item contar pares coprimos;
+\item gcd exacto dentro de una suma masiva;
+\item Inclusion--Exclusion sobre divisores demasiado grande para enumerar subconjuntos por consulta;
+\item inversion de sumas sobre divisores.
+\end{itemize}
+
+\textbf{Mobius Inversion}
+
+Si:
+\[
+F(n)=\sum_{d\mid n}f(d),
+\]
+entonces:
+\[
+f(n)=\sum_{d\mid n}\mu(d)F(n/d).
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 A -- Aventurando-se no Slackline [avanzado]}.
+
+El desplazamiento $(dx,dy)$ es valido cuando:
+\[
+gcd(dx,dy)=1.
+\]
+
+Para sumar sobre muchisimos pares, reemplaza el indicador de coprimalidad por una suma con $\mu(d)$.
+
+\textbf{Regla mental}
+
+Coprimalidad dentro de una suma doble grande
+$\Rightarrow$ Mobius merece revisarse.

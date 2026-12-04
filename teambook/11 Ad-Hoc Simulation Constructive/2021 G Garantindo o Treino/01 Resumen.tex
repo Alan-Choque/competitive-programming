@@ -1,0 +1,69 @@
+\textbf{Rating estimado: 1900}
+
+\textbf{Enunciado resumido:}
+
+Hay que construir una sesion formada por ejercicios de tipo \texttt{A} y \texttt{B}. El ultimo ejercicio siempre es \texttt{B}.
+
+Despues de un \texttt{B} se debe continuar con el siguiente ejercicio. Despues de un \texttt{A} se puede hacer el siguiente ejercicio o saltarlo. Se quiere que existan exactamente $N$ maneras distintas de completar la sesion, con $2 \le N \le 10^{15}$.
+
+Si existen varias respuestas, hay que imprimir la lexicograficamente menor. Si no existe ninguna, imprimir \texttt{IMPOSSIBLE}.
+
+\textbf{Entrada:}
+
+Un entero $N$, con $2 \le N \le 10^{15}$.
+
+\textbf{Salida:}
+
+Una cadena de \texttt{A} y \texttt{B} con exactamente $N$ maneras de completarse, la menor lexicograficamente, o \texttt{IMPOSSIBLE}.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4
+
+Salida:
+ABAB
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Toda cadena valida que termina en \texttt{B} puede verse como una concatenacion de bloques
+\[
+A^kB.
+\]
+
+Un bloque con $k$ letras \texttt{A} multiplica la cantidad de formas por el numero de Fibonacci $F_{k+2}$:
+\[
+AB \to 2, \qquad AAB \to 3, \qquad AAAB \to 5, \qquad AAAAB \to 8.
+\]
+
+El motivo es que dentro de una racha de \texttt{A}, en cada posicion aparece la recurrencia de Fibonacci: continuar al siguiente ejercicio o saltar uno.
+
+Cuando aparece un \texttt{B}, las dos cantidades que alimentan la siguiente racha quedan iguales, por lo que bloques consecutivos se vuelven independientes multiplicativamente. Asi, si la cadena tiene bloques con longitudes $k_1,k_2,\ldots,k_m$ de letras \texttt{A}, el numero total de formas es
+\[
+F_{k_1+2}F_{k_2+2}\cdots F_{k_m+2}.
+\]
+
+Por tanto, el problema se transforma en factorizar $N$ como producto de numeros de Fibonacci mayores que 1.
+
+\textbf{Tecnica:}
+
+Constructive + Fibonacci + DFS con memoizacion sobre divisores alcanzables de $N$.
+
+Generamos todos los Fibonacci no mayores que $N$. Para construir la cadena lexicograficamente menor, intentamos primero el factor Fibonacci asociado a la racha mas larga de \texttt{A}. Si divide al valor restante y el cociente tambien puede construirse, fijamos ese bloque y continuamos recursivamente.
+
+Probar los factores de mayor a menor maximiza la primera racha de \texttt{A}; como \texttt{A} $<$ \texttt{B}, esto produce la menor cadena lexicografica posible.
+
+\textbf{Senales para reconocerlo:}
+\begin{itemize}
+    \item Se pide construir un objeto con exactamente $N$ maneras de ejecutarse.
+    \item Las reglas locales son ``avanzar 1 o avanzar 2'', lo que sugiere Fibonacci.
+    \item Un simbolo separa la estructura en bloques independientes.
+    \item Las cantidades de formas de bloques independientes se multiplican.
+    \item $N$ es enorme, pero hay muy pocos Fibonacci relevantes.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Hay solo $O(\log N)$ numeros de Fibonacci hasta $10^{15}$. Si $D$ es la cantidad de divisores alcanzables visitados por la memoizacion, el costo es aproximadamente $O(D\log N)$ y la memoria es $O(D)$.

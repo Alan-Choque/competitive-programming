@@ -1,0 +1,73 @@
+\textbf{Que resuelve}
+
+Sparse Table responde consultas estaticas de operaciones idempotentes como:
+\begin{itemize}
+\item minimo;
+\item maximo;
+\item gcd.
+\end{itemize}
+
+No soporta updates eficientemente.
+
+\textbf{Preproceso}
+
+\[
+st[k][i]
+=
+\text{respuesta del intervalo de longitud }2^k
+\text{ comenzando en }i.
+\]
+
+Transicion:
+\[
+st[k][i]
+=
+merge(
+st[k-1][i],
+st[k-1][i+2^{k-1}]).
+\]
+
+\textbf{Query RMQ}
+
+Para intervalo $[l,r]$ de longitud $len$:
+\[
+k=\lfloor\log_2 len\rfloor.
+\]
+
+Usamos dos bloques que cubren todo el intervalo:
+\[
+\min(st[k][l],st[k][r-2^k+1]).
+\]
+
+Como min es idempotente, el solapamiento no importa.
+
+\textbf{Complejidad}
+
+Preproceso:
+\[
+O(N\log N).
+\]
+
+Consulta:
+\[
+O(1).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas consultas;
+\item arreglo nunca cambia;
+\item min/max/gcd de rangos.
+\end{itemize}
+
+\textbf{No usar para suma con esta consulta O(1)}
+
+La suma no es idempotente: los bloques solapados contarían elementos dos veces.
+
+Para suma estatica:
+Prefix Sum.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema puro de Sparse Table. Se incluye porque es la opcion estandar cuando no hay updates y queremos RMQ rapido.

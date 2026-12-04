@@ -1,0 +1,268 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+Para cada caso tenemos una caja con base:
+
+\[
+R\times C,
+\qquad
+1\le R,C\le30,
+\]
+
+y altura:
+
+\[
+H\le30.
+\]
+
+En cada celda $(i,j)$ existe una pila fija de cubos de altura
+$h_{i,j}$.
+
+Tambien tenemos la coleccion de \textbf{todos los $N$-ominos fijos},
+con:
+
+\[
+1\le N\le10.
+\]
+
+Un $N$-omino es cualquier conjunto de $N$ cuadrados conectados
+ortogonalmente.
+
+Rotaciones y reflexiones cuentan como formas diferentes: durante la
+colocacion de una pieza concreta no podemos rotarla ni reflejarla.
+
+Cada omino se coloca de manera independiente. Se deja caer verticalmente
+hasta tocar el fondo de la caja o alguna pila de cubos. Se calcula su
+puntuacion y luego se retira antes de probar el siguiente omino.
+
+La puntuacion es la distancia vertical entre el omino y el techo.
+
+Debemos sumar la mejor puntuacion posible de \textbf{cada} $N$-omino.
+
+Hay hasta:
+
+\[
+T\le200
+\]
+
+casos de prueba.
+
+\textbf{Que se pide realmente:}
+
+Para cada forma conexa fija de $N$ celdas debemos probar todas sus
+traslaciones dentro de la base de la caja.
+
+En una traslacion concreta, la pieza cae hasta quedar apoyada sobre la
+pila mas alta que exista debajo de alguna de sus celdas.
+
+Si esa altura de apoyo es $B$, la puntuacion de la colocacion es:
+
+\[
+H-B.
+\]
+
+Por tanto, para cada forma buscamos minimizar:
+
+\[
+B=
+\max_{(r,c)\in forma}
+h_{r,c}.
+\]
+
+\textbf{Patron escondido 1: enumerar las formas porque N es pequeño.}
+
+Aunque la caja puede tener hasta $30\times30$ posiciones, el tamaño de
+cada omino cumple:
+
+\[
+N\le10.
+\]
+
+Podemos generar una sola vez todos los polyominos fijos de tamaño hasta
+$10$.
+
+Para pasar de tamaño $k-1$ a tamaño $k$:
+
+\begin{itemize}
+    \item tomamos una forma existente;
+    \item agregamos una celda vecina ortogonal;
+    \item trasladamos toda la forma hasta que su fila minima y columna
+    minima sean $0$;
+    \item ordenamos sus celdas;
+    \item eliminamos duplicados.
+\end{itemize}
+
+Para $N=10$ existen $36446$ polyominos fijos, una cantidad grande pero
+precomputable.
+
+\textbf{Patron escondido 2: bitmask por filas.}
+
+Como:
+
+\[
+C\le30,
+\]
+
+cada fila puede representarse con un entero de 32 bits.
+
+Para cada nivel vertical $z$ y cada fila $r$ guardamos:
+
+\[
+occupied[z][r],
+\]
+
+donde el bit $c$ vale $1$ si la pila $(r,c)$ alcanza por encima del nivel
+$z$, es decir:
+
+\[
+h_{r,c}>z.
+\]
+
+Cada omino tambien se representa como una mascara por fila.
+
+Entonces comprobar si una colocacion choca en cierto nivel se reduce a:
+
+\[
+shapeMask\ \&\ occupiedMask.
+\]
+
+\textbf{Patron escondido 3: puntero monotono.}
+
+Para una forma mantenemos:
+
+\[
+best
+\]
+
+como la menor altura de apoyo encontrada hasta el momento.
+
+Inicialmente:
+
+\[
+best=H.
+\]
+
+Recorremos todas las traslaciones de esa forma.
+
+En una traslacion intentamos mejorar:
+
+\[
+best\rightarrow best-1.
+\]
+
+Si la pieza no choca en el nivel $best-1$, podemos bajar el valor de
+\texttt{best}.
+
+Si choca, esa traslacion no puede mejorar la mejor respuesta global que
+ya conocemos, asi que pasamos inmediatamente a la siguiente.
+
+La clave es:
+
+\[
+\boxed{\texttt{best nunca vuelve a aumentar}}
+\]
+
+durante el procesamiento de una forma.
+
+Por eso no reiniciamos la altura para cada traslacion.
+
+Tenemos un recorrido sobre las traslaciones y un segundo puntero
+\texttt{best} que solo se mueve hacia abajo: este es el patron de
+Two Pointers / puntero monotono.
+
+\textbf{Tecnica principal:}
+
+Enumeracion de polyominos + bitmask 2D + puntero monotono.
+
+Para cada forma:
+
+\begin{enumerate}
+    \item calculamos su alto y ancho;
+    \item recorremos todas las traslaciones validas;
+    \item mientras exista posibilidad de mejorar \texttt{best},
+    comprobamos con operaciones AND si puede descender otro nivel;
+    \item sumamos:
+    \[
+    H-best
+    \]
+    a la respuesta total.
+\end{enumerate}
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Un parametro combinatorio muy pequeño permite enumerar todas las
+    formas.
+    \item El ancho de la grilla es como maximo $30$, lo que sugiere
+    bitmasks por fila.
+    \item Se recorren muchos candidatos, pero una variable de frontera
+    solo puede mejorar en una direccion.
+    \item Reiniciar esa frontera para cada candidato seria demasiado caro.
+    \item ``Un indice recorre candidatos mientras otro nunca retrocede''
+    $\rightarrow$ Two Pointers / monotone pointer.
+\end{itemize}
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Tenemos muchas piezas pequeñas de Tetris y una superficie con columnas
+de diferentes alturas.
+
+Para cada pieza queremos saber cual es la posicion horizontal desde la
+que puede caer mas abajo.
+
+Las piezas tienen ancho menor a 32 y cada forma tiene muy pocas celdas.
+
+La solucion vuelve a ser:
+
+\[
+\text{bitmasks por fila + altura minima que solo disminuye}.
+\]
+
+\textbf{Trampa comun:}
+
+Para cada traslacion calcular desde cero:
+
+\[
+\max h_{r,c}
+\]
+
+recorriendo todas las celdas de la forma.
+
+Eso desperdicia el hecho de que la mejor altura global de una forma solo
+puede disminuir.
+
+Otra trampa es tratar rotaciones/reflexiones como equivalentes. En este
+problema son $N$-ominos \textbf{fijos}, por lo que orientaciones
+diferentes cuentan como piezas diferentes.
+
+\textbf{Complejidad:}
+
+Sea $P_N$ la cantidad de $N$-ominos fijos.
+
+Para cada forma recorremos sus traslaciones. Las comprobaciones de
+colision usan unas pocas operaciones de bits por fila.
+
+Ademas, el puntero de altura baja como maximo:
+
+\[
+H\le30
+\]
+
+veces por forma.
+
+Con:
+
+\[
+N\le10,\qquad R,C,H\le30,
+\]
+
+la solucion entra dentro de los limites.
+
+\textbf{Que debo aprender:}
+
+El patron importante no es solamente ``usar dos indices en un array''.
+
+Two Pointers tambien aparece cuando una segunda variable representa una
+frontera optima y podemos demostrar que esa frontera solo se mueve en una
+direccion mientras recorremos los candidatos.

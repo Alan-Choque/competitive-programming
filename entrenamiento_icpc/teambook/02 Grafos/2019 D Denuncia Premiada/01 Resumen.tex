@@ -1,0 +1,60 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+La mafia forma una jerarquia enraizada en el jefe 1. Cada miembro distinto del jefe tiene exactamente un superior directo.
+Si se descubren los crimenes de un miembro, la policia puede arrestarlo y luego interrogar sucesivamente a todos sus ancestros hasta llegar al jefe.
+El vidente puede iniciar este proceso en como maximo $K$ miembros.
+Se pide maximizar la cantidad total de mafiosos arrestados.
+
+\textbf{Entrada:}
+
+$3 \le N \le 10^5$, $1 \le K < N$, y para cada vertice $2,\ldots,N$ se da su padre.
+
+\textbf{Salida:}
+
+Maximo numero de vertices cubiertos por como maximo $K$ caminos hacia la raiz.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+8 2
+1 1 2 3 4 4 6
+
+Salida:
+7
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Elegir un mafioso equivale a seleccionar el camino desde ese nodo hasta la raiz.
+Queremos cubrir el maximo numero de vertices usando hasta $K$ caminos raiz-hoja.
+
+Podemos descomponer el arbol en cadenas: en cada vertice continuamos por el hijo cuya mejor cadena hacia abajo sea mas larga. Las cadenas de los otros hijos se separan y se convierten en candidatos independientes.
+Esta descomposicion particiona todos los vertices en cadenas, y la respuesta es la suma de las $K$ cadenas mas largas.
+
+\textbf{Tecnica:}
+
+Tree DP + greedy.
+
+Sea $dp[u]$ la longitud de la cadena mas larga que comienza en $u$ y baja por un solo hijo.
+
+\[
+dp[u] = 1 + \max_{v\text{ hijo de }u} dp[v].
+\]
+
+Conservamos el hijo con mayor $dp[v]$ como continuacion de la cadena de $u$. Cada otro $dp[v]$ inicia una nueva cadena y se guarda como candidato.
+Al final agregamos $dp[1]$ y ordenamos todas las cadenas de mayor a menor; sumamos las primeras $K$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Elegir un nodo activa/cubre todos sus ancestros.
+    \item Se pueden escoger pocos nodos y queremos maximizar la union de caminos a la raiz.
+    \item Conviene conservar una rama principal y separar las otras ramas como ganancias adicionales.
+    \item Aparece una descomposicion heavy-light conceptual, aunque no necesitamos HLD para consultas.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N\log N)$ por ordenar las longitudes de las cadenas; el DP es $O(N)$.

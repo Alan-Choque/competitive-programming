@@ -1,0 +1,117 @@
+\textbf{Rating estimado:} 1700
+
+\textbf{Enunciado resumido:}
+
+Tenemos una cadena $S$ de longitud hasta $2000$ y algunas posiciones
+marcadas como especiales.
+
+Debemos escoger una subsecuencia que sea palindromo.
+
+El objetivo principal es maximizar la cantidad de posiciones especiales
+incluidas. Entre todas las soluciones que maximizan esa cantidad,
+debemos maximizar la longitud total del palindromo.
+
+Solo se imprime esa longitud.
+
+\textbf{Entrada:}
+
+Una cadena de letras mayusculas y luego la lista de posiciones
+especiales.
+
+\textbf{Salida:}
+
+Longitud del mejor palindromo segun el criterio anterior.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+ACDAAACX
+3 2 3 8
+
+Salida:
+3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Una subsecuencia palindromica se decide mirando los extremos de un
+intervalo:
+
+\begin{itemize}
+    \item ignorar el extremo izquierdo;
+    \item ignorar el extremo derecho;
+    \item si ambos caracteres son iguales, usarlos como pareja externa.
+\end{itemize}
+
+Por tanto, el estado natural es un intervalo.
+
+Ademas, la funcion objetivo tiene dos niveles. Podemos guardar un par
+
+\[
+(especiales,\ longitud)
+\]
+
+y comparar lexicograficamente: primero mas posiciones especiales y,
+si empatan, mayor longitud.
+
+\textbf{Tecnica:}
+
+Interval DP.
+
+Sea
+
+\[
+dp[l][r]
+\]
+
+el mejor par $(especiales,longitud)$ que puede obtenerse usando solo
+$S[l..r]$.
+
+Transiciones:
+
+\[
+dp[l][r]
+=
+\max(dp[l+1][r],dp[l][r-1]).
+\]
+
+Si $S[l]=S[r]$:
+
+\[
+dp[l][r]
+=
+\max\left(
+dp[l][r],
+dp[l+1][r-1]+
+(special[l]+special[r],2)
+\right).
+\]
+
+Base:
+
+\[
+dp[i][i]=(special[i],1).
+\]
+
+Al final imprimimos solamente la segunda componente de $dp[0][n-1]$.
+
+\textbf{Senales para reconhecerlo:}
+
+\begin{itemize}
+    \item Se busca una subsecuencia palindromica.
+    \item Las decisiones importantes estan en los dos extremos.
+    \item Eliminar izquierda/derecha produce subproblemas de intervalo.
+    \item Hay un desempate secundario: guardar ambos objetivos en el estado.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(|S|^2)$ tiempo y $O(|S|^2)$ memoria.
+
+Con $|S|\le2000$ es perfectamente viable.
+
+\textbf{Problemas relacionados:}
+
+Longest Palindromic Subsequence e Interval DP con objetivos
+lexicograficos.

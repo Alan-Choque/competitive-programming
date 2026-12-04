@@ -1,0 +1,82 @@
+\textbf{Problema}
+
+Dado:
+\[
+f(x)=\sum_{i=0}^{N}a_i x^i,
+\]
+queremos los coeficientes de:
+\[
+f(x+c).
+\]
+
+Expandir directamente:
+\[
+(x+c)^i
+\]
+para todos los $i$ cuesta:
+\[
+O(N^2).
+\]
+
+\textbf{Transformacion}
+
+Coeficiente de $x^j$:
+\[
+b_j
+=
+\sum_{i=j}^{N}
+a_i
+\binom ij
+c^{i-j}.
+\]
+
+Usando:
+\[
+\binom ij
+=
+\frac{i!}{j!(i-j)!},
+\]
+obtenemos:
+\[
+b_j
+=
+\frac1{j!}
+\sum_{i=j}^{N}
+(a_i i!)
+\frac{c^{i-j}}{(i-j)!}.
+\]
+
+La suma es una convolucion tras invertir uno de los arreglos.
+
+\textbf{Complejidad}
+
+Con NTT:
+\[
+O(N\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item polinomio de grado $10^5$;
+\item sustituir $x\to x+c$;
+\item aparecen binomiales;
+\item modulo 998244353.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2023 K -- k pra Mais k pra Menos [avanzado]}.
+
+Pide:
+\[
+t(x+K)+p(x-K).
+\]
+
+Es un ejemplo directo de Taylor Shift + NTT.
+
+\textbf{No duplicamos codigo}
+
+La parte pesada es la NTT, ya incluida en la ficha anterior.
+
+Taylor Shift es una transformacion sobre esa convolucion, no una biblioteca separada que necesitemos memorizar completa.

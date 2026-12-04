@@ -1,0 +1,54 @@
+\textbf{Mapa rapido: Euler, Flow y Matching}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica} \\
+\hline
+Usar cada arista exactamente una vez & Euler / Hierholzer \\
+Enviar la maxima cantidad por una red con capacidades & Max Flow \\
+Cortar una red con costo minimo & Min Cut \\
+Emparejar vertices de dos conjuntos, sin pesos & Bipartite Matching \\
+Matching bipartito pequeno/mediano & Kuhn \\
+Matching bipartito grande & Hopcroft--Karp \\
+Asignacion uno-a-uno con beneficio/costo & Hungarian \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿Cada ARISTA debe usarse exactamente una vez?
+    -> Euler
+
+¿Cada VERTICE debe usarse exactamente una vez?
+    -> Hamiltoniano (mucho mas dificil)
+
+¿Hay capacidades y queremos mandar "la mayor cantidad"?
+    -> Max Flow
+
+¿Queremos separar S de T destruyendo capacidad minima?
+    -> Min Cut = Max Flow
+
+¿Dos grupos y cada elemento puede emparejarse con uno del otro?
+    -> Matching bipartito
+
+¿N <= ~1000 y matching sin pesos?
+    -> Kuhn puede bastar
+
+¿Grafo bipartito grande?
+    -> Hopcroft-Karp
+
+¿N objetos, N posiciones, beneficio/costo por pareja?
+    -> Hungarian
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2018 G -- Gasolina: Binary Search on Answer + Max Flow.
+\item 2019 G -- Guardando los Adornos: Assignment Problem + Hungarian.
+\item 2025 D -- Dominos: condiciones Eulerianas dentro de un problema de bitmask.
+\item 2024 J -- Journey through Colors [eliminado del principal]: Euler con restricciones de color; se conserva solo como referencia conceptual avanzada.
+\end{itemize}

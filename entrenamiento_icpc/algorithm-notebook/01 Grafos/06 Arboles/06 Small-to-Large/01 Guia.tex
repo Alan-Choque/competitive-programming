@@ -1,0 +1,67 @@
+\textbf{Que resuelve}
+
+Cuando cada subarbol necesita mantener una estructura grande:
+\begin{itemize}
+\item mapa color $\to$ frecuencia;
+\item conjunto de valores distintos;
+\item multiset;
+\item conteos por categoria.
+\end{itemize}
+
+Fusionar ingenuamente todos los mapas puede costar $O(N^2)$.
+
+Small-to-Large evita eso:
+\begin{quote}
+siempre mover la estructura pequena dentro de la grande.
+\end{quote}
+
+\textbf{Por que funciona}
+
+Cada vez que un elemento cambia de contenedor, el tamano del contenedor al menos se duplica.
+
+Por tanto, cada elemento se mueve como maximo:
+\[
+O(\log N)
+\]
+veces.
+
+\textbf{Complejidad tipica}
+
+\[
+O(N\log N)
+\]
+o
+\[
+O(N\log^2N)
+\]
+dependiendo de la estructura interna.
+
+Con \texttt{unordered\_map}, suele ser $O(N\log N)$ esperado.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item necesitamos frecuencias completas por subarbol;
+\item mapas de hijos deben fusionarse;
+\item no hay una formula constante para resumir el hijo;
+\item ``cuantos colores/valores aparecen'' por subarbol.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 L -- Listando caminos tediosos}.
+
+Para cada arista se cuentan pares de vertices del mismo color separados por ese corte.
+
+Cada subarbol necesita un mapa:
+\[
+color \to frecuencia.
+\]
+
+Los mapas de hijos se fusionan small-to-large para obtener todas las respuestas en tiempo cercano a $O(N\log N)$.
+
+\textbf{No confundir con DSU}
+
+Small-to-Large tambien se llama a veces ``DSU on Tree'', pero no es el DSU/Union-Find de componentes.
+
+La idea aqui es fusionar contenedores de informacion.

@@ -1,0 +1,91 @@
+\textbf{Rating estimado:} 1700
+
+\textbf{Enunciado resumido:}
+
+Partimos de la permutacion identidad $1,2,\ldots,N$.
+En un embaralhamento justo se corta la secuencia actual en dos
+partes contiguas $L$ y $R$ y luego se mezclan ambas preservando
+el orden relativo dentro de cada parte.
+
+Dada una permutacion final, hallar el minimo numero de
+embaralhamentos justos necesarios para obtenerla.
+
+\textbf{Entrada:}
+
+$N\le 10^6$ y una permutacion de $1$ a $N$.
+
+\textbf{Salida:}
+
+El minimo numero de embaralhamentos.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+10
+1 6 5 2 10 3 4 8 7 9
+
+Salida:
+3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Un shuffle permite intercalar dos bloques contiguos del orden
+anterior. Despues de $k$ shuffles, la permutacion puede verse
+como una mezcla de a lo sumo $2^k$ intervalos contiguos de valores,
+preservando el orden dentro de cada intervalo.
+
+Por eso no importa contar inversiones. Importa cuantos cortes
+son obligatorios entre valores consecutivos.
+
+Sea $pos[x]$ la posicion del valor $x$ en la permutacion final.
+Los valores $x$ y $x+1$ pueden permanecer en el mismo bloque si
+
+\[
+pos[x] < pos[x+1].
+\]
+
+Si ocurre
+
+\[
+pos[x] > pos[x+1],
+\]
+
+es obligatorio comenzar un bloque nuevo.
+
+Por tanto, el numero minimo de bloques es
+
+\[
+R = 1 + \#\{x : pos[x] > pos[x+1]\}.
+\]
+
+La respuesta es el menor $k$ tal que
+
+\[
+2^k \ge R.
+\]
+
+\textbf{Tecnica:}
+
+Permutaciones + descensos de la permutacion inversa + potencia de 2.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Operacion que divide en pocos bloques y luego los mezcla preservando orden.
+    \item Se repite la misma clase de operacion varias veces.
+    \item El orden relativo se conserva dentro de cada bloque.
+    \item Mirar $pos[1],pos[2],\ldots,pos[N]$ puede ser mas util que mirar la permutacion directamente.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo y $O(N)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+2014 B -- Baralho Embaralhado y 2025 B -- Baralho Alho tambien
+usan permutaciones, pero con patrones distintos: 2014 y 2025
+estudian aplicaciones repetidas de una permutacion fija; este
+problema estudia intercalado estable de bloques.

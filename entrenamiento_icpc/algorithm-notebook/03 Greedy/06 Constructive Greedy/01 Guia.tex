@@ -1,0 +1,60 @@
+\textbf{Que es}
+
+En Constructive Greedy no siempre buscamos un valor optimo numerico.
+
+Debemos \textbf{construir} una configuracion valida, normalmente tomando una decision segura en cada paso.
+
+\textbf{Patron}
+
+\begin{enumerate}
+\item identificar que debe cumplirse ahora;
+\item elegir una opcion que garantice esa condicion;
+\item demostrar que deja suficiente libertad para completar el resto.
+\end{enumerate}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``imprimir cualquier solucion valida'';
+\item ``construir una permutacion/cadena'';
+\item restricciones locales;
+\item existe mucha libertad y solo importa no quedar bloqueado.
+\end{itemize}
+
+\textbf{Herramientas frecuentes}
+
+\begin{itemize}
+\item ordenar primero;
+\item priority queue;
+\item elegir minimo/maximo disponible;
+\item mantener invariantes;
+\item procesar restricciones forzadas antes.
+\end{itemize}
+
+\textbf{No confundir con simulacion}
+
+Una simulacion simplemente reproduce reglas.
+
+Constructive Greedy toma decisiones para \textbf{crear} una solucion.
+
+\textbf{Ejemplo artificial}
+
+Construir una cadena con cantidades dadas de letras evitando dos letras iguales consecutivas.
+
+Greedy candidato:
+usar siempre la letra con mayor frecuencia restante, salvo que sea igual a la ultima.
+
+La priority queue permite elegir la mejor disponible.
+
+Pero debemos comprobar la condicion de existencia:
+la frecuencia maxima no puede ser demasiado grande.
+
+\textbf{Referencia Maratona}
+
+\textbf{2021 G -- Garantindo o Treino} es constructive, aunque su nucleo no es un greedy clasico: descompone un numero mediante factores Fibonacci y luego elige bloques para obtener la cadena lexicograficamente minima.
+
+Se menciona aqui como alarma de que algunos problemas piden invertir una estructura y construir una respuesta, no solo calcular un valor.
+
+\textbf{Regla mental}
+
+Si el enunciado acepta \textbf{cualquier} solucion, buscar primero invariantes y decisiones forzadas antes de pensar en una DP gigantesca.

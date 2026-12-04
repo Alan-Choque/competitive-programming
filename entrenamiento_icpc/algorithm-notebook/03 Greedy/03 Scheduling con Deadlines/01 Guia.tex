@@ -1,0 +1,57 @@
+\textbf{Patron}
+
+Tenemos trabajos con:
+\begin{itemize}
+\item duracion $p_i$;
+\item deadline $d_i$.
+\end{itemize}
+
+Queremos completar la mayor cantidad de trabajos antes de sus deadlines.
+
+\textbf{Greedy + Priority Queue}
+
+Ordenar por deadline creciente.
+
+Mantener todos los trabajos elegidos hasta el momento y el tiempo total.
+
+Al agregar un trabajo:
+\begin{itemize}
+\item sumar su duracion;
+\item insertar su duracion en un max-heap;
+\item si el tiempo total supera el deadline actual, eliminar el trabajo de mayor duracion.
+\end{itemize}
+
+\textbf{Por que eliminar el mas largo}
+
+Si debemos descartar uno de los trabajos considerados, quitar el mas largo deja el menor tiempo total posible para conservar la misma cantidad restante.
+
+Eso maximiza libertad para trabajos futuros.
+
+\textbf{Complejidad}
+
+\[
+O(N\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item trabajos con deadlines;
+\item maximizar cantidad completada;
+\item todos los trabajos tienen el mismo valor;
+\item podemos escoger subconjunto.
+\end{itemize}
+
+\textbf{Si cada trabajo tiene beneficio distinto}
+
+El problema cambia. Puede requerir otra DP/greedy dependiendo de duraciones y deadlines.
+
+\textbf{Referencia Maratona}
+
+No hay un problema puro conservado de este patron.
+
+\textbf{Ejercicio minimo}
+
+Cada tarea tarda $p_i$ y debe terminar antes de $d_i$. Maximizar cuantas tareas completamos.
+
+Pista: ordenar por deadline + max-heap de duraciones.

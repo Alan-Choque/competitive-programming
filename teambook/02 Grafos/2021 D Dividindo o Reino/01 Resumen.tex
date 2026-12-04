@@ -1,0 +1,80 @@
+\textbf{Rating estimado:} 2400
+
+\textbf{Enunciado resumido:}
+
+Temos um grafo nao dirigido com $N$ cidades e $M$ estradas.
+Cada estrada possui uma beleza positiva.
+
+Devemos dividir os vertices em dois conjuntos. A beleza de um
+conjunto e o maior peso de uma aresta cujas duas pontas pertencem
+a esse conjunto, ou $0$ se nao existir tal aresta.
+
+Encontrar todos os valores $X$ para os quais existe uma divisao
+em que os dois conjuntos tenham beleza exatamente $X$.
+
+\textbf{Padrao escondido:}
+
+Fixando uma resposta $X$, toda aresta com peso maior que $X$
+\textbf{obrigatoriamente} deve ligar vertices de conjuntos diferentes.
+
+Portanto, as arestas de peso maior que $X$ formam restricoes de
+biparticao.
+
+Ao processar os pesos em ordem decrescente, essas restricoes podem
+ser mantidas com DSU com paridade.
+
+\textbf{Tecnica:}
+
+Ordenamos as arestas por peso decrescente.
+
+Antes de inserir as arestas de peso $X$, o DSU representa exatamente
+as restricoes impostas pelas arestas com peso maior que $X$.
+
+Cada componente bipartida possui dois lados. Representamos um lado por
+um literal $(componente,paridade)$.
+
+Uma aresta de peso $X$ pode ficar interna se:
+
+\begin{itemize}
+    \item suas pontas estao em componentes diferentes; ou
+    \item estao na mesma componente e possuem a mesma paridade.
+\end{itemize}
+
+Se ela ficar interna, suas pontas devem receber a mesma cor.
+Para que os dois principados tenham beleza $X$, precisamos de duas
+arestas de peso $X$: uma interna na cor $0$ e outra interna na cor $1$.
+
+Depois de comprimir pelas restricoes maiores que $X$, cada aresta
+internalizavel corresponde a um conjunto de um ou dois literais.
+Duas arestas podem ocupar cores opostas se esses conjuntos de literais
+forem disjuntos.
+
+Usando frequencias de literais e de pares, podemos detectar em tempo
+linear no grupo de mesmo peso se existe esse par.
+
+Depois da verificacao, inserimos todas as arestas de peso $X$ no DSU
+com a restricao de paridade diferente.
+
+Quando surge uma contradicao, nenhum peso menor pode ser resposta.
+
+O valor $0$ e resposta se, depois de inserir todas as arestas, o grafo
+inteiro continua bipartido.
+
+\textbf{Sinais para reconhecerlo:}
+
+\begin{itemize}
+    \item Particionar vertices em dois grupos.
+    \item Arestas acima de um limite nao podem ficar dentro de um grupo.
+    \item Restricoes do tipo ``as pontas devem ter cores diferentes''.
+    \item Pesos tratados por limiar em ordem decrescente.
+    \item Pensar em DSU com paridade.
+\end{itemize}
+
+\textbf{Complexidade:}
+
+$O(M\log M + M\alpha(N))$.
+
+\textbf{Problemas relacionados:}
+
+Biparticao incremental, DSU com XOR/paridade e processamento offline
+por peso.

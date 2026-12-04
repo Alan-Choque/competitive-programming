@@ -1,0 +1,67 @@
+\textbf{Que resuelve}
+
+\texttt{multiset} mantiene elementos ordenados permitiendo duplicados.
+
+Operaciones:
+\begin{itemize}
+\item insertar;
+\item borrar una copia;
+\item obtener minimo/maximo;
+\item lower/upper bound.
+\end{itemize}
+
+Todas en:
+\[
+O(\log N).
+\]
+
+\textbf{Patron potente: mantener Top-K}
+
+Queremos mantener dinamicamente la suma de los $K$ elementos mas grandes.
+
+Usamos dos multisets:
+\begin{itemize}
+\item \texttt{big}: contiene exactamente los $K$ mayores;
+\item \texttt{small}: contiene el resto.
+\end{itemize}
+
+Tambien mantenemos:
+\[
+sumBig = \sum_{x\in big} x.
+\]
+
+Despues de insertar/eliminar, rebalanceamos.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item conjunto dinamico ordenado con duplicados;
+\item mantener los K mejores;
+\item mediana dinamica;
+\item elegir recurso compatible con lower/upper bound.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 N -- Numeros al otro lado}.
+
+La solucion mantiene dos grupos dinamicos para saber rapidamente que elementos pertenecen al grupo ``mejor'' segun el criterio actual.
+
+Es un patron general:
+\begin{quote}
+particionar un conjunto ordenado dinamico en una zona elegida y una zona no elegida.
+\end{quote}
+
+\textbf{Borrar una sola copia}
+
+Usar:
+\begin{verbatim}
+auto it = ms.find(x);
+if (it != ms.end()) ms.erase(it);
+\end{verbatim}
+
+No:
+\begin{verbatim}
+ms.erase(x);
+\end{verbatim}
+si solo queremos quitar una copia, porque eso elimina todas las copias con clave x.

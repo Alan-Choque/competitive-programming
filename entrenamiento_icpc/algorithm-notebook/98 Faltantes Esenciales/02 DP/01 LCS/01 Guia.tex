@@ -1,0 +1,75 @@
+\textbf{Longest Common Subsequence}
+
+Dadas dos secuencias/strings:
+
+\[
+A,\ B,
+\]
+
+buscar la subsecuencia mas larga que aparece en ambas manteniendo orden.
+
+No necesita ser contigua.
+
+\textbf{Estado}
+
+\[
+dp[i][j]
+=
+LCS(A[0..i-1],B[0..j-1]).
+\]
+
+Si:
+
+\[
+A[i-1]=B[j-1],
+\]
+
+podemos emparejarlos:
+
+\[
+dp[i][j]=dp[i-1][j-1]+1.
+\]
+
+Si son distintos:
+
+\[
+dp[i][j]
+=
+\max(dp[i-1][j],dp[i][j-1]).
+\]
+
+\textbf{Complejidad}
+
+\[
+O(NM)
+\]
+tiempo.
+
+\[
+O(NM)
+\]
+memoria para reconstruccion.
+
+Si solo queremos longitud:
+
+\[
+O(\min(N,M))
+\]
+memoria.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item dos secuencias;
+\item conservar orden;
+\item podemos eliminar elementos;
+\item ``subsequence'', no substring.
+\end{itemize}
+
+\textbf{LCS vs Edit Distance}
+
+Ambas usan DP 2D sobre prefijos.
+
+LCS maximiza coincidencias.
+
+Edit Distance minimiza operaciones para transformar.

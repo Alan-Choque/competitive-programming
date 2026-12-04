@@ -1,0 +1,71 @@
+\textbf{Rating estimado:} 1400
+
+\textbf{Enunciado resumido:}
+
+Un entero es \textit{despojado} si es producto de al menos dos primos distintos y ninguno se repite.
+Por ejemplo, $6=2\cdot3$ y $14=2\cdot7$ son despojados, pero $28=2^2\cdot7$ no.
+
+Dado $N\le10^{12}$, contar cuantos divisores de $N$ son despojados.
+
+\textbf{Entrada:}
+
+Un entero $N$.
+
+\textbf{Salida:}
+
+Cantidad de divisores despojados de $N$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+252
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Solo importa \textbf{que primos distintos dividen a $N$}; los exponentes de la factorizacion no importan para construir un divisor despojado.
+
+Si
+
+\[
+N=p_1^{a_1}p_2^{a_2}\cdots p_r^{a_r},
+\]
+
+un divisor despojado se obtiene escogiendo un subconjunto de al menos dos de los $r$ primos y usando cada uno exactamente una vez.
+
+\textbf{Tecnica:}
+
+Factorizamos $N$ y contamos $r$, la cantidad de factores primos distintos.
+
+Hay $2^r$ subconjuntos de esos primos. Excluimos:
+
+\begin{itemize}
+    \item el subconjunto vacio;
+    \item los $r$ subconjuntos con un solo primo.
+\end{itemize}
+
+Por tanto,
+
+\[
+\boxed{2^r-r-1}.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se habla de divisores con restricciones sobre exponentes de primos.
+    \item Cada primo puede estar ``presente o ausente''.
+    \item Despues de factorizar, el problema se vuelve conteo de subconjuntos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Factorizacion por division de prueba: $O(\sqrt N)$ en el peor caso.
+
+\textbf{Problemas hermanos:}
+
+2016 D -- Divisores: explotar que los candidatos relevantes son divisores/factores de un numero dado.

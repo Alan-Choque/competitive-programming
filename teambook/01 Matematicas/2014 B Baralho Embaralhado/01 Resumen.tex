@@ -1,0 +1,74 @@
+\textbf{Rating estimado:} 1400
+
+\textbf{Enunciado resumido:}
+
+Hay $P=2n$ cartas inicialmente ordenadas. En cada operacion se divide el mazo en dos mitades y se intercalan empezando por la segunda mitad:
+
+\[
+x_1,\ldots,x_n,x_{n+1},\ldots,x_{2n}
+\]
+
+pasa a
+
+\[
+x_{n+1},x_1,x_{n+2},x_2,\ldots,x_{2n},x_n.
+\]
+
+Se pide el minimo numero de aplicaciones necesarias para que el mazo vuelva exactamente al orden inicial.
+
+\textbf{Entrada:}
+
+Un entero par $P$, con $2 \le P \le 2\cdot 10^5$.
+
+\textbf{Salida:}
+
+El periodo del embarajamiento.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+6
+
+Salida:
+3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Una operacion determinista que reordena todos los elementos sin perder ninguno es una permutacion. Repetirla hasta volver al estado original significa encontrar el orden de esa permutacion.
+
+\textbf{Tecnica:}
+
+Ciclos de una permutacion.
+
+Construimos para cada posicion su nueva posicion despues de un shuffle. Descomponemos la permutacion en ciclos de longitudes
+
+\[
+c_1,c_2,\ldots,c_t.
+\]
+
+Cada ciclo vuelve a su estado inicial cada $c_i$ operaciones. Todo el mazo vuelve simultaneamente en
+
+\[
+\operatorname{lcm}(c_1,c_2,\ldots,c_t).
+\]
+
+Equivalentemente, usando posiciones desde 1, la transformacion satisface
+
+\[
+f(i) \equiv 2i \pmod{P+1}.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item La misma reordenacion se aplica muchas veces.
+    \item Cada elemento va siempre a una unica posicion.
+    \item Se conservan todos los elementos.
+    \item Se pregunta cuando una configuracion vuelve al inicio.
+\end{itemize}
+
+\textbf{Complejidad:} $O(P)$.
+
+\textbf{Problemas hermanos:} 2025 B -- Baralho Alho. Ambos explotan ciclos de permutaciones; 2025 agrega coincidencia de valores y congruencias.

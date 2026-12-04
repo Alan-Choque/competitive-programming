@@ -1,0 +1,213 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Cada letra minuscula tiene un peso:
+
+\[
+a=1,\ b=2,\ \ldots,\ z=26.
+\]
+
+Dada una cadena $s$ de longitud
+
+\[
+1\le |s|\le10^5,
+\]
+
+el peso de una subcadena es la suma de los pesos de sus caracteres.
+
+Debemos contar cuantos pesos \textbf{distintos} aparecen entre todas las
+subcadenas no vacias y consecutivas de $s$.
+
+\textbf{Entrada:}
+
+Una unica cadena de letras minusculas.
+
+\textbf{Salida:}
+
+Cantidad de sumas distintas de subcadenas.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+abbab
+
+Salida:
+8
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Convertimos la cadena en un arreglo positivo:
+
+\[
+w_i=s_i-'a'+1.
+\]
+
+Sea
+
+\[
+p_0=0,
+\qquad
+p_i=w_1+\cdots+w_i.
+\]
+
+Como todos los pesos son positivos:
+
+\[
+0=p_0<p_1<\cdots<p_n.
+\]
+
+El peso de la subcadena $[i+1,j]$ es:
+
+\[
+p_j-p_i.
+\]
+
+Por tanto, un valor $d>0$ aparece como peso de alguna subcadena si y
+solo si existen dos prefix sums cuya diferencia es exactamente $d$.
+
+El problema se convierte en:
+
+\[
+\text{¿que diferencias positivas aparecen entre elementos del conjunto }
+\{p_0,\ldots,p_n\}?
+\]
+
+\textbf{Tecnica:}
+
+Autocorrelacion mediante FFT/NTT.
+
+Construimos un arreglo indicador:
+
+\[
+A[x]=
+\begin{cases}
+1,&x\text{ es algun prefix sum},\\
+0,&\text{en otro caso}.
+\end{cases}
+\]
+
+Queremos para cada $d$ calcular:
+
+\[
+C[d]
+=
+\sum_x A[x]A[x+d].
+\]
+
+Entonces:
+
+\[
+C[d]>0
+\]
+
+si y solo si existe una subcadena de peso $d$.
+
+Esta expresion es una \textbf{autocorrelacion}.
+
+Si $F$ es la transformada de $A$, la transformada de la correlacion es:
+
+\[
+F[k]\cdot F[-k].
+\]
+
+Por eso basta:
+
+\begin{enumerate}
+    \item hacer una NTT de $A$;
+    \item para cada frecuencia $k$, multiplicar
+    \[
+    F[k]F[-k];
+    \]
+    \item aplicar la NTT inversa;
+    \item contar cuantos indices
+    \[
+    d=1,\ldots,p_n
+    \]
+    tienen coeficiente distinto de cero.
+\end{enumerate}
+
+Usamos modulo
+
+\[
+998244353
+\]
+
+y raiz primitiva $3$.
+
+Como
+
+\[
+p_n\le26\cdot10^5=2.6\cdot10^6,
+\]
+
+necesitamos como maximo una transformada de longitud
+
+\[
+2^{23}=8388608,
+\]
+
+que es soportada exactamente por este modulo.
+
+Ademas cada coeficiente de la correlacion es como maximo $n+1\le100001$,
+mucho menor que el modulo, asi que no existe riesgo de que una cantidad
+positiva se vuelva cero modulo $998244353$.
+
+\textbf{Por que una sola transformada directa:}
+
+Normalmente una convolucion necesita transformar dos arreglos.
+
+Aqui ambos arreglos son el mismo porque buscamos diferencias dentro del
+mismo conjunto de prefix sums. La autocorrelacion permite reutilizar una
+sola NTT:
+
+\[
+F[k]F[-k].
+\]
+
+Esto reduce bastante el costo para el peor caso.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Pesos de subcadenas $\rightarrow$ diferencias de prefix sums.
+    \item Se pregunta solamente si una suma aparece, no cuantas veces.
+    \item El valor total de la suma es de unos pocos millones.
+    \item Se necesitan todas las diferencias entre elementos de un conjunto.
+    \item Diferencias/convoluciones masivas $\rightarrow$ FFT/NTT.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea
+
+\[
+S=\sum_i w_i\le2.6\cdot10^6
+\]
+
+y sea $L$ la menor potencia de dos con
+
+\[
+L>2S.
+\]
+
+La complejidad es:
+
+\[
+O(L\log L)
+\]
+
+tiempo y
+
+\[
+O(L)
+\]
+
+memoria.
+
+\textbf{Problemas relacionados:}
+
+Autocorrelacion, diferencias de prefix sums, convolution y deteccion de
+submasses con FFT.

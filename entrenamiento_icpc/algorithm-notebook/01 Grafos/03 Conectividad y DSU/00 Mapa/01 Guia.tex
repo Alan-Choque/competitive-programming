@@ -1,0 +1,46 @@
+\textbf{Mapa rapido: conectividad, MST y grafos dirigidos}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica} \\
+\hline
+Unir componentes y consultar si dos vertices estan conectados & DSU \\
+Restricciones ``igual/diferente'', paridad entre vertices & DSU con paridad \\
+Conectar todos con costo total minimo & MST \\
+MST desde lista de aristas & Kruskal + DSU \\
+MST creciendo desde un vertice & Prim \\
+Dependencias en DAG & Toposort \\
+Componentes mutuamente alcanzables en dirigido & SCC \\
+Cada nodo tiene exactamente una salida & Functional Graph \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision rapida}
+
+\begin{verbatim}
+¿Solo se agregan conexiones?
+    -> DSU
+
+¿Hay aristas con costo y queremos conectar todo barato?
+    -> MST
+
+¿Dirigido y hay dependencias?
+    -> Toposort si es DAG
+
+¿Dirigido y queremos grupos donde todos alcanzan a todos?
+    -> SCC
+
+¿Cada nodo apunta a exactamente uno?
+    -> Functional Graph
+\end{verbatim}
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item 2019 A -- Arte Valiosa: geometria convertida en conectividad y resuelta con DSU.
+\item 2021 D -- Dividindo o Reino [avanzado]: DSU con paridad.
+\item 2022 H -- Habilitando el movimiento: SCC + DAG condensado.
+\item 2016 B -- Batata Quente [avanzado]: Functional Graph + consultas de orden.
+\end{itemize}

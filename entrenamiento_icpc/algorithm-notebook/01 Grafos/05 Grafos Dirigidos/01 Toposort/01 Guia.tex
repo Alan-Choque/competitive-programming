@@ -1,0 +1,63 @@
+\textbf{Que resuelve}
+
+Topological Sort produce un orden de los vertices de un DAG tal que para toda arista:
+\[
+u\to v,
+\]
+$u$ aparece antes que $v$.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item dependencias;
+\item prerequisitos;
+\item tareas que deben hacerse antes que otras;
+\item cursos/requisitos;
+\item recetas/procesos;
+\item DP sobre DAG.
+\end{itemize}
+
+\textbf{Condicion}
+
+Existe un orden topologico si y solo si el grafo dirigido no tiene ciclos.
+
+\textbf{Kahn}
+
+Mantener indegree de cada vertice.
+
+\begin{enumerate}
+\item Insertar todos los vertices con indegree 0.
+\item Sacar uno.
+\item ``Eliminar'' sus aristas reduciendo indegree de vecinos.
+\item Si un vecino llega a 0, insertarlo.
+\end{enumerate}
+
+Si procesamos menos de $N$ vertices, existe un ciclo.
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{DP sobre DAG}
+
+Una vez que tenemos orden topologico, muchas DP se vuelven triviales:
+\[
+dp[v] = \max/\min/\sum_{u\to v}(\ldots).
+\]
+
+\textbf{Cuando NO usarlo}
+
+\begin{itemize}
+\item Si el grafo tiene ciclos y esos ciclos importan, primero considerar SCC.
+\item En un grafo no dirigido no existe esta nocion de orden topologico.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema cuyo nucleo sea exclusivamente Toposort. La tecnica se mantiene por ser fundamental.
+
+\textbf{Ejercicio minimo}
+
+Hay $N$ cursos y cada arista $u\to v$ significa que $u$ debe completarse antes de $v$. Producir un orden valido o indicar que es imposible.

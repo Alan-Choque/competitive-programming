@@ -1,0 +1,14 @@
+*
+!*/
+
+!*.cpp
+!*.h
+!*.hpp
+!*.py
+!*.md
+!*.tex
+!.gitignore
+
+.cph/
+build/
+.git.petal-backup/

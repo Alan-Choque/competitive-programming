@@ -1,0 +1,78 @@
+\textbf{Rating estimado:} 1400
+
+\textbf{Enunciado resumido:}
+
+Tenemos un cuadrado de lado $2^N$. La particula comienza en el centro
+$(2^{N-1},2^{N-1})$. En una operacion elegimos una de las cuatro
+esquinas y movemos la particula al punto medio entre su posicion actual
+y esa esquina.
+
+Dado un punto entero interior $(x,y)$, encontrar el minimo numero de
+operaciones para alcanzarlo. Se garantiza que existe solucion.
+
+\textbf{Entrada:}
+
+$N,x,y$, con $1\le N\le20$ y $0<x,y<2^N$.
+
+\textbf{Salida:}
+
+Numero minimo de activaciones.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 3 1
+
+Salida:
+3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada promedio con una esquina agrega un nuevo bit a la representacion
+binaria de cada coordenada.
+
+Tras $k$ operaciones, una coordenada tiene la forma
+
+\[
+\frac{2^N}{2^{k+1}}
+\left(1+2b_1+4b_2+\cdots+2^k b_k\right),
+\]
+
+donde el termino entre parentesis siempre es impar.
+
+Por lo tanto, la potencia de 2 que divide a la coordenada final es
+exactamente
+
+\[
+N-k-1.
+\]
+
+Como el enunciado garantiza que existe solucion, $x$ e $y$ tienen la
+misma valuacion $2$-adica.
+
+\textbf{Tecnica:}
+
+Contar ceros finales en binario.
+
+Si $v_2(x)$ es la mayor potencia de 2 que divide a $x$, entonces
+
+\[
+k=N-1-v_2(x).
+\]
+
+Podemos usar directamente \texttt{ctz}.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Coordenadas y dimensiones que son potencias de 2.
+    \item Repetidamente se toman puntos medios.
+    \item La operacion divide entre 2: observar bits y valuacion $v_2$.
+    \item Antes de simular geometria, escribir la formula tras varias operaciones.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(1)$.

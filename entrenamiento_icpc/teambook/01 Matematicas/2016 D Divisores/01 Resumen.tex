@@ -1,0 +1,65 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Buscamos el menor entero positivo $n$ que cumpla simultaneamente:
+
+\[
+A\mid n,\qquad B\nmid n,\qquad n\mid C,\qquad n\nmid D.
+\]
+
+Si no existe ningun valor posible, imprimir $-1$.
+
+\textbf{Entrada:}
+
+Cuatro enteros $A,B,C,D$, todos entre $1$ y $10^9$.
+
+\textbf{Salida:}
+
+El menor $n$ que satisface las cuatro condiciones, o $-1$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 12 8 2
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cuando se sabe que $n$ debe dividir a otro numero conocido, el espacio de busqueda no es $1\ldots C$:
+solo necesitamos probar los divisores de $C$.
+
+\textbf{Tecnica:}
+
+Enumeracion de divisores.
+
+Generamos todos los divisores de $C$ en $O(\sqrt C)$, los ordenamos y probamos en orden creciente.
+Para un candidato $n$ verificamos:
+
+\begin{itemize}
+    \item $n$ es multiplo de $A$;
+    \item $n$ no es multiplo de $B$;
+    \item $n$ no divide a $D$.
+\end{itemize}
+
+La condicion $n\mid C$ ya esta garantizada porque solo enumeramos divisores de $C$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide encontrar un numero desconocido que divide a un valor conocido.
+    \item Los valores llegan hasta $10^9$, pero basta recorrer hasta su raiz.
+    \item Hay varias restricciones de divisor/multiplo que pueden comprobarse candidato por candidato.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(\sqrt C + \tau(C)\log\tau(C))$, donde $\tau(C)$ es la cantidad de divisores de $C$.
+
+\textbf{Problemas hermanos:}
+
+2017 D -- Despojados: vuelve a explotar factorizacion y propiedades de divisores.

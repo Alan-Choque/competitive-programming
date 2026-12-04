@@ -1,0 +1,123 @@
+\textbf{Objetivo}
+
+Reducir Wrong Answers y Runtime Errors por detalles de implementacion.
+
+\textbf{Overflow}
+\begin{itemize}
+\item Usar \texttt{long long} si un producto puede superar $2\cdot10^9$.
+\item Para productos cercanos a $10^{18}$ usar \texttt{\_\_int128}.
+\item Para lcm: $\operatorname{lcm}(a,b)=\frac{a}{\gcd(a,b)}\cdot b$. Dividir antes de multiplicar.
+\item En geometria, castear antes del producto.
+\end{itemize}
+
+\textbf{Modulo}
+\begin{itemize}
+\item Resta: \texttt{x = (x - y + MOD) \% MOD;}.
+\item Division modular solo si existe inverso.
+\item Si MOD es primo y $a\not\equiv0$, inverso $a^{MOD-2}$.
+\end{itemize}
+
+\textbf{Division entera}
+
+Para positivos:
+\[
+\left\lceil\frac{a}{b}\right\rceil=\frac{a+b-1}{b}.
+\]
+
+\textbf{Binary Search}
+\begin{itemize}
+\item Medio seguro: \texttt{mid = lo + (hi - lo) / 2;}.
+\item Definir si buscamos primer true o ultimo true.
+\item Probar manualmente rangos de 1 y 2 elementos.
+\end{itemize}
+
+\textbf{Dijkstra}
+\begin{itemize}
+\item Pesos no negativos.
+\item Ignorar estados viejos del heap: \texttt{if (d != dist[u]) continue;}.
+\item Cuidado con \texttt{INF + w}.
+\end{itemize}
+
+\textbf{DFS recursivo}
+
+Con $N\approx10^5$ o mas, una cadena larga puede causar stack overflow. Preferir DFS iterativo si la profundidad puede ser grande.
+
+\textbf{Indices}
+\begin{itemize}
+\item Elegir 0-index o 1-index desde el inicio.
+\item Revisar limites de loops en prefix sums y DP de intervalos.
+\end{itemize}
+
+\textbf{Prefix Sum}
+\[
+pref[0]=0,\qquad pref[i+1]=pref[i]+a[i].
+\]
+Entonces:
+\[
+sum(l,r)=pref[r+1]-pref[l].
+\]
+
+\textbf{Fenwick}
+
+Internamente normalmente 1-indexado.
+\begin{verbatim}
+for (; i <= n; i += i & -i) bit[i] += delta;
+for (; i > 0; i -= i & -i) sum += bit[i];
+\end{verbatim}
+
+\textbf{Min-heap}
+\begin{verbatim}
+priority_queue<pair<long long,int>,
+               vector<pair<long long,int>>,
+               greater<pair<long long,int>>> pq;
+\end{verbatim}
+
+\textbf{Comparadores}
+
+Deben ser estrictos. Nunca usar \texttt{<=} en un comparador de \texttt{sort}.
+
+\textbf{Unique}
+\begin{verbatim}
+sort(v.begin(), v.end());
+v.erase(unique(v.begin(), v.end()), v.end());
+\end{verbatim}
+
+\textbf{Floating Point}
+\begin{itemize}
+\item Evitar comparar \texttt{double} con \texttt{==}.
+\item Preferir enteros escalados cuando sea posible.
+\item En geometria, cross product entero es mas robusto que pendientes.
+\end{itemize}
+
+\textbf{Bitmasks}
+\begin{itemize}
+\item Para $N\ge31$, usar \texttt{1LL << N} si cabe en 64 bits.
+\item Submasks:
+\begin{verbatim}
+for (int sub = mask; sub; sub = (sub - 1) & mask) {
+    ...
+}
+\end{verbatim}
+\end{itemize}
+
+\textbf{Casos borde}
+\begin{itemize}
+\item $N=1$.
+\item Grafo desconectado.
+\item No existe solucion.
+\item Respuesta 0.
+\item Todos iguales / todos distintos.
+\item Primera/ultima posicion.
+\item Empates y criterio de desempate.
+\end{itemize}
+
+\textbf{Chequeo de 30 segundos antes de enviar}
+\begin{enumerate}
+\item ¿Tipo numerico correcto?
+\item ¿Complejidad suficiente?
+\item ¿Reset de estructuras entre casos?
+\item ¿Indices coherentes?
+\item ¿Caso imposible exacto?
+\item ¿Formato de salida exacto?
+\item ¿Probe minimo, maximo y caso raro?
+\end{enumerate}

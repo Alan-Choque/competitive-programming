@@ -1,0 +1,42 @@
+\textbf{Cuando hace falta}
+
+Trial Division puede ser demasiado lenta si:
+\[
+N\approx10^{18}.
+\]
+
+Para factorizar enteros de 64 bits en competencia, una combinacion estandar es:
+
+\begin{itemize}
+\item Miller--Rabin determinista para primalidad;
+\item Pollard Rho para encontrar un factor no trivial.
+\end{itemize}
+
+\textbf{Importante}
+
+Esta es una \textbf{biblioteca avanzada reusable}. No es una solucion que debamos reconstruir desde cero durante competencia.
+
+Conviene llevarla solo si:
+\begin{itemize}
+\item el reglamento permite notebook;
+\item uno de los integrantes sabe cuando usarla;
+\item se ha probado previamente.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Pollard Rho es aleatorio y su complejidad es esperada, pero funciona muy bien para enteros de 64 bits en problemas tipicos.
+
+\textbf{Referencia Maratona}
+
+\textbf{2020 N -- Numeros Multiplicados}.
+
+Los valores observados son productos de primos ocultos. Una solucion del teambook usa Miller--Rabin + Pollard Rho para recuperar los factores.
+
+\textbf{Regla de limites}
+
+\begin{itemize}
+\item $\le10^6$: SPF.
+\item $\le10^{12}$, pocas consultas: trial division puede bastar.
+\item cerca de $10^{18}$: Pollard Rho.
+\end{itemize}

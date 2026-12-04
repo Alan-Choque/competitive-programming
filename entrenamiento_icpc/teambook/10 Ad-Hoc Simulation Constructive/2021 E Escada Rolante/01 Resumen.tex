@@ -1,0 +1,65 @@
+\textbf{Rating estimado: 1300}
+
+\textbf{Enunciado resumido:}
+
+Una escalera mecanica puede moverse en dos direcciones. Una persona tarda exactamente 10 segundos en cruzarla.
+
+Si la escalera esta parada, la primera persona que entra fija la direccion. Si una persona llega mientras la escalera se mueve en su misma direccion, entra inmediatamente. Si llega queriendo ir en la direccion contraria, debe esperar hasta que la escalera se detenga.
+
+La escalera tiene capacidad ilimitada. Las llegadas vienen ordenadas por tiempo y ninguna persona llega exactamente en el instante en que la escalera esta por detenerse.
+
+Se pide el instante en que sale la ultima persona.
+
+\textbf{Entrada:}
+
+$N \le 10^4$ personas. Para cada una se da su tiempo de llegada $t_i$ y su direccion $d_i \in \{0,1\}$, con los tiempos estrictamente crecientes.
+
+\textbf{Salida:}
+
+El momento en que la ultima persona sale de la escalera.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+5 0
+7 1
+9 0
+
+Salida:
+29
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+No hace falta simular segundo por segundo. Una fase activa de la escalera puede resumirse con:
+\begin{itemize}
+    \item la direccion actual;
+    \item el momento en que saldria la ultima persona que ya entro;
+    \item si existe gente esperando en la direccion contraria.
+\end{itemize}
+
+Si alguien llega en la misma direccion, simplemente extiende el final hasta $t+10$. Si alguien llega en direccion contraria, queda esperando. Cuando termina la fase actual, todos los que esperan pueden entrar juntos, por lo que comienza una nueva fase de exactamente 10 segundos en la direccion opuesta.
+
+\textbf{Tecnica:}
+
+Simulacion por eventos.
+
+Antes de procesar una nueva llegada en tiempo $t$, avanzamos todas las fases que hayan terminado antes de $t$. Si al terminar una fase habia gente esperando, invertimos la direccion y sumamos 10 al tiempo de finalizacion. Si no habia nadie esperando, la escalera queda parada.
+
+\textbf{Senales para reconocerlo:}
+\begin{itemize}
+    \item El tiempo puede ser grande, pero solo ocurren pocos eventos importantes.
+    \item Entre dos llegadas no cambia nada que necesitemos observar segundo a segundo.
+    \item Muchas personas pueden agruparse porque entran simultaneamente.
+    \item Se pide simular un sistema continuo, pero el estado cambia solo en llegadas o finalizaciones.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo y $O(1)$ memoria adicional.
+
+\textbf{Problemas relacionados:}
+
+2020 F -- Fastminton usa una maquina de estados. Aqui el patron adicional es comprimir el tiempo y saltar directamente entre eventos.

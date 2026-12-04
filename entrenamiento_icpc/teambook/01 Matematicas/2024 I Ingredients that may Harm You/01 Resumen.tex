@@ -1,0 +1,133 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N$ alimentos, cada uno identificado por un entero $V_i$.
+Los factores primos de $V_i$ representan los ingredientes que contiene.
+
+Cada consulta contiene un entero $X$. Sus factores primos representan
+los ingredientes a los que una persona es alergica.
+
+Un alimento puede usarse si no comparte ningun factor primo con $X$.
+Cada plato es cualquier subconjunto de los alimentos permitidos,
+incluido el subconjunto vacio.
+
+Para cada consulta, contar cuantos platos validos existen modulo
+$10^9+7$.
+
+\textbf{Entrada:}
+
+$N\le 10^5$, $V_i\le 10^6$, $Q\le 10^5$ y $X_i\le 10^6$.
+
+\textbf{Salida:}
+
+Para cada consulta, el numero de subconjuntos de alimentos que no
+contienen ingredientes alergicos.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+6
+1 2 3 4 5 6
+4
+1
+2
+4
+6
+
+Salida:
+64
+8
+8
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La historia de ingredientes es solamente divisibilidad.
+
+Un alimento $V$ es valido para una persona $X$ si y solo si
+
+\[
+\gcd(V,X)=1.
+\]
+
+Si existen $C$ alimentos coprimos con $X$, entonces cada uno puede ser
+elegido o no de forma independiente. Por tanto, la respuesta es
+
+\[
+2^C.
+\]
+
+El problema real es responder rapido:
+
+\begin{center}
+``cuantos $V_i$ son coprimos con $X$?''
+\end{center}
+
+\textbf{Tecnica:}
+
+Precomputo de multiplos + Inclusion-Exclusion sobre los factores primos
+distintos de cada consulta.
+
+Sea $cnt[d]$ la cantidad de alimentos divisibles por $d$. Se calcula para
+todos los $d\le10^6$ mediante frecuencias y recorrido de multiplos.
+
+Factorizamos $X$ en primos distintos
+
+\[
+p_1,p_2,\ldots,p_k.
+\]
+
+Los alimentos invalidos son los divisibles por al menos uno de esos
+primos. Por Inclusion-Exclusion:
+
+\[
+\text{bad}=\sum_{\emptyset\ne S\subseteq\{1,\ldots,k\}}
+(-1)^{|S|+1}\,cnt\left[\prod_{i\in S}p_i\right].
+\]
+
+Entonces
+
+\[
+C=N-\text{bad}
+\]
+
+y la respuesta es $2^C\bmod(10^9+7)$.
+
+Como $X\le10^6$, puede tener como maximo 7 factores primos distintos,
+por lo que cada consulta enumera a lo sumo $2^7-1=127$ subconjuntos.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Los factores primos representan propiedades presentes.
+    \item ``No compartir ningun ingrediente'' equivale a $\gcd=1$.
+    \item Muchas consultas preguntan cuantos valores evitan ciertos primos.
+    \item El universo numerico es pequeno ($10^6$), ideal para precomputar multiplos.
+    \item Una condicion ``divisible por alguno de estos primos'' sugiere Inclusion-Exclusion.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Precomputo:
+
+\[
+O(M\log M),\qquad M=10^6.
+\]
+
+Cada consulta:
+
+\[
+O(\log X+2^{\omega(X)}),
+\]
+
+donde $\omega(X)\le7$ es la cantidad de factores primos distintos.
+
+Memoria: $O(M)$.
+
+\textbf{Problemas hermanos:}
+
+Problemas de contar numeros coprimos mediante factores primos,
+Inclusion-Exclusion o funcion de Mobius.

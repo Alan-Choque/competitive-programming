@@ -1,0 +1,51 @@
+\textbf{Patron}
+
+No todo problema de strings requiere KMP/Suffix structures.
+
+Si solo importa la \textbf{frecuencia de caracteres} dentro de una ventana, Sliding Window puede ser suficiente.
+
+\textbf{Anagramas}
+
+Dos strings son anagramas si tienen el mismo vector de frecuencias.
+
+Para buscar todas las ventanas de longitud $M$ de un texto que sean anagramas de un patron:
+
+\begin{enumerate}
+\item calcular frecuencia del patron;
+\item mantener frecuencia de la ventana actual;
+\item al mover la ventana:
+\begin{itemize}
+\item quitar caracter izquierdo;
+\item agregar caracter derecho.
+\end{itemize}
+\end{enumerate}
+
+\textbf{Complejidad}
+
+Con alfabeto constante:
+\[
+O(N\cdot |\Sigma|)
+\]
+si comparamos vectores completos, que es lineal con constante pequena.
+
+Tambien puede mantenerse un contador de posiciones distintas para tener $O(N)$ estricto.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item substring de longitud fija;
+\item solo importa cantidad de cada letra;
+\item anagrama/permutacion de caracteres;
+\item ventana contigua.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2020 L -- Lavaspar}.
+
+El problema usa propiedades de anagramas/frecuencias y una ventana deslizante, mostrando que no todo problema de strings necesita hashing o suffix structures.
+
+\textbf{Regla mental}
+
+Si el orden interno de los caracteres NO importa y solo importan frecuencias:
+pensar en ventana + conteos, no en KMP.

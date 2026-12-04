@@ -1,0 +1,103 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+Tenemos un grafo no dirigido ponderado con $N\le300$ vertices.
+
+Para cada arista $(u,v)$ debemos calcular la longitud del camino mas
+corto entre $u$ y $v$ que \textbf{no utiliza esa misma arista}.
+
+Si no existe tal camino, la respuesta es $-1$.
+
+\textbf{Entrada:}
+
+$N$, $M$ y las $M$ aristas $(u,v,w)$, con pesos positivos.
+
+\textbf{Salida:}
+
+Una respuesta por arista, en el mismo orden de la entrada.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 5
+1 2 4
+1 3 8
+2 3 4
+4 1 2
+3 4 3
+
+Salida:
+9
+5
+9
+11
+10
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Fijemos un vertice origen $s$.
+
+Para una arista directa $(s,v)$, cualquier desvio que evite esa arista
+debe comenzar por algun vecino $x\ne v$.
+
+Como todos los pesos son positivos, un camino optimo de este tipo nunca
+necesita volver a $s$.
+
+Entonces, para responder todas las aristas incidentes a $s$, solo
+necesitamos conocer para cada vertice los mejores caminos distinguidos
+por \textbf{cual fue el primer vecino usado al salir de $s$}.
+
+\textbf{Tecnica:}
+
+Dijkstra multi-etiqueta.
+
+Para cada origen $s$:
+
+\begin{itemize}
+    \item iniciamos un estado por cada vecino $x$ con distancia
+    $w(s,x)$ y etiqueta $x$;
+    \item ejecutamos Dijkstra sin permitir volver a $s$;
+    \item para cada vertice mantenemos solo las dos mejores distancias
+    provenientes de etiquetas distintas.
+\end{itemize}
+
+¿Por que bastan dos?
+
+Para la arista $(s,v)$ solo existe una etiqueta prohibida: $v$.
+Entre las dos mejores etiquetas de cualquier vertice, al menos una es
+distinta de $v$. Una tercera etiqueta nunca puede mejorar una solucion
+que evita solamente una etiqueta.
+
+Al finalizar el Dijkstra de $s$, para cada vecino $v$ tomamos la mejor
+distancia cuya primera etiqueta sea distinta de $v$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Hay que eliminar individualmente muchas aristas.
+    \item Todas las consultas de una tanda comparten el mismo extremo.
+    \item La arista prohibida se determina por el primer movimiento.
+    \item En vez de ejecutar un shortest path por arista, agrupar por origen.
+    \item Solo una categoria/etiqueta esta prohibida por consulta, por lo que
+    suele bastar guardar las dos mejores.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Para cada origen se procesan como maximo dos estados por vertice:
+
+\[
+O(NM\log N)
+\]
+
+tiempo y $O(N+M)$ memoria adicional.
+
+Con $N\le300$ es viable.
+
+\textbf{Problemas relacionados:}
+
+Replacement paths, shortest path evitando una arista y Dijkstra con
+las mejores soluciones de etiquetas distintas.

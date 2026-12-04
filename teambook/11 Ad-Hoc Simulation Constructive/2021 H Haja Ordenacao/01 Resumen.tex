@@ -1,0 +1,66 @@
+\textbf{Rating estimado: 1100}
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ bloques en una secuencia. Cada bloque tiene un numero distinto entre 1 y $N$ y un color. En una operacion se pueden intercambiar dos bloques solamente si tienen el mismo color.
+
+Se puede hacer cualquier cantidad de operaciones. Hay que decidir si es posible dejar los numeros en orden creciente $1,2,\ldots,N$.
+
+\textbf{Entrada:}
+
+$N,K \le 10^5$. Para cada posicion se da el numero escrito en el bloque y su color.
+
+\textbf{Salida:}
+
+\texttt{Y} si la secuencia puede ordenarse y \texttt{N} en caso contrario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 2
+3 1
+4 2
+1 1
+2 2
+
+Salida:
+Y
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Al intercambiar dos bloques del mismo color, el color que ocupa cada posicion no cambia: ambas posiciones ya tenian ese mismo color antes y despues del swap.
+
+Por lo tanto, la posicion $x$, que al final debe contener el bloque con numero $x$, solo puede recibir bloques del color que originalmente ocupa esa posicion.
+
+La condicion necesaria es
+\[
+\text{colorDelBloque}(x)=\text{colorDeLaPosicion}(x).
+\]
+
+Tambien es suficiente: dentro de cada color todos sus bloques pueden permutarse arbitrariamente entre las posiciones de ese color.
+
+\textbf{Tecnica:}
+
+Ad-hoc por invariante de swaps.
+
+Guardamos:
+\begin{itemize}
+    \item \texttt{colorPos[i]}: color que ocupa originalmente la posicion $i$;
+    \item \texttt{colorValue[x]}: color del bloque cuyo numero es $x$.
+\end{itemize}
+
+La respuesta es \texttt{Y} si ambas coinciden para todo $x$.
+
+\textbf{Senales para reconocerlo:}
+\begin{itemize}
+    \item Se permiten swaps ilimitados, pero solo entre ciertos elementos.
+    \item No se pide minimizar la cantidad de swaps.
+    \item Antes de simular movimientos, conviene buscar que propiedad nunca cambia.
+    \item Los elementos se dividen en clases dentro de las cuales pueden permutarse libremente.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo y $O(N)$ memoria.

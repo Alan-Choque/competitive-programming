@@ -1,0 +1,77 @@
+\textbf{Que resuelve}
+
+Assignment Problem.
+
+Tenemos $N$ objetos y $N$ posiciones.
+
+Cada pareja $(i,j)$ tiene un costo o beneficio.
+
+Debemos asignar cada objeto a una posicion distinta, optimizando la suma total.
+
+\textbf{Complejidad}
+
+Hungarian:
+\[
+O(N^3).
+\]
+
+Con $N\le 500$ suele ser una opcion razonable.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item $N$ personas y $N$ trabajos;
+\item cada persona recibe exactamente un trabajo;
+\item cada trabajo se asigna exactamente una vez;
+\item existe costo/beneficio para cada pareja;
+\item queremos minimo costo o maximo beneficio.
+\end{itemize}
+
+\textbf{Minimo vs maximo}
+
+La implementacion clasica suele minimizar costo.
+
+Para maximizar beneficio:
+\begin{itemize}
+\item usar costo $=-beneficio$, o
+\item transformar con una constante suficientemente grande.
+\end{itemize}
+
+\textbf{Rectangular}
+
+Hungarian tambien puede adaptarse a matrices $N\times M$.
+
+La plantilla incluida usa:
+\[
+N\le M.
+\]
+
+\textbf{No confundir}
+
+\begin{itemize}
+\item Matching bipartito sin pesos: Kuhn/Hopcroft-Karp.
+\item Matching bipartito ponderado completo/asignacion: Hungarian.
+\item Flujo con costos y capacidades generales: Min-Cost Max-Flow.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2019 G -- Guardando los Adornos}.
+
+Cada adorno debe ocupar una posicion distinta. El objetivo original es multiplicativo:
+\[
+\prod a_{i,p_i}.
+\]
+
+Aplicando logaritmos:
+\[
+\max \prod a_{i,p_i}
+\iff
+\max \sum \log a_{i,p_i},
+\]
+y se convierte en Assignment Problem.
+
+\textbf{Alarma extra}
+
+Producto de beneficios positivos + asignacion uno-a-uno:
+probar logaritmo para convertir producto en suma.

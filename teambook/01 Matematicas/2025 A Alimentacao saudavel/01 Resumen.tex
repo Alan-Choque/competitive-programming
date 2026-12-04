@@ -1,0 +1,56 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+Hay $M$ clases y $N$ tipos de fruta. Para cada fruta $i$ y clase $j$ se conoce $G_{i,j}$, la cantidad de alumnos de esa clase que gustan de esa fruta. Un alumno puede gustar de varias frutas.
+
+Determinar el menor numero total de alumnos compatible con los datos.
+
+\textbf{Entrada:}
+
+$N,M \le 1000$ y una matriz $G$ de $N\times M$.
+
+\textbf{Salida:}
+
+El menor numero posible de alumnos de toda la escuela.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+3 3
+20 15 14
+12 20 12
+18 5 10
+
+Respuesta: 54
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Minimizar el tamano de un conjunto cuando varias categorias pueden solaparse completamente.
+
+\textbf{Tecnica:}
+
+Para una clase fija $j$, necesariamente hay al menos
+\[
+\max_i G_{i,j}
+\]
+alumnos. Ese limite siempre puede alcanzarse haciendo que los mismos alumnos pertenezcan simultaneamente a tantas preferencias de fruta como sea necesario.
+
+Por tanto, la respuesta es
+\[
+\sum_{j=1}^{M} \max_i G_{i,j}.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se conocen tamanos de varios subconjuntos, pero no las identidades.
+    \item Una misma persona puede pertenecer a varios subconjuntos.
+    \item Se pide minimizar el tamano del universo.
+    \item Si los subconjuntos pueden solaparse libremente, probar si el maximo es una cota alcanzable.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(NM)$ tiempo y $O(M)$ memoria.

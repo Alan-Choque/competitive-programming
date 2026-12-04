@@ -1,0 +1,62 @@
+\textbf{Interseccion de discos}
+
+Dos discos de centros:
+\[
+C_1,C_2
+\]
+y radios:
+\[
+r_1,r_2
+\]
+se tocan o solapan si:
+\[
+dist(C_1,C_2)\le r_1+r_2.
+\]
+
+Para evitar sqrt:
+\[
+dx^2+dy^2\le(r_1+r_2)^2.
+\]
+
+\textbf{Geometria + conectividad}
+
+Si varios obstaculos se solapan, una componente conectada de obstaculos puede actuar como una unica barrera.
+
+Patron:
+\begin{enumerate}
+\item cada obstaculo = vertice;
+\item dos obstaculos se unen si se intersectan;
+\item DSU construye componentes;
+\item cada componente guarda metadata: que paredes/bordes toca.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+Con $K\le1000$, probar todos los pares:
+\[
+O(K^2)
+\]
+puede ser totalmente viable.
+
+\textbf{Referencia Maratona}
+
+\textbf{2019 A -- Arte Valiosa}.
+
+Los sensores son discos.
+
+Dos sensores se unen cuando:
+\[
+(x_i-x_j)^2+(y_i-y_j)^2
+\le
+(r_i+r_j)^2.
+\]
+
+Luego cada componente sabe si toca izquierda/derecha/arriba/abajo.
+
+Una componente que conecta ciertos pares de paredes bloquea el camino.
+
+\textbf{Alarma mental}
+
+Obstaculos geometricos + ``existe un camino libre''
+$\Rightarrow$
+a veces es mas facil estudiar \textbf{conectividad de los obstaculos} que buscar el camino directamente.

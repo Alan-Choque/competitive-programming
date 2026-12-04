@@ -1,0 +1,108 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N$ ciudades etiquetadas y queremos construir exactamente
+$N-1$ carreteras de forma que todas las ciudades queden conectadas.
+
+Ademas, ninguna ciudad puede tener grado mayor que $K$.
+
+Contar cuantos arboles etiquetados cumplen esa restriccion, modulo
+$10^9+7$.
+
+\textbf{Entrada:}
+
+Dos enteros $N$ y $K$, con $1\le N\le100$ y $1\le K\le N$.
+
+\textbf{Salida:}
+
+Cantidad de arboles etiquetados con grado maximo a lo sumo $K$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 3
+
+Salida:
+16
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Un grafo conectado con $N$ vertices y $N-1$ aristas es un arbol.
+
+Para contar arboles etiquetados, la representacion de Pruefer elimina
+la estructura complicada del arbol y la convierte en una secuencia de
+longitud $N-2$.
+
+En una secuencia de Pruefer:
+
+\[
+deg(v)=1+freq(v).
+\]
+
+Por tanto,
+
+\[
+deg(v)\le K
+\iff
+freq(v)\le K-1.
+\]
+
+Ahora solo debemos contar secuencias de longitud $N-2$ sobre $N$
+simbolos donde cada simbolo aparece como maximo $K-1$ veces.
+
+\textbf{Tecnica:}
+
+DP combinatoria sobre cuantas posiciones de la secuencia ya fueron
+ocupadas.
+
+Sea
+
+\[
+dp[j]
+\]
+
+la cantidad de secuencias parciales despues de procesar algunos
+vertices y usando exactamente $j$ posiciones.
+
+Para el siguiente vertice elegimos que aparezca $c$ veces,
+$0\le c\le K-1$.
+
+Sus $c$ copias pueden intercalarse con las $j$ posiciones anteriores
+de
+
+\[
+\binom{j+c}{c}
+\]
+
+formas.
+
+Entonces:
+
+\[
+ndp[j+c]
++=
+dp[j]\binom{j+c}{c}.
+\]
+
+La respuesta es $dp[N-2]$ despues de procesar los $N$ vertices.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se cuentan arboles etiquetados.
+    \item Hay restricciones sobre grados.
+    \item Aparece ``$N$ vertices, $N-1$ aristas y conectado''.
+    \item Pruefer suele convertir restricciones de grado en restricciones de frecuencia.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N^2K)$ tiempo en la implementacion directa y $O(N^2)$ para
+precalcular binomiales.
+
+\textbf{Problemas relacionados:}
+
+Cayley, secuencias de Pruefer y DP de frecuencias acotadas.

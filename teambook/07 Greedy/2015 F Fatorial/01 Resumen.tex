@@ -1,0 +1,150 @@
+\textbf{Rating estimado:} 1100
+
+\textbf{Enunciado resumido:}
+
+Dado un entero:
+
+\[
+1\le N\le10^5,
+\]
+
+queremos escribirlo como suma de factoriales positivos:
+
+\[
+N=a_1!+a_2!+\cdots+a_k!.
+\]
+
+Un mismo factorial puede aparecer varias veces.
+
+Debemos minimizar la cantidad total de terminos $k$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+10
+
+Salida:
+3
+\end{verbatim}
+
+porque:
+
+\[
+10=3!+2!+2!.
+\]
+
+Para:
+
+\[
+25=4!+1!,
+\]
+
+la respuesta es $2$.
+
+\textbf{Patron escondido:}
+
+Las denominaciones disponibles son:
+
+\[
+1!,2!,3!,4!,\ldots
+=
+1,2,6,24,120,\ldots
+\]
+
+y satisfacen:
+
+\[
+(k+1)!=(k+1)\cdot k!.
+\]
+
+Esto significa que usar:
+
+\[
+k+1
+\]
+
+copias de $k!$ nunca puede ser optimo, porque esas copias pueden
+reemplazarse por una sola copia de $(k+1)!$.
+
+Por tanto, en una solucion minima, la cantidad de monedas $k!$ es como
+maximo $k$.
+
+Esa es exactamente la representacion que produce tomar siempre el
+factorial mas grande posible.
+
+\textbf{Tecnica:}
+
+Greedy de mayor factorial a menor.
+
+Precalculamos todos los factoriales:
+
+\[
+f_i=i!
+\]
+
+que no superan $N$.
+
+Luego recorremos de mayor a menor:
+
+\[
+take=
+\left\lfloor\frac{N}{f_i}\right\rfloor.
+\]
+
+Agregamos:
+
+\[
+take
+\]
+
+a la respuesta y hacemos:
+
+\[
+N\leftarrow N\bmod f_i.
+\]
+
+\textbf{Por que el greedy es optimo:}
+
+Supongamos que estamos considerando $k!$.
+
+Cualquier solucion que use al menos $k+1$ copias de $k!$ puede mejorar:
+
+\[
+(k+1)\cdot k!
+=
+(k+1)!.
+\]
+
+Reemplazamos $k+1$ terminos por uno solo.
+
+Entonces una solucion optima siempre usa la maxima cantidad posible de
+los factoriales grandes antes de pasar a los pequenos.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide representar un numero como suma de denominaciones.
+    \item Cada denominacion siguiente es multiplo exacto de la anterior.
+    \item Muchas copias de una denominacion pueden reemplazarse por una
+    sola denominacion superior.
+    \item Minimizar cantidad de terminos $\rightarrow$ intentar greedy
+    desde el valor mas grande.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Solo existen unos pocos factoriales menores que $10^5$.
+
+Tiempo:
+
+\[
+O(\log N)
+\]
+
+en la practica, y memoria $O(1)$.
+
+\textbf{Problemas relacionados:}
+
+Coin systems canonicos, representacion factorial y greedy de
+denominaciones divisibles.

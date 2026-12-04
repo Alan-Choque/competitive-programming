@@ -1,0 +1,74 @@
+\textbf{Rating estimado:} 1400
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ ciudades conectadas por carreteras bidireccionales. Entre cualquier par de ciudades existe exactamente un camino, por lo que la red es un \textbf{arbol}. La ciudad $1$ es la capital.
+
+Cada ciudad $i$ debe entregar $E_i$ kg de oro. Una carruaje parte de la capital, puede transportar como maximo $C$ kg y puede dejar oro temporalmente en cualquier ciudad. Al final, todo el oro debe quedar en la capital.
+
+Cada carretera tiene una longitud. Se pide la minima distancia total recorrida para recolectar todo el oro.
+
+\textbf{Entrada:}
+
+$N$ y la capacidad $C$. Luego los $N$ valores $E_i$ y las $N-1$ carreteras $(u,v,w)$ del arbol.
+
+\textbf{Salida:}
+
+La minima distancia total que debe recorrer la carruaje.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 10
+10 10 12
+1 2 5
+2 3 7
+
+Salida:
+58
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+En un arbol, todo el oro de un subarbol tiene que cruzar exactamente la arista que conecta ese subarbol con su padre.
+
+Por eso podemos calcular la contribucion de cada arista \textbf{independientemente}.
+
+\textbf{Tecnica:}
+
+Enraizamos el arbol en la capital $1$ y hacemos DFS.
+
+Sea $S_v$ la cantidad total de oro dentro del subarbol de $v$. Para mover todo ese oro a traves de la arista que conecta $v$ con su padre hacen falta
+
+\[
+\left\lceil \frac{S_v}{C} \right\rceil
+\]
+
+viajes de subida cargados.
+
+Cada uno de esos viajes requiere haber cruzado antes la misma arista hacia abajo. Si la longitud de la arista es $w$, su contribucion minima es
+
+\[
+2w\left\lceil \frac{S_v}{C} \right\rceil.
+\]
+
+Sumamos esta cantidad para todas las aristas.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item La red tiene camino unico entre cada par de vertices: es un arbol.
+    \item Hay recursos distribuidos en vertices que deben terminar en la raiz.
+    \item Existe una capacidad maxima por viaje.
+    \item Todo lo que esta en un subarbol esta obligado a cruzar su arista hacia el padre.
+    \item Intentar planificar la ruta completa es innecesario; pensar primero en cuantas veces debe cruzarse cada arista.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo y $O(N)$ memoria.
+
+\textbf{Problemas hermanos:}
+
+Problemas de transporte sobre arboles donde la contribucion de una arista depende de la suma, cantidad o demanda de su subarbol.

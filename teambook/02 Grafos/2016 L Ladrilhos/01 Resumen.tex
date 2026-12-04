@@ -1,0 +1,77 @@
+\textbf{Rating estimado:} 1200
+
+\textbf{Enunciado resumido:}
+
+Tenemos un mosaico de $H\times L$. Cada celda contiene una color o es un agujero, representado por 0.
+Todos los agujeros deben cubrirse usando ladrillos de una unica color.
+La color elegida puede ser una color ya existente o una color completamente nueva.
+
+Una region monocromatica es una componente conexa por lados de celdas de la misma color.
+Debemos elegir la color de los agujeros de manera que el tamano de la menor region monocromatica
+sea lo menor posible.
+
+\textbf{Entrada:}
+
+$1\le H,L\le200$. Luego una matriz de colores; 0 representa un agujero.
+
+\textbf{Salida:}
+
+El menor tamano posible de una region monocromatica.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 6
+2 2 2 2 0 2
+2 2 2 0 2 2
+2 2 2 2 0 2
+
+Salida:
+1
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Como esta permitido escoger una color \textbf{nueva}, nunca necesitamos fusionar los agujeros con
+componentes de colores originales.
+
+Si pintamos todos los agujeros con una nueva color:
+
+\begin{itemize}
+    \item las componentes originales quedan exactamente iguales;
+    \item los agujeros forman sus propias componentes por adyacencia;
+    \item escoger una color existente solo puede fusionar componentes y aumentar tamanos, nunca crear una
+    componente menor.
+\end{itemize}
+
+Por lo tanto, la estrategia optima es tratar el valor 0 simplemente como otra color y buscar la menor
+componente conexa de toda la grilla.
+
+\textbf{Tecnica:}
+
+Flood Fill con BFS o DFS sobre la matriz.
+
+Para cada celda no visitada recorremos toda su componente de igual valor, contamos su tamano y
+actualizamos el minimo global.
+
+\textbf{Senales para reconhecerlo:}
+
+\begin{itemize}
+    \item Grilla con regiones definidas por misma color y adyacencia por lados.
+    \item Se permite usar una categoria/color nueva que no interactua con las existentes.
+    \item Fusionar componentes solo puede aumentar su tamano.
+    \item Pensar en componentes conexas antes de probar cada color por separado.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Cada celda se visita una sola vez:
+
+\[
+O(HL).
+\]
+
+\textbf{Problemas hermanos:}
+
+Problemas clasicos de flood fill, componentes conexas en grillas y conteo de regiones.

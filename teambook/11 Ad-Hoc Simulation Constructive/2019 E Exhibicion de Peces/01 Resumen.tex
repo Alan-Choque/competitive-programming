@@ -1,0 +1,332 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+Hay:
+
+\[
+2\le N\le3000
+\]
+
+tanques. En cada tanque conocemos la cantidad de peces machos $M_i$ y
+hembras $F_i$.
+
+Inicialmente se garantiza que nunca existe un tanque con machos y cero
+hembras:
+
+\[
+M_i=0
+\quad\text{o}\quad
+F_i>0.
+\]
+
+Cada noche podemos mover exactamente un pez de un tanque a otro.
+
+Si al terminar una noche algun tanque tiene por lo menos un macho y
+ninguna hembra, al dia siguiente uno de esos machos se transforma en
+hembra.
+
+Queremos convertir todos los machos en hembras usando la menor cantidad
+posible de movimientos.
+
+\textbf{Que se pide realmente:}
+
+Cada macho debe transformarse exactamente una vez.
+
+Como solo movemos un pez por noche, en una sola noche como maximo podemos
+provocar una nueva transformacion.
+
+Por tanto, si existen:
+
+\[
+M=\sum_i M_i
+\]
+
+machos en total, necesitamos al menos:
+
+\[
+M
+\]
+
+movimientos.
+
+La idea es considerar esos $M$ movimientos como el costo inevitable y
+minimizar solamente los \textbf{movimientos extra}.
+
+\textbf{Patron escondido: reactor y donador.}
+
+Un tanque que contiene machos puede tratarse de dos formas.
+
+\textbf{1. Usarlo como reactor.}
+
+Si tiene:
+
+\[
+m>0,\qquad f>0,
+\]
+
+para poder provocar mutaciones dentro de ese tanque necesitamos dejarlo
+temporalmente con una sola hembra.
+
+Mover afuera:
+
+\[
+f-1
+\]
+
+hembras cuesta exactamente:
+
+\[
+f-1
+\]
+
+movimientos extra.
+
+Una vez que queda una hembra, podemos repetir:
+
+\begin{itemize}
+    \item mover esa hembra fuera;
+    \item el tanque queda con machos y cero hembras;
+    \item uno de sus machos muta;
+    \item vuelve a quedar una hembra disponible.
+\end{itemize}
+
+Cada macho restante se transforma con un movimiento productivo.
+
+Por tanto, usar el tanque como reactor cuesta extra:
+
+\[
+f-1.
+\]
+
+\textbf{2. Usarlo como donador.}
+
+Podemos sacar sus $m$ machos y enviarlos a otro reactor.
+
+Eso evita pagar las $f-1$ hembras del tanque, pero mover cada macho hacia
+otro lugar puede representar costo extra.
+
+\textbf{Caso importante: existen tanques vacios.}
+
+Sea:
+
+\[
+E=
+\#\{i:M_i=0,\ F_i=0\}.
+\]
+
+Un tanque inicialmente vacio puede recibir un macho y, esa misma noche,
+ese macho muta inmediatamente.
+
+Por tanto cada tanque vacio puede absorber \textbf{gratis} un macho de
+un tanque donador.
+
+Si elegimos un conjunto $D$ de tanques como donadores y:
+
+\[
+M_D=\sum_{i\in D}M_i,
+\]
+
+entonces el costo extra es:
+
+\[
+\sum_{i\notin D}(F_i-1)
++
+M_D-\min(E,M_D).
+\]
+
+Definimos:
+
+\[
+A=\sum_{M_i>0}(F_i-1)
+\]
+
+y para cada tanque:
+
+\[
+\Delta_i=M_i-(F_i-1).
+\]
+
+Entonces:
+
+\[
+extra
+=
+A+
+\sum_{i\in D}\Delta_i
+-
+\min(E,M_D).
+\]
+
+Solo nos interesa conocer $M_D$ hasta superar $E$, asi que hacemos una
+DP con estados:
+
+\[
+0,1,\ldots,E,E+1,
+\]
+
+donde $E+1$ significa ``ya superamos $E$''.
+
+\textbf{DP para E > 0:}
+
+\[
+dp[w]
+=
+\text{menor suma de }\Delta_i
+\text{ obteniendo }w\text{ machos donadores},
+\]
+
+con la cantidad de machos saturada en $E+1$.
+
+Para cada tanque elegimos:
+
+\begin{itemize}
+    \item reactor: no cambia $w$;
+    \item donador: sumamos $\Delta_i$ y:
+    \[
+    w\leftarrow\min(E+1,w+M_i).
+    \]
+\end{itemize}
+
+Al final:
+
+\[
+extra
+=
+A+
+\min_w
+\left(
+dp[w]-\min(E,w)
+\right).
+\]
+
+\textbf{Caso sin tanques vacios.}
+
+Si no existe ningun tanque vacio, ya no tenemos conversiones gratis.
+
+Hay dos subcasos.
+
+\textbf{A. Existe algun tanque sin machos y con hembras.}
+
+Ese tanque puede actuar como deposito.
+
+Para cada tanque con machos elegimos:
+
+\begin{itemize}
+    \item reactor: costo $F_i-1$;
+    \item donador: costo $M_i$.
+\end{itemize}
+
+Debemos garantizar al menos un reactor.
+
+Tambien existe la alternativa de convertir todos los tanques con machos
+en donadores y preparar como reactor uno de los tanques que solo tiene
+hembras.
+
+\textbf{B. Todos los tanques tienen machos.}
+
+Necesitamos por lo menos:
+
+\begin{itemize}
+    \item un reactor;
+    \item un donador.
+\end{itemize}
+
+El tanque donador, una vez que pierde todos sus machos, se convierte en
+el deposito para los movimientos del reactor.
+
+Esto se resuelve con una DP de solo cuatro estados:
+
+\[
+(hasDonor,\ hasReactor).
+\]
+
+\textbf{Tecnica principal:}
+
+Ad-Hoc estructural + DP sobre pocos estados / capacidad pequena.
+
+La idea fuerte no es la implementacion de la DP, sino descubrir primero
+que:
+
+\[
+\boxed{\text{respuesta}=
+\text{numero de machos}
++
+\text{movimientos extra}}
+\]
+
+y que cada tanque con machos puede verse como ``reactor'' o ``donador''.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide minimizar operaciones, pero existe un numero evidente de
+    operaciones inevitables.
+    \item Conviene separar:
+    \[
+    costo\ obligatorio+costo\ extra.
+    \]
+    \item Cada objeto puede adoptar uno de pocos roles globales.
+    \item Un recurso pequeno, como la cantidad de tanques vacios, permite
+    saturar la DP y evitar depender de la suma total de peces.
+\end{itemize}
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Tenemos maquinas con tareas pendientes y supervisores.
+
+Una maquina solo procesa una tarea cuando temporalmente queda sin
+supervisor. Podemos mover una persona por turno.
+
+Algunas estaciones estan vacias y pueden absorber una tarea gratis la
+primera vez.
+
+La optimizacion vuelve a consistir en decidir que maquinas usamos como
+``procesadoras'' y cuales vaciamos como ``donadoras''.
+
+\textbf{Trampa comun:}
+
+Pensar que cada tanque puede optimizarse de manera independiente.
+
+Los tanques vacios son un recurso global: sus beneficios deben repartirse
+entre los tanques donadores.
+
+Otra trampa es hacer DP sobre la cantidad total de peces, que puede ser
+enorme. Solo necesitamos distinguir hasta:
+
+\[
+E\le N\le3000.
+\]
+
+\textbf{Complejidad:}
+
+Cuando hay tanques vacios:
+
+\[
+O(NE)
+\]
+
+tiempo y:
+
+\[
+O(E)
+\]
+
+memoria.
+
+En los otros casos:
+
+\[
+O(N)
+\]
+
+tiempo y memoria adicional constante.
+
+\textbf{Que debo aprender:}
+
+En problemas de movimientos minimos, primero busca una cota inferior
+inevitable.
+
+Si puedes construir una solucion que paga esa cota mas un pequeno costo
+de preparacion, normalmente la parte dificil del problema se reduce a
+optimizar solo ese costo extra.

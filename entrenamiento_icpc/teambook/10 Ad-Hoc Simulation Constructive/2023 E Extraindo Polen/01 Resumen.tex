@@ -1,0 +1,75 @@
+\textbf{Rating estimado: 1500}
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ flores. La abeja que esta al frente de la fila siempre visita una flor con la maxima cantidad actual de polen.
+
+Si una flor contiene $X$ granos, la abeja recoge la suma de los digitos de $X$ y la flor queda con
+\[
+X-\operatorname{digitSum}(X).
+\]
+
+Gertrude ocupa la posicion $K$ de la fila. Hay que determinar cuanto polen recoge en su turno.
+
+\textbf{Entrada:}
+
+$N \le 10^6$, $K \le 10^9$ y cada cantidad inicial $F_i \le 10^6$.
+
+\textbf{Salida:}
+
+La cantidad de polen recogida por la abeja numero $K$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 3
+22 15 7 2 1
+
+Salida:
+6
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Supongamos que el maximo actual es $X$ y existen $C$ flores con exactamente ese valor. Las siguientes $C$ abejas que procesen ese nivel obtendran exactamente la misma cantidad
+\[
+\operatorname{digitSum}(X),
+\]
+porque mientras quede una flor con valor $X$, ninguna flor menor puede ser elegida.
+
+Despues de ese bloque de $C$ turnos, todas esas flores pasan al mismo nuevo valor
+\[
+X-\operatorname{digitSum}(X).
+\]
+
+Por tanto, no hay que simular abeja por abeja. Podemos mover de golpe toda la frecuencia de un valor al siguiente valor menor.
+
+\textbf{Tecnica:}
+
+Simulacion por lotes / compresion por frecuencias.
+
+Como $F_i \le 10^6$, mantenemos \texttt{cnt[x]} y recorremos $x$ de mayor a menor. Si \texttt{cnt[x]=c}:
+\begin{itemize}
+    \item si $K \le c$, Gertrude cae dentro de este bloque y la respuesta es la suma de digitos de $x$;
+    \item en otro caso, restamos $c$ a $K$ y agregamos esas $c$ flores a \texttt{cnt[x-digitSum(x)]}.
+\end{itemize}
+
+La transicion siempre disminuye el valor, asi que el nuevo estado sera procesado mas adelante en el mismo recorrido descendente.
+
+\textbf{Senales para reconocerlo:}
+\begin{itemize}
+    \item Siempre se elige el elemento de valor maximo.
+    \item Hay demasiadas operaciones para simularlas una por una.
+    \item Muchos elementos pueden compartir exactamente el mismo estado.
+    \item Elementos iguales realizan la misma transicion.
+    \item La transicion es monotona hacia valores menores.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $V=10^6$. El costo es $O(N+V\log V)$ en el peor caso si contamos el costo de la suma de digitos, y la memoria es $O(V)$.
+
+\textbf{Problemas relacionados:}
+
+Este patron aparece cuando una priority queue tendria que ejecutar una cantidad enorme de operaciones, pero los valores posibles son pequenos y muchos objetos son indistinguibles.

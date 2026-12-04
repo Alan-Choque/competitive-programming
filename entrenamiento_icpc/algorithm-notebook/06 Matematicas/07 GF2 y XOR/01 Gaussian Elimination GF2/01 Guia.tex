@@ -1,0 +1,73 @@
+\textbf{Que resuelve}
+
+Sistemas lineales donde todas las operaciones son modulo 2.
+
+Variables:
+\[
+x_i\in\{0,1\}.
+\]
+
+Una ecuacion:
+\[
+x_1\oplus x_3\oplus x_7=b.
+\]
+
+XOR es suma modulo 2.
+
+\textbf{Ventaja}
+
+Con \texttt{bitset}, una fila completa puede eliminarse con:
+\[
+row_i \mathbin{\hat{=}} row_j.
+\]
+
+\textbf{Complejidad}
+
+Conceptualmente:
+\[
+O(N^3).
+\]
+
+Con bitsets:
+aproximadamente:
+\[
+O\left(\frac{N^3}{wordsize}\right).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item restricciones par/impar;
+\item XOR de variables;
+\item luces/interruptores;
+\item exactamente una cantidad impar de condiciones verdaderas;
+\item variables booleanas y ecuaciones simultaneas.
+\end{itemize}
+
+\textbf{Detectar inconsistencia}
+
+Una fila:
+\[
+0=1
+\]
+significa que no existe solucion.
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 M -- Modificando SAT}.
+
+La condicion ``exactamente 1 o 3 literales verdaderos'' en clausulas de tamaño $\le3$ significa:
+\[
+\text{cantidad impar de verdaderos}.
+\]
+
+Cada clausula se convierte en una ecuacion XOR.
+
+\textbf{Otra referencia}
+
+\textbf{2020 K -- Ka entre Nos} transforma restricciones de cantidad impar de vecinos en el mismo tipo de sistema GF(2).
+
+\textbf{Regla mental}
+
+Booleanos + paridad global
+$\Rightarrow$ intentar escribir las restricciones como XOR antes de buscar 2-SAT/DP.

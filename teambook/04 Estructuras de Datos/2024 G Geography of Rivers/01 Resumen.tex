@@ -1,0 +1,195 @@
+\textbf{Rating estimado:} 2600
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N\le10^5$ fuentes de rios. La fuente $i$ produce inicialmente
+$l_i$ litros y su nombre es $i$.
+
+Los rios se fusionan de dos en dos formando un arbol binario. Al unir
+dos rios:
+
+\begin{itemize}
+    \item sus volumenes se suman;
+    \item el nombre resultante es el nombre del rio con mayor volumen;
+    \item si los volumenes empatan, gana el menor nombre.
+\end{itemize}
+
+Despues llegan $Q\le10^5$ lluvias. Una operacion $(n_i,q_i)$ aumenta
+permanentemente en $q_i$ litros la fuente $n_i$.
+
+Debemos imprimir el nombre del rio que llega al mar inicialmente y
+despues de cada update.
+
+\textbf{Patron escondido:}
+
+Cada nodo interno compara solamente los volumenes totales de sus dos
+hijos.
+
+Sea $h(v)$ el hijo pesado de $v$ segun el \textbf{tamano estructural}
+del subarbol, y $l(v)$ el otro hijo. Esta eleccion es estatica y se usa
+solo para Heavy-Light Decomposition.
+
+Definimos:
+
+\[
+diff_v=
+volume(l(v))-volume(h(v)).
+\]
+
+Entonces:
+
+\begin{itemize}
+    \item $diff_v>0$: gana el hijo liviano;
+    \item $diff_v<0$: gana el hijo pesado;
+    \item $diff_v=0$: gana el menor nombre entre ambos.
+\end{itemize}
+
+Una actualizacion de una fuente modifica todos los ancestros, pero HLD
+hace que esos cambios tengan una forma muy simple.
+
+\textbf{Que ocurre dentro de una cadena pesada:}
+
+Supongamos que la actualizacion sigue las aristas pesadas de una cadena.
+
+En todos esos nodos la fuente actualizada pertenece al hijo pesado, por
+lo que:
+
+\[
+diff_v\leftarrow diff_v-q.
+\]
+
+Eso es un \textbf{range add} sobre un prefijo de la cadena.
+
+Cuando saltamos de una cadena hacia su padre, la cadena anterior era un
+hijo liviano de ese padre. Por tanto, en ese unico nodo:
+
+\[
+diff_p\leftarrow diff_p+q,
+\]
+
+mientras que en todos los nodos que estan por encima de $p$ dentro de
+su cadena vuelve a ocurrir:
+
+\[
+diff_v\leftarrow diff_v-q.
+\]
+
+Cada update se descompone en $O(\log N)$ modificaciones de rango/punto.
+
+\textbf{Como obtener el ganador de una cadena:}
+
+Consideremos una cadena de arriba hacia abajo.
+
+Si algun nodo tiene
+
+\[
+diff_v>0,
+\]
+
+su hijo liviano reemplaza completamente al ganador que venia desde
+abajo.
+
+Por eso el ganador final queda determinado por el
+\textbf{primer nodo desde arriba con $diff>0$}.
+
+Si existe tal nodo $g$, el ganador base es el nombre actual del hijo
+liviano de $g$.
+
+Si no existe, el ganador base es la hoja al final de la cadena.
+
+Solo falta resolver los empates. Los nodos por encima de $g$ tienen
+$diff\le0$. Cada nodo con
+
+\[
+diff=0
+\]
+
+puede reemplazar el nombre por el menor entre el actual y el nombre de
+su hijo liviano.
+
+Por tanto necesitamos, antes de $g$, el menor nombre asociado a una
+posicion cuyo $diff$ sea exactamente $0$.
+
+\textbf{Tecnica:}
+
+Heavy-Light Decomposition + Segment Tree con lazy propagation.
+
+Cada posicion correspondiente a un nodo interno guarda:
+
+\begin{itemize}
+    \item $diff_v$;
+    \item el nombre actual del ganador de su hijo liviano.
+\end{itemize}
+
+Cada nodo del Segment Tree mantiene:
+
+\[
+maxDiff
+\]
+
+del rango y, entre las posiciones que alcanzan ese maximo,
+
+\[
+minName.
+\]
+
+Esto permite:
+
+\begin{itemize}
+    \item range add sobre $diff$;
+    \item cambiar el nombre de un hijo liviano en un punto;
+    \item encontrar la primera posicion con $diff>0$;
+    \item consultar si en un prefijo el maximo es $0$ y, en ese caso,
+    obtener el menor nombre de los empates.
+\end{itemize}
+
+Despues de recomputar el ganador de una cadena, si su cabeza es un hijo
+liviano de otra cadena, actualizamos el nombre guardado en su padre y
+continuamos hacia arriba.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Tree DP dinamica con point updates en hojas.
+    \item Recalcular hasta la raiz puede costar altura $O(N)$.
+    \item Elegir un hijo pesado convierte la dependencia principal en una cadena.
+    \item El estado del padre puede verse como una funcion del estado del hijo pesado.
+    \item Un update sobre un camino se convierte en range updates por HLD.
+    \item Se necesita encontrar el primer punto donde una desigualdad cambia de signo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Cada update atraviesa como maximo $O(\log N)$ cadenas.
+
+En cada cadena hacemos $O(1)$ operaciones de Segment Tree:
+
+\[
+O(\log N).
+\]
+
+Por tanto:
+
+\[
+O(\log^2 N)
+\]
+
+por lluvia.
+
+Construccion:
+
+\[
+O(N).
+\]
+
+Memoria:
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Dynamic Tree DP, Heavy-Light Decomposition, range add + first position
+satisfying a condition y mantenimiento dinamico de torneos sobre un
+arbol.

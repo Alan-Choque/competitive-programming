@@ -1,0 +1,159 @@
+\textbf{Rating estimado:} 1200
+
+\textbf{Enunciado resumido:}
+
+Tenemos un polinomio:
+
+\[
+P(x)=\sum_i a_ix^i,
+\qquad
+a_i\in\{0,1\},
+\]
+
+de grado:
+
+\[
+0\le N\le20.
+\]
+
+Repetimos las siguientes operaciones hasta obtener:
+
+\[
+P(x)=1.
+\]
+
+Si existe termino constante, multiplicamos por $(x+1)$ y luego sumamos
+$1$. Si algun coeficiente resultante vale $2$, ese termino se elimina.
+
+Si no existe termino constante, dividimos todo el polinomio por $x$.
+
+Debemos contar cuantas operaciones se realizan.
+
+\textbf{Entrada:}
+
+La primera linea contiene el grado $N$.
+
+La segunda contiene:
+
+\[
+a_N,a_{N-1},\ldots,a_0,
+\]
+
+todos iguales a $0$ o $1$, con $a_N=1$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+1 0 0 1
+
+Salida:
+11
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Los coeficientes solo pueden ser $0$ o $1$, y cuando aparece un
+coeficiente $2$ desaparece.
+
+Eso significa que todas las operaciones se realizan sobre:
+
+\[
+GF(2).
+\]
+
+Por tanto, el polinomio puede representarse directamente con una
+bitmask:
+
+\[
+bit_i=1
+\iff
+x^i\text{ esta presente}.
+\]
+
+\textbf{Caso 1: no hay termino constante.}
+
+Si el bit $0$ es cero, dividir entre $x$ resta $1$ a todos los
+exponentes:
+
+\[
+mask\leftarrow mask>>1.
+\]
+
+\textbf{Caso 2: hay termino constante.}
+
+Sobre $GF(2)$:
+
+\[
+P(x)(x+1)=xP(x)+P(x).
+\]
+
+Multiplicar por $x$ es un shift:
+
+\[
+xP(x)\longleftrightarrow mask<<1.
+\]
+
+Sumar polinomios sobre $GF(2)$ es XOR:
+
+\[
+xP(x)+P(x)
+\longleftrightarrow
+(mask<<1)\oplus mask.
+\]
+
+Finalmente sumamos $1$:
+
+\[
+mask\leftarrow(mask<<1)\oplus mask\oplus1.
+\]
+
+\textbf{Tecnica:}
+
+Simulacion con operaciones de bits.
+
+Mientras:
+
+\[
+mask\ne1:
+\]
+
+\begin{itemize}
+    \item si:
+    \[
+    mask\&1,
+    \]
+    aplicamos:
+    \[
+    mask=(mask<<1)\oplus mask\oplus1;
+    \]
+    \item si no:
+    \[
+    mask>>=1.
+    \]
+\end{itemize}
+
+Cada iteracion cuenta como una operacion.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Polinomios con coeficientes solamente $0/1$.
+    \item $1+1$ se elimina $\rightarrow$ trabajar modulo $2$.
+    \item Multiplicar por $x$ $\rightarrow$ shift.
+    \item Sumar sobre $GF(2)$ $\rightarrow$ XOR.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+El grado inicial es como maximo $20$, por lo que toda la representacion
+cabe comodamente en un entero de 64 bits.
+
+La simulacion es extremadamente pequena para los limites.
+
+\textbf{Que debo aprender:}
+
+Un polinomio binario muchas veces no necesita una estructura de
+polinomios: puede ser literalmente un entero cuyos bits son sus
+coeficientes.

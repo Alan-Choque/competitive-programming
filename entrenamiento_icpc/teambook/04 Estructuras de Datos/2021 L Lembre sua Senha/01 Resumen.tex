@@ -1,0 +1,185 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+La contraseña es una cadena binaria de longitud
+
+\[
+N\le3\cdot10^5.
+\]
+
+Algunas posiciones ya son conocidas como \texttt{0} o \texttt{1}, y
+otras son \texttt{?}.
+
+Ademas se dan
+
+\[
+M\le3\cdot10^5
+\]
+
+intervalos $[l,r]$ que deben ser palindromos.
+
+Contar cuantas contraseñas binarias satisfacen todas las restricciones,
+modulo $10^9+7$.
+
+\textbf{Patron escondido:}
+
+Cada palindromo solo impone igualdades:
+
+\[
+s_l=s_r,\quad
+s_{l+1}=s_{r-1},\ldots
+\]
+
+Por tanto, al final solo necesitamos conocer las componentes de
+posiciones que estan obligadas a ser iguales.
+
+El problema seria trivial con DSU si pudieramos agregar todas esas
+igualdades una por una, pero un intervalo puede tener longitud
+$O(N)$.
+
+La clave es unir \textbf{intervalos completos} usando doubling.
+
+\textbf{Truco de invertir una copia:}
+
+Creamos dos copias conceptuales de la cadena:
+
+\begin{itemize}
+    \item copia normal;
+    \item copia invertida.
+\end{itemize}
+
+La posicion $i$ de la copia normal y la posicion $N-1-i$ de la copia
+invertida representan la misma variable.
+
+Entonces decir que $[l,r]$ es palindromo equivale a exigir que los
+intervalos
+
+\[
+[l,r]
+\]
+
+de la copia normal y
+
+\[
+[N-1-r,\;N-1-l]
+\]
+
+de la copia invertida sean iguales posicion por posicion.
+
+\textbf{Tecnica:}
+
+DSU por niveles de potencias de dos.
+
+Para cada nivel $k$ creamos un nodo por cada bloque de longitud
+
+\[
+2^k
+\]
+
+en ambas copias.
+
+Unir dos nodos del nivel $k$ significa:
+
+\[
+\text{estos dos bloques completos son iguales}.
+\]
+
+Para imponer igualdad entre dos intervalos de longitud $L$, sea
+
+\[
+k=\lfloor\log_2L\rfloor,\qquad B=2^k.
+\]
+
+Basta unir:
+
+\begin{itemize}
+    \item los bloques de longitud $B$ que comienzan en ambos intervalos;
+    \item los bloques de longitud $B$ que terminan en ambos intervalos.
+\end{itemize}
+
+Como $2B\ge L$, esos dos bloques cubren todo el intervalo.
+
+Despues de procesar todas las restricciones, propagamos desde niveles
+grandes hacia niveles pequenos.
+
+Si dos bloques de longitud $2^k$ son iguales, entonces tambien son
+iguales sus primeras mitades y sus segundas mitades:
+
+\[
+[a,a+2^k-1]
+=
+[b,b+2^k-1]
+\]
+
+implica
+
+\[
+[a,a+2^{k-1}-1]
+=
+[b,b+2^{k-1}-1]
+\]
+
+y
+
+\[
+[a+2^{k-1},a+2^k-1]
+=
+[b+2^{k-1},b+2^k-1].
+\]
+
+Al llegar al nivel $0$ tenemos exactamente las componentes de
+posiciones individuales.
+
+\textbf{Conteo final:}
+
+Para cada componente:
+
+\begin{itemize}
+    \item si contiene un \texttt{0} y un \texttt{1}, la respuesta es $0$;
+    \item si contiene algun valor conocido, queda fijada;
+    \item si todas sus posiciones eran \texttt{?}, aporta un factor $2$.
+\end{itemize}
+
+Si existen $C$ componentes libres:
+
+\[
+ans=2^C\bmod(10^9+7).
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Muchas restricciones de igualdad entre posiciones de intervalos.
+    \item Aplicar cada igualdad individualmente seria cuadratico.
+    \item Comparar intervalos posicion por posicion.
+    \item Restricciones de palindromo pueden convertirse en igualdad contra una copia invertida.
+    \item ``Unir rangos enteros'' + muchas consultas $\rightarrow$ doubling/DSU por bloques.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Hay
+
+\[
+O(N\log N)
+\]
+
+bloques en total.
+
+Tiempo:
+
+\[
+O((N\log N+M)\alpha(N)).
+\]
+
+Memoria:
+
+\[
+O(N\log N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Range equality constraints, DSU doubling y propagacion de equivalencias
+de bloques.

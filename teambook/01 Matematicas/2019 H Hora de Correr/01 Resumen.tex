@@ -1,0 +1,68 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+Vinicius correra $V$ vueltas en una pista que tiene $N$ senales igualmente espaciadas por vuelta.
+Debe saber cuantas senales necesita haber pasado para garantizar que completo al menos
+$10\%,20\%,\ldots,90\%$ del entrenamiento.
+
+\textbf{Entrada:}
+
+Dos enteros $V$ y $N$, con $1 \le V,N \le 10^4$.
+
+\textbf{Salida:}
+
+Nueve enteros: la cantidad minima de senales necesarias para alcanzar al menos
+$10\%,20\%,\ldots,90\%$ del entrenamiento.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 17
+
+Salida:
+6 11 16 21 26 31 36 41 46
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Porcentaje discreto $\rightarrow$ techo de una fraccion.
+
+El entrenamiento completo equivale a pasar por $V\cdot N$ senales. Para el porcentaje
+$i\cdot10\%$ necesitamos el menor entero no menor que
+
+\[
+\frac{iVN}{10}.
+\]
+
+\textbf{Tecnica:}
+
+Matematica directa usando division entera con techo:
+
+\[
+\left\lceil \frac{x}{10}\right\rceil=\frac{x+9}{10}.
+\]
+
+Para $i=1,\ldots,9$ imprimimos
+
+\[
+\left\lceil\frac{iVN}{10}\right\rceil.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide alcanzar al menos cierto porcentaje de una cantidad discreta.
+    \item La respuesta debe ser un numero entero minimo.
+    \item No hace falta simular vueltas ni posiciones.
+    \item Buscar una expresion con techo antes de implementar ciclos complejos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(1)$: solo se calculan nueve valores.
+
+\textbf{Problemas hermanos:}
+
+Problemas de porcentajes discretos, cuotas minimas y division entera con techo.

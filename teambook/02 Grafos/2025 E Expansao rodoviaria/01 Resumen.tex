@@ -1,0 +1,132 @@
+\textbf{Rating estimado:} 2700
+
+\textbf{Enunciado resumido:}
+
+La red original era un arbol $T$: entre cualquier par de ciudades
+existia exactamente un camino.
+
+Luego se agrego una carretera entre cada par de ciudades cuya distancia
+en $T$ era exactamente $2$.
+
+Hoy conocemos solamente el grafo resultante $G$.
+
+Debemos decidir si existe algun arbol $T$ tal que
+
+\[
+G=T^2,
+\]
+
+donde $T^2$ conecta dos vertices si su distancia en $T$ es $1$ o $2$.
+Si existe, debemos imprimir cualquiera de esos arboles.
+
+\textbf{Entrada:}
+
+$3\le N\le10^5$, $2\le M\le4\cdot10^5$.
+
+El grafo actual es simple, no dirigido y conexo.
+
+\textbf{Salida:}
+
+Las $N-1$ aristas de un posible arbol original, o \texttt{*} si no
+existe.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 3
+1 2
+3 2
+1 3
+
+Una salida posible:
+1 2
+1 3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+El grafo dado es el \emph{cuadrado de un arbol}.
+
+Si $h(u,v)$ es la distancia en el arbol y $g(u,v)$ la distancia en el
+grafo cuadrado, entonces
+
+\[
+g(u,v)=\left\lceil\frac{h(u,v)}2\right\rceil.
+\]
+
+Ademas, cuando $g(u,v)\ge2$:
+
+\begin{itemize}
+    \item si el shortest path en $G$ es unico, entonces
+    $h(u,v)=2g(u,v)$;
+    \item si hay mas de un shortest path, entonces
+    $h(u,v)=2g(u,v)-1$.
+\end{itemize}
+
+Esto permite recuperar distancias exactas del arbol desde vertices
+suficientemente alejados.
+
+\textbf{Tecnica:}
+
+Hay tres casos.
+
+\textbf{1. $G$ es completo.}
+
+Entonces un arbol estrella genera exactamente ese grafo. Elegimos
+cualquier vertice como centro.
+
+\textbf{2. El arbol tiene diametro $3$.}
+
+El arbol es una doble estrella: existen exactamente dos centros
+universales y todos los demas vertices son hojas conectadas a uno de
+ellos.
+
+Reconstruimos ambos grupos y verificamos el candidato.
+
+\textbf{3. Diametro al menos $4$.}
+
+Tomamos un vertice no universal $s$ y hacemos BFS en $G$ contando,
+hasta $2$, cuantos shortest paths llegan a cada vertice.
+
+Para vertices a distancia al menos $2$ en $G$, recuperamos su distancia
+exacta en $T$. Elegimos un vertice $u$ mas lejano; es extremo de un
+diametro.
+
+Repetimos desde $u$ para obtener el otro extremo $v$, y luego desde
+$v$.
+
+Con las distancias desde ambos extremos recuperamos la biparticion del
+arbol. En un arbol:
+
+\begin{itemize}
+    \item distancia $1$ conecta colores opuestos;
+    \item distancia $2$ conecta el mismo color.
+\end{itemize}
+
+Por eso, una vez conocida la biparticion, las aristas originales son
+exactamente las aristas de $G$ que conectan colores distintos.
+
+Finalmente verificamos que el candidato tenga $N-1$ aristas, sea
+conexo y que su cuadrado sea exactamente $G$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item El grafo actual se obtiene agregando aristas entre vertices a distancia $2$.
+    \item Se pide reconstruir la estructura original.
+    \item La operacion descrita es literalmente elevar un grafo al cuadrado.
+    \item En arboles, las distancias y la biparticion contienen mucha informacion.
+    \item Siempre verificar la reconstruccion al final.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N+M)$ esperado, mas orden/hash para verificar las aristas del
+cuadrado. Como el grafo dado tiene $M\le4\cdot10^5$, la verificacion
+tambien es lineal en el tamano de la entrada.
+
+\textbf{Problemas relacionados:}
+
+Reconstruccion de arboles, graph powers, diametro de arbol y
+biparticion recuperada mediante paridad de distancias.

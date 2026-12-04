@@ -1,0 +1,72 @@
+\textbf{Convolucion}
+
+Dados:
+\[
+A(x)=\sum a_ix^i,
+\qquad
+B(x)=\sum b_jx^j,
+\]
+su producto tiene:
+\[
+C_k=\sum_{i+j=k}a_i b_j.
+\]
+
+Calcularlo directamente cuesta:
+\[
+O(NM).
+\]
+
+FFT/NTT reduce a:
+\[
+O(N\log N).
+\]
+
+\textbf{Por que NTT}
+
+NTT es una FFT sobre un campo modular.
+
+Con:
+\[
+MOD=998244353
+\]
+y raiz primitiva:
+\[
+G=3,
+\]
+podemos hacer convoluciones exactas modulo $MOD$ sin error floating point.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item polinomios de grado $10^5$;
+\item doble suma donde el termino depende de $i+j$ o $i-j$;
+\item correlacion de strings/secuencias por desplazamiento;
+\item matching masivo de posiciones.
+\end{itemize}
+
+\textbf{Transformar una doble suma}
+
+Si aparece:
+\[
+c_k=\sum_i a_i b_{k-i},
+\]
+eso es literalmente convolucion.
+
+\textbf{Matching de strings}
+
+Podemos codificar posiciones y usar convolucion para contar coincidencias para todos los shifts simultaneamente.
+
+\textbf{Referencias Maratona}
+
+\textbf{2023 K -- k pra Mais k pra Menos [avanzado]}.
+
+Taylor Shift produce una suma con binomiales que, tras multiplicar por factoriales, se convierte en convolucion NTT.
+
+\textbf{2017 L -- Laboratorio de Biotecnologia [avanzado]} usa autocorrelacion/NTT para procesar coincidencias masivas.
+
+\textbf{Regla del notebook}
+
+NTT es una biblioteca reusable. No intentaremos reconstruirla desde cero bajo presion; debemos reconocer:
+\begin{quote}
+esto es una convolucion.
+\end{quote}

@@ -1,0 +1,78 @@
+\textbf{Que es}
+
+Una DP 1D usa un estado principal como posicion, tiempo, cantidad o indice.
+
+Ejemplo general:
+\[
+dp[i] = \text{mejor/cantidad de formas usando el prefijo }1..i.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item secuencia;
+\item decisiones locales;
+\item el estado siguiente depende de posiciones anteriores;
+\item ``maximo/minimo/cantidad de formas hasta i''.
+\end{itemize}
+
+\textbf{Ejemplo clasico: subir escaleras}
+
+Si desde una posicion podemos avanzar 1 o 2:
+\[
+dp[i]=dp[i-1]+dp[i-2].
+\]
+
+Base:
+\[
+dp[0]=1.
+\]
+
+\textbf{Version de optimizacion}
+
+Si $dp[i]$ depende solo de las ultimas $K$ posiciones, puede no ser necesario guardar todo el arreglo.
+
+Ejemplo:
+\[
+dp[i]=f(dp[i-1],dp[i-2]).
+\]
+
+Solo necesitamos dos variables.
+
+\textbf{Como decidir el orden}
+
+La transicion debe usar estados ya calculados.
+
+Si $dp[i]$ depende de indices menores, recorrer de izquierda a derecha.
+
+\textbf{Error comun}
+
+Definir:
+\begin{quote}
+dp[i] = respuesta hasta i
+\end{quote}
+sin especificar si $i$ esta incluido, si se uso exactamente $i$, si es maximo o cantidad, etc.
+
+La definicion debe ser precisa.
+
+\textbf{Referencia Maratona}
+
+\textbf{2016 I -- Isosceles}.
+
+Dos DP lineales:
+\[
+L[i]=\min(A_i,L[i-1]+1),
+\]
+\[
+R[i]=\min(A_i,R[i+1]+1).
+\]
+
+La mejor altura con pico en $i$ es:
+\[
+\min(L[i],R[i]).
+\]
+
+\textbf{Pista de reconocimiento}
+
+Restriccion desde la izquierda + restriccion simetrica desde la derecha
+$\Rightarrow$ dos pasadas DP.

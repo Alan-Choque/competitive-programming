@@ -1,0 +1,94 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+Hay una grilla de $N\times M$ arboles, separados una unidad.
+Se quiere elegir un par de arboles cuya distancia este entre $L$ y $R$.
+El segmento entre ambos no puede contener ningun otro arbol de la grilla.
+Contar todos los pares validos modulo $10^9+7$.
+
+\textbf{Entrada:}
+
+$N,M,L,R$, con $1\le N,M,L,R\le 10^5$ y $L\le R$.
+
+\textbf{Salida:}
+
+Cantidad de pares de arboles validos modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+2 3 1 4
+
+Salida:
+13
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Dos puntos de una grilla con desplazamiento $(dx,dy)$ tienen otro punto
+entero estrictamente entre ellos si y solo si
+
+\[
+\gcd(|dx|,|dy|)>1.
+\]
+
+Por tanto, el segmento es valido exactamente cuando el vector desplazamiento
+es \textbf{primitivo}: $\gcd(|dx|,|dy|)=1$.
+
+Para $dx,dy>0$, un desplazamiento fijo aparece
+
+\[
+(N-dx)(M-dy)
+\]
+
+veces por cada pendiente, y existen dos pendientes simetricas.
+
+\textbf{Tecnica:}
+
+Inversion de Mobius.
+
+La condicion $\gcd(dx,dy)=1$ se reemplaza por
+
+\[
+[\gcd(dx,dy)=1]=\sum_{d\mid dx,\ d\mid dy}\mu(d).
+\]
+
+Para cada $d$, escribimos $dx=da$, $dy=db$ y contamos todos los pares
+que satisfacen
+
+\[
+d^2(a^2+b^2)\le T.
+\]
+
+Esto permite contar todos los vectores primitivos con distancia al cuadrado
+menor o igual a un limite $T$ en aproximadamente $O(K\log K)$,
+donde $K=\min(N,M,R)$.
+
+Las direcciones horizontales y verticales se tratan aparte: el unico
+desplazamiento primitivo sobre un eje tiene longitud $1$.
+
+La respuesta final es
+
+\[
+F(R^2)-F(L^2-1).
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Puntos de una grilla y un segmento que no puede contener otros puntos enteros.
+    \item Aparece naturalmente $\gcd(dx,dy)=1$.
+    \item Hay que sumar sobre muchisimos pares de desplazamientos.
+    \item Una condicion de coprimalidad dentro de una suma suele sugerir Mobius.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Aproximadamente $O(K\log K)$ tiempo y $O(K)$ memoria.
+
+\textbf{Patron reutilizable:}
+
+Contar objetos coprimos con pesos: reemplazar el indicador de coprimalidad
+por una suma con la funcion de Mobius.

@@ -1,0 +1,93 @@
+\textbf{Que resuelve}
+
+Tenemos intervalos:
+\[
+(start_i,end_i,value_i).
+\]
+
+Queremos elegir un subconjunto de intervalos sin solapamientos maximizando el beneficio total.
+
+\textbf{Idea}
+
+Ordenar por tiempo de finalizacion.
+
+Para cada intervalo $i$, encontrar:
+\[
+prev[i]
+=
+\text{ultimo intervalo que termina antes de que i empiece}.
+\]
+
+Entonces:
+\[
+dp[i]
+=
+\max(
+dp[i-1],
+value_i + dp[prev[i]]).
+\]
+
+\textbf{Complejidad}
+
+Ordenamiento:
+\[
+O(N\log N).
+\]
+
+Cada \texttt{prev[i]} con binary search:
+\[
+O(\log N).
+\]
+
+Total:
+\[
+O(N\log N).
+\]
+
+\textbf{Compatibilidad en el borde}
+
+Leer con cuidado si:
+\[
+end_j \le start_i
+\]
+es compatible o si debe ser:
+\[
+end_j < start_i.
+\]
+
+Ese detalle cambia \texttt{upper\_bound}/\texttt{lower\_bound}.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item trabajos/eventos con inicio y fin;
+\item no se pueden superponer;
+\item cada intervalo tiene beneficio;
+\item maximizar ganancia.
+\end{itemize}
+
+\textbf{Version con categorias pequenas}
+
+Si ademas debemos visitar tipos/categorias y hay pocos:
+\[
+dp[i][mask].
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 F -- Festival}.
+
+Sin la condicion extra seria Weighted Interval Scheduling.
+
+Como hay $\le10$ escenarios y debemos visitar todos, agrega:
+\[
+mask=\text{escenarios ya visitados}.
+\]
+
+Resultado:
+Weighted Interval Scheduling + Bitmask DP.
+
+\textbf{Regla mental}
+
+Intervalos + beneficio + no solapar
+$\Rightarrow$ pensar inmediatamente en ordenar por final y buscar el intervalo compatible anterior.

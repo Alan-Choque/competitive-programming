@@ -1,0 +1,96 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+Se lanzara la misma moneda $N$ veces, pero la moneda puede tener cualquier probabilidad de cara.
+Cada secuencia binaria de longitud $N$ puede asignarse a Carla, a Daniel o quedar sin asignar.
+Los conjuntos de Carla y Daniel deben ser no vacios y, sin importar el sesgo de la moneda,
+ambos deben tener exactamente la misma probabilidad total de ganar.
+
+Determinar el minimo numero de secuencias que deben quedar sin asignar.
+
+\textbf{Entrada:}
+
+Un entero $N$, con $2 \le N \le 10^{18}$.
+
+\textbf{Salida:}
+
+El minimo numero de cadenas binarias sin asignar.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+8
+
+Salida:
+2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Agrupar resultados por cantidad de unos.
+
+Si una secuencia contiene exactamente $k$ unos y la probabilidad de obtener un uno es $p$,
+su probabilidad es
+
+\[
+p^k(1-p)^{N-k}.
+\]
+
+Todas las $\binom Nk$ cadenas con el mismo $k$ tienen exactamente la misma probabilidad.
+Para que Carla y Daniel tengan la misma probabilidad para \textbf{cualquier} $p$, en cada grupo
+$k$ debemos asignar la misma cantidad de cadenas a cada jugador.
+
+Por tanto:
+
+\begin{itemize}
+    \item si $\binom Nk$ es par, podemos repartir todo el grupo en partes iguales;
+    \item si $\binom Nk$ es impar, al menos una cadena de ese grupo debe quedar sin usar.
+\end{itemize}
+
+La respuesta es entonces la cantidad de coeficientes impares en la fila $N$ del triangulo de Pascal.
+
+\textbf{Tecnica:}
+
+Teorema de Lucas modulo $2$.
+
+Lucas dice que
+
+\[
+\binom Nk \equiv 1 \pmod 2
+\]
+
+si y solo si cada bit encendido de $k$ tambien esta encendido en $N$; es decir, $k$ es un
+submask de $N$.
+
+Si $N$ tiene $b$ bits encendidos, existen exactamente
+
+\[
+2^b
+\]
+
+submasks. Por lo tanto,
+
+\[
+\boxed{\text{respuesta}=2^{\operatorname{popcount}(N)}}.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item La respuesta debe funcionar para cualquier probabilidad $p$.
+    \item Muchas secuencias distintas tienen la misma probabilidad porque solo importa cuantas caras/cruces contienen.
+    \item Aparecen cantidades $\binom Nk$ y solo interesa su paridad.
+    \item $N$ es enorme ($10^{18}$), por lo que no se puede recorrer la fila de Pascal.
+    \item Paridad de binomiales + bits suele indicar Lucas modulo $2$.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(1)$ en practica; $O(\log N)$ para contar los bits de $N$.
+
+\textbf{Problemas hermanos:}
+
+Problemas donde se pregunta cuantos coeficientes impares tiene una fila del triangulo de Pascal,
+submasks de un numero y aplicaciones de Lucas modulo $2$.

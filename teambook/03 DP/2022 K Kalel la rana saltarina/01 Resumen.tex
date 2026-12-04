@@ -1,0 +1,150 @@
+\textbf{Rating estimado:} 2700
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ piedras en linea, con
+
+\[
+1\le N\le10^9.
+\]
+
+Kalel comienza en la piedra $1$ y quiere llegar exactamente a la
+piedra $N$.
+
+Existen $M\le10^5$ tipos de salto. El tipo $j$:
+
+\begin{itemize}
+    \item avanza $d_j$ posiciones, con $1\le d_j\le10$;
+    \item consume $p_j$ energia, con $0\le p_j\le K$.
+\end{itemize}
+
+Tenemos
+
+\[
+K\le400.
+\]
+
+Contar secuencias de saltos que llegan exactamente a $N$ gastando como
+maximo $K$ energia, modulo $10^9$.
+
+\textbf{Patron escondido:}
+
+Para cada posicion podemos guardar un polinomio en una variable $x$:
+
+\[
+F_n(x)=
+\sum_{e=0}^{K}
+ways(n,e)x^e,
+\]
+
+donde el coeficiente de $x^e$ cuenta las formas de llegar a esa
+posicion gastando exactamente $e$ energia.
+
+Para cada distancia $d\in[1,10]$ construimos otro polinomio:
+
+\[
+P_d(x)=
+\sum_{p=0}^{K}
+cnt(d,p)x^p,
+\]
+
+donde $cnt(d,p)$ es la cantidad de tipos de salto con esa distancia y
+ese costo.
+
+La recurrencia es:
+
+\[
+F_n(x)
+=
+\sum_{d=1}^{10}
+P_d(x)F_{n-d}(x)
+\pmod{x^{K+1}}.
+\]
+
+Es una recurrencia lineal de orden $10$, pero sus valores no son
+numeros: son \textbf{polinomios truncados}.
+
+\textbf{Tecnica:}
+
+Matrix Exponentiation sobre el anillo
+
+\[
+R=
+(\mathbb{Z}/10^9\mathbb{Z})[x]/(x^{K+1}).
+\]
+
+El estado mantiene los ultimos $10$ polinomios:
+
+\[
+[F_{t-9},F_{t-8},\ldots,F_t].
+\]
+
+La matriz de transicion:
+
+\begin{itemize}
+    \item desplaza los nueve estados anteriores;
+    \item calcula el nuevo $F$ usando los polinomios $P_1,\ldots,P_{10}$.
+\end{itemize}
+
+Inicialmente:
+
+\[
+F_0(x)=1,
+\qquad
+F_n(x)=0\ \text{para }n<0.
+\]
+
+La piedra $N$ esta a distancia $N-1$ de la inicial, por lo que
+elevamos la matriz a
+
+\[
+N-1.
+\]
+
+Todas las multiplicaciones de polinomios se truncan al grado $K$.
+
+Finalmente sumamos los coeficientes:
+
+\[
+\sum_{e=0}^{K}[x^e]F_{N-1}(x).
+\]
+
+\textbf{Por que cabe:}
+
+La matriz tiene tamano fijo $10\times10$ y solo necesitamos
+$O(\log N)$ multiplicaciones de matrices.
+
+El costo fuerte esta en multiplicar polinomios de grado como maximo
+$400$, pero la constante del estado es pequena y el limite de tiempo
+del problema permite la implementacion directa.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Posicion enorme: $N$ llega a $10^9$.
+    \item Saltos cortos: $d_j\le10$.
+    \item Recurso pequeno: energia $K\le400$.
+    \item Contar por energia sugiere que cada estado sea un polinomio/generating function.
+    \item Recurrencia fija + indice enorme $\rightarrow$ Matrix Exponentiation.
+    \item Matriz cuyos elementos son polinomios: exponentiar sobre un anillo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Con multiplicacion directa de polinomios:
+
+\[
+O(10^3K^2\log N)
+\]
+
+en la forma mas directa de la exponenciacion matricial.
+
+En la practica muchas entradas de la matriz empiezan vacias y el estado
+es de tamano constante.
+
+\textbf{Problemas hermanos:}
+
+2014 F -- Teletransporte y 2019 K -- Keep Calm y Vende Globos.
+
+La diferencia es que aqui cada ``numero'' de la recurrencia se convierte
+en un polinomio para recordar un segundo recurso: la energia.

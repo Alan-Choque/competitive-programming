@@ -1,0 +1,70 @@
+\textbf{Patron}
+
+Tenemos elementos que llegan en cierto orden.
+
+Cada elemento necesita un recurso en un estado compatible.
+
+Podemos:
+\begin{itemize}
+\item reutilizar un recurso existente;
+\item o crear uno nuevo.
+\end{itemize}
+
+Si reutilizar no empeora el estado futuro respecto a crear uno nuevo, debemos reutilizar.
+
+\textbf{Idea de dominancia}
+
+Supongamos que para procesar el elemento actual necesitamos un recurso en estado $x$.
+
+Si ya existe uno:
+\begin{itemize}
+\item usarlo consume/reemplaza exactamente ese recurso;
+\item crear uno nuevo deja el antiguo sin aprovechar y aumenta la cantidad total.
+\end{itemize}
+
+Entonces crear uno nuevo esta dominado.
+
+\textbf{Estructuras frecuentes}
+
+\begin{itemize}
+\item \texttt{map} de estado $\to$ cantidad;
+\item \texttt{multiset};
+\item min-heap/max-heap;
+\item buckets si los estados son pequenos.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 E -- Eliminando Globos}.
+
+Una flecha que impacta un globo a cierta altura continua a una altura menor.
+
+Al procesar un globo:
+\begin{itemize}
+\item si ya hay una flecha exactamente en su altura, reutilizarla;
+\item si no, disparar una nueva.
+\end{itemize}
+
+Reutilizar una flecha existente siempre domina crear otra.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``minimo numero de recursos'' creados;
+\item recursos cambian de estado despues de usarse;
+\item el procesamiento tiene un orden fijo;
+\item existe una compatibilidad exacta o por rango.
+\end{itemize}
+
+\textbf{Version por rango}
+
+Si cualquier recurso con estado $\le x$ sirve, puede convenir elegir el mayor compatible:
+\[
+\texttt{upper\_bound(x)}-1.
+\]
+
+Eso es un greedy tipo best-fit.
+
+\textbf{Regla mental}
+
+Si una opcion reutiliza algo que ya pagamos y deja el mismo futuro que crear uno nuevo, reutilizar es obligatorio en una solucion optima.

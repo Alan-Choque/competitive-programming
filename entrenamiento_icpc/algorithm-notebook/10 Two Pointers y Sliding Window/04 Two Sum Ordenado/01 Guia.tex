@@ -1,0 +1,86 @@
+\textbf{Problema}
+
+Dado un arreglo ordenado:
+\[
+a_0\le a_1\le\cdots\le a_{N-1},
+\]
+buscar dos indices:
+\[
+l<r
+\]
+tales que:
+\[
+a[l]+a[r]=X.
+\]
+
+\textbf{Two Pointers}
+
+Inicialmente:
+\[
+l=0,\quad r=N-1.
+\]
+
+Si:
+\[
+a[l]+a[r]<X,
+\]
+necesitamos una suma mayor:
+\[
+l++.
+\]
+
+Si:
+\[
+a[l]+a[r]>X,
+\]
+necesitamos una suma menor:
+\[
+r--.
+\]
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+Si primero debemos ordenar:
+\[
+O(N\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item arreglo ordenado;
+\item buscar pareja;
+\item suma/condicion monotona entre extremos.
+\end{itemize}
+
+\textbf{Contar parejas}
+
+Con duplicados, puede ser necesario contar bloques de valores iguales en vez de mover solo un paso.
+
+\textbf{3SUM}
+
+Podemos fijar un elemento:
+\[
+i
+\]
+y usar Two Pointers sobre el resto.
+
+Complejidad:
+\[
+O(N^2)
+\]
+despues de ordenar.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema puro de Two Sum.
+
+Se incluye porque la estructura:
+\begin{quote}
+un extremo aumenta la expresion y el otro la disminuye
+\end{quote}
+es una de las señales basicas de Two Pointers.

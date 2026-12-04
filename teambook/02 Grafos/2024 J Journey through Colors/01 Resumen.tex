@@ -1,0 +1,113 @@
+\textbf{Rating estimado:} 2400
+
+\textbf{Enunciado resumido:}
+
+Tenemos un grafo no dirigido con $N\le1000$ ciudades y $M\le1000$
+aristas. Cada arista posee un color.
+
+Debemos encontrar un circuito que:
+
+\begin{itemize}
+    \item use cada arista exactamente una vez;
+    \item empiece y termine en la misma ciudad;
+    \item nunca use dos aristas consecutivas del mismo color;
+    \item tambien tenga colores distintos entre la ultima y la primera arista.
+\end{itemize}
+
+Si es imposible, imprimir $-1$.
+
+\textbf{Patron escondido:}
+
+Sin colores seria simplemente un circuito de Euler.
+
+En un circuito de Euler, cada vez que llegamos a un vertice por una
+arista debemos salir por otra. Por eso, en cada vertice las aristas
+incidentes pueden verse como \textbf{parejas de transicion}.
+
+Para respetar los colores, las dos aristas de cada pareja deben tener
+colores distintos.
+
+\textbf{Condiciones necesarias:}
+
+\begin{enumerate}
+    \item Todas las aristas deben pertenecer a una sola componente conexa.
+    \item Todo vertice debe tener grado par.
+    \item Para cada vertice $v$ y color $c$:
+    \[
+    deg_c(v)\le \frac{deg(v)}{2}.
+    \]
+\end{enumerate}
+
+La tercera condicion es necesaria porque cada arista de un color debe
+emparejarse con una arista de otro color.
+
+Estas condiciones tambien son suficientes.
+
+\textbf{Tecnica:}
+
+Primero, para cada vertice ordenamos sus aristas incidentes por color.
+Si el grado es $2h$, emparejamos
+
+\[
+i \leftrightarrow i+h.
+\]
+
+La condicion de frecuencia maxima garantiza que los colores de cada
+pareja son distintos.
+
+Estas parejas producen una descomposicion de todas las aristas en uno
+o varios circuitos Eulerianos correctamente coloreados.
+
+Si aparecen varios circuitos, los fusionamos.
+
+Dos circuitos que comparten un vertice tienen en ese vertice dos pares
+
+\[
+(a,b),\qquad(c,d)
+\]
+
+con colores distintos dentro de cada par.
+
+Podemos reemplazarlos por una de las dos conexiones cruzadas
+
+\[
+(a,c),(b,d)
+\]
+
+o
+
+\[
+(a,d),(b,c).
+\]
+
+Al menos una de ellas mantiene colores distintos, y el cambio fusiona
+los dos circuitos en uno solo.
+
+Procesamos estas fusiones con DSU sobre los circuitos iniciales.
+
+Finalmente recorremos las transiciones resultantes para recuperar un
+unico circuito que utiliza las $M$ aristas.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item ``Usar cada arista exactamente una vez'' $\rightarrow$ Euler.
+    \item Restricciones entre aristas consecutivas $\rightarrow$ transiciones locales en vertices.
+    \item En cada vertice hay que emparejar aristas incidentes.
+    \item Una categoria/color no puede ocupar mas de la mitad del grado.
+    \item Varios circuitos locales pueden fusionarse cambiando dos parejas.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(M\log M + N + M)$.
+
+\textbf{Problemas relacionados:}
+
+Circuito de Euler con restricciones locales, transition systems y
+properly-colored Euler tours.
+
+\textbf{Problema hermano:}
+
+2025 D -- Dominos, donde la historia vuelve a esconder condiciones
+Eulerianas.

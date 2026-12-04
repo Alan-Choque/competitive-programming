@@ -1,0 +1,89 @@
+\textbf{Que resuelve}
+
+Un DAG es un grafo dirigido sin ciclos.
+
+Al tener un orden topologico:
+
+\[
+u\to v
+\Rightarrow
+u\text{ aparece antes que }v,
+\]
+
+podemos hacer DP en ese orden.
+
+\textbf{Ejemplos}
+
+\begin{itemize}
+\item camino mas largo en DAG;
+\item camino mas corto incluso con pesos negativos;
+\item cantidad de caminos;
+\item numero de formas de llegar;
+\item DP de dependencias.
+\end{itemize}
+
+\textbf{Camino mas largo}
+
+Inicializar:
+
+\[
+dp[s]=0.
+\]
+
+Procesar vertices en topological order.
+
+Para arista:
+
+\[
+u\to v
+\]
+
+de peso $w$:
+
+\[
+dp[v]
+=
+\max(dp[v],dp[u]+w).
+\]
+
+\textbf{Complejidad}
+
+Toposort:
+
+\[
+O(N+M).
+\]
+
+DP:
+
+\[
+O(N+M).
+\]
+
+Total:
+
+\[
+O(N+M).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item dependencias;
+\item precedencias;
+\item grafo dirigido sin ciclos;
+\item ``procesos que solo avanzan'';
+\item topological order ya aparece naturalmente.
+\end{itemize}
+
+\textbf{Relacion importante}
+
+Toposort no es solo para imprimir un orden.
+
+Muchas veces es el \textbf{orden correcto de una DP}.
+
+\textbf{Pesos negativos}
+
+En DAG, shortest path funciona igualmente con DP topologica porque no existen ciclos.
+
+No necesitamos Bellman--Ford si sabemos que el grafo es aciclico.

@@ -1,0 +1,90 @@
+\textbf{Rating estimado:} 2400
+
+\textbf{Enunciado resumido:}
+
+Tenemos un grafo no dirigido y ponderado que representa una caverna. Cada vertice pertenece a lo sumo a un ciclo; por lo tanto, el grafo tiene estructura de \emph{cactus}.
+
+Para cada consulta se da un vertice inicial $X$ y la longitud $M$ de la minhoca. Debe entrar por $X$, avanzar siempre hacia adelante y volver a salir por el mismo vertice sin que dos partes de su cuerpo ocupen simultaneamente el mismo tunel o salon. Se pide la distancia minima recorrida, o $-1$ si es imposible.
+
+\textbf{Entrada:}
+
+$S$ vertices, $T$ aristas ponderadas, con $T \le 2S$ y $S \le 10^4$. Luego hasta $100$ consultas $(X,M)$.
+
+\textbf{Salida:}
+
+Para cada consulta, la longitud minima de un recorrido valido que comienza y termina en $X$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+4 4
+1 2 12
+2 3 10
+3 4 8
+2 4 5
+3
+1 23
+4 10
+1 24
+
+Salida:
+47
+23
+-1
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Para regresar al mismo lugar sin dar marcha atras, necesariamente hay que alcanzar algun ciclo, dar una vuelta completa por ese ciclo y regresar por el camino de entrada.
+
+Si un ciclo $C$ tiene longitud $L_C$, solo sirve cuando
+
+\[
+L_C \ge M,
+\]
+
+porque al completar la vuelta la cola de la minhoca ya debe haber liberado el camino por el que entro.
+
+Si $d(X,C)$ es la menor distancia desde $X$ hasta cualquier vertice del ciclo, el costo usando ese ciclo es
+
+\[
+2d(X,C)+L_C.
+\]
+
+La respuesta es
+
+\[
+\min_{C:\,L_C\ge M}\left(2d(X,C)+L_C\right).
+\]
+
+\textbf{Tecnica:}
+
+\begin{enumerate}
+    \item Detectar los ciclos del cactus. Una forma robusta es encontrar componentes biconexas por aristas con Tarjan; cada componente con mas de una arista corresponde a un ciclo.
+    \item Guardar para cada ciclo su longitud total y sus vertices.
+    \item Para cada consulta, ejecutar Dijkstra desde $X$.
+    \item Para cada ciclo cuya longitud sea al menos $M$, tomar la menor distancia de Dijkstra a cualquiera de sus vertices y evaluar $2d+L_C$.
+\end{enumerate}
+
+Como cada vertice pertenece a lo sumo a un ciclo, la suma de tamanos de las listas de vertices de todos los ciclos es $O(S)$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item El grafo es un cactus: cada vertice pertenece como maximo a un ciclo.
+    \item Se necesita salir y regresar sin poder simplemente invertir el camino.
+    \item Una restriccion fisica de longitud se convierte en una condicion sobre el tamano del ciclo.
+    \item Una vez detectados los ciclos, la parte restante es distancia minima hasta un conjunto de vertices.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Preprocesamiento de ciclos: $O(S+T)$.
+
+Cada consulta: $O((S+T)\log S + S)$.
+
+Con $Q\le100$ y $T\le2S$, es suficientemente rapido.
+
+\textbf{Problemas hermanos:}
+
+Problemas de cactus, componentes biconexas, ciclos con arboles colgando y consultas que reducen el grafo a ``distancia hasta un ciclo valido''.

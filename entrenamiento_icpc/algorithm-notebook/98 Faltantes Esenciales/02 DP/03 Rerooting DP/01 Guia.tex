@@ -1,0 +1,83 @@
+\textbf{Que resuelve}
+
+Tenemos un arbol y queremos una respuesta para \textbf{cada posible raiz/nodo}.
+
+Calcular desde cero para cada nodo seria:
+
+\[
+O(N^2).
+\]
+
+Rerooting intenta obtener la respuesta de un hijo usando la respuesta del padre en $O(1)$ o costo pequeño.
+
+\textbf{Ejemplo clasico}
+
+Para cada nodo $u$:
+
+\[
+ans[u]
+=
+\sum_v dist(u,v).
+\]
+
+Primero rootear en 0.
+
+DFS 1 calcula:
+
+\[
+sub[u]=\text{tamaño del subarbol},
+\]
+
+y:
+
+\[
+ans[0]=\sum_v depth[v].
+\]
+
+Al mover la raiz de $u$ hacia hijo $v$:
+
+\begin{itemize}
+\item los $sub[v]$ nodos del subarbol de $v$ quedan una unidad mas cerca;
+\item los otros $N-sub[v]$ quedan una unidad mas lejos.
+\end{itemize}
+
+Entonces:
+
+\[
+ans[v]
+=
+ans[u]
+-sub[v]
++(N-sub[v]).
+\]
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item respuesta para todos los nodos;
+\item arbol;
+\item sabemos resolver para una raiz;
+\item cambiar raiz por una arista produce un ajuste local.
+\end{itemize}
+
+\textbf{Generalizacion}
+
+Muchos rerootings usan:
+
+\begin{itemize}
+\item DP descendente;
+\item contribucion ``desde arriba'';
+\item prefix/suffix de hijos cuando combinar no es invertible.
+\end{itemize}
+
+\textbf{Relacion con Tree DP}
+
+Tree DP calcula para una raiz fija.
+
+Rerooting reutiliza esas respuestas para todas las raices.

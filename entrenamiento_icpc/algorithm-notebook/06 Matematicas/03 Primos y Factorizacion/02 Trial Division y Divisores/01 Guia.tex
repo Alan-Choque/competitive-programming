@@ -1,0 +1,68 @@
+\textbf{Factorizacion por division de prueba}
+
+Para un solo numero $N$, probar divisores:
+\[
+p=2,3,\ldots,\lfloor\sqrt N\rfloor.
+\]
+
+Cada vez que $p\mid N$, dividir todas sus apariciones.
+
+Al final, si queda:
+\[
+N>1,
+\]
+ese resto es primo.
+
+\textbf{Complejidad}
+
+Peor caso:
+\[
+O(\sqrt N).
+\]
+
+Con:
+\[
+N\le10^{12},
+\]
+puede ser suficiente para pocas consultas.
+
+\textbf{Generar divisores}
+
+Si:
+\[
+N=p_1^{e_1}\cdots p_k^{e_k},
+\]
+cada divisor elige exponente:
+\[
+0\le a_i\le e_i.
+\]
+
+Cantidad de divisores:
+\[
+\tau(N)=\prod_i(e_i+1).
+\]
+
+Suma de divisores:
+\[
+\sigma(N)
+=
+\prod_i
+\frac{p_i^{e_i+1}-1}{p_i-1}.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``encontrar todos los divisores de C'';
+\item restricciones divisor/multiplo;
+\item contar divisores;
+\item valores hasta $10^9$/$10^{12}$ y pocas instancias.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2016 D -- Divisores}.
+
+Como el numero buscado debe dividir a $C$, no se busca sobre $1..C$: se enumeran solamente los divisores de $C$.
+
+\textbf{2017 D -- Despojados} usa la cantidad de factores primos distintos para contar subconjuntos de primos.

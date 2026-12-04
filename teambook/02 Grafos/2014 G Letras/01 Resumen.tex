@@ -1,0 +1,82 @@
+\textbf{Rating estimado:} 1700
+
+\textbf{Enunciado resumido:}
+
+Tenemos una grilla $N\times N$, $N\le100$. Cada celda contiene una de las letras $a,\ldots,j$, en minuscula o mayuscula.
+
+Queremos ir desde $(1,1)$ hasta $(N,N)$ moviendonos ortogonalmente. Un camino es valido si para ninguna de las diez letras aparecen en el mismo camino ambas versiones, minuscula y mayuscula.
+
+Se pide la longitud minima de un camino valido, o $-1$ si no existe.
+
+\textbf{Entrada:}
+
+Un entero $N$ y luego $N$ strings de longitud $N$.
+
+\textbf{Salida:}
+
+La cantidad minima de celdas de un camino consistente entre las dos esquinas, o $-1$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+6
+DdaAaA
+CBAcca
+eEaeeE
+bBbabB
+DbDdDc
+fFaAaC
+
+Salida:
+13
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La restriccion depende de una eleccion global muy pequena: para cada una de las diez letras podemos decidir que version esta permitida en el camino.
+
+Hay solamente
+
+\[
+2^{10}=1024
+\]
+
+formas de escoger, para cada letra, minuscula o mayuscula.
+
+Fijada una de esas elecciones, el problema deja de tener memoria: simplemente eliminamos todas las celdas cuya caja no coincide con la eleccion y buscamos el camino mas corto en la grilla restante.
+
+\textbf{Tecnica:}
+
+Enumeracion de estados globales pequenos + BFS.
+
+Para cada mascara de $10$ bits:
+
+\begin{itemize}
+    \item el bit $i$ indica si para la letra $i$ permitimos mayuscula o minuscula;
+    \item una celda es utilizable solo si coincide con la eleccion de su letra;
+    \item ejecutamos BFS desde la esquina superior izquierda hasta la inferior derecha;
+    \item tomamos el minimo entre las $1024$ respuestas.
+\end{itemize}
+
+No importa que un camino real no use alguna letra: alguna de las mascaras asignara arbitrariamente una caja a esa letra y representara igualmente ese camino.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Hay una restriccion global, pero solo involucra alrededor de $10$ decisiones binarias.
+    \item Una vez fijadas esas decisiones, el problema se convierte en un BFS normal.
+    \item Antes de crear un estado enorme por celda, preguntar si conviene enumerar primero todas las configuraciones globales pequenas.
+    \item $2^{10}$ por una grilla de $10^4$ celdas sigue siendo perfectamente viable.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(2^{10}N^2)
+\]
+
+con memoria $O(N^2)$.
+
+\textbf{Problemas hermanos:}
+
+Problemas de ``enumerar una mascara pequena y luego correr BFS/DFS'', restricciones globales binarias y grafos que se vuelven simples despues de fijar pocos parametros.

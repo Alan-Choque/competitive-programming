@@ -1,0 +1,68 @@
+\textbf{Que resuelve}
+
+Una Linear Basis sobre XOR mantiene un conjunto independiente de numeros binarios.
+
+Permite responder preguntas sobre el espacio generado por:
+\[
+a_{i_1}\oplus a_{i_2}\oplus\cdots.
+\]
+
+\textbf{Operaciones}
+
+\begin{itemize}
+\item insertar un vector/numero;
+\item saber si un valor puede generarse;
+\item obtener rango;
+\item maximizar XOR;
+\item contar cantidad de XOR distintos:
+\[
+2^{rank}.
+\]
+\end{itemize}
+
+\textbf{Insercion}
+
+Procesar bits de mayor a menor.
+
+Si el bit principal ya tiene vector base:
+\[
+x\leftarrow x\oplus basis[b].
+\]
+
+Si no:
+guardar $x$ como nuevo pivote.
+
+\textbf{Complejidad}
+
+Para enteros de 64 bits:
+\[
+O(64)
+\]
+por insercion/consulta.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item seleccionar subconjunto y hacer XOR;
+\item que XORs son alcanzables;
+\item independencia modulo 2;
+\item rango de vectores binarios.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2015 L -- Loteria}.
+
+Cada participante se reduce a un vector de paridades.
+
+Elegir un subconjunto y sumar modulo 2 equivale a XOR.
+
+El conjunto de resultados alcanzables es el span de esos vectores sobre GF(2).
+
+\textbf{Diferencia con Gaussian Elimination}
+
+Ambos trabajan sobre GF(2).
+
+Linear Basis es especialmente comoda cuando cada fila puede almacenarse como un entero de 64 bits y queremos operaciones de XOR/subset span.
+
+Gaussian con bitsets es mas general para sistemas grandes de ecuaciones booleanas.

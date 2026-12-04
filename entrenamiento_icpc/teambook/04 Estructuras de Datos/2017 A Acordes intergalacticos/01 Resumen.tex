@@ -1,0 +1,123 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^5$ teclas. Cada tecla contiene una nota entre $0$ y $8$.
+Inicialmente todas las teclas tienen nota $1$.
+
+Se procesan $Q\le10^5$ intervalos $[L,R]$.
+
+Para cada intervalo:
+
+\begin{enumerate}
+    \item se busca la nota mas frecuente dentro de $[L,R]$;
+    \item si hay empate, se elige la nota de mayor valor;
+    \item llamemos $f$ a esa nota;
+    \item todas las notas del intervalo se actualizan:
+    \[
+    nota \leftarrow (nota+f)\bmod 9.
+    \]
+\end{enumerate}
+
+Al final debemos imprimir la nota de cada tecla.
+
+\textbf{Entrada:}
+
+$N$, $Q$ y luego los $Q$ intervalos.
+
+\textbf{Salida:}
+
+Las $N$ notas finales, una por linea.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 3
+1 2
+0 4
+0 2
+
+Salida:
+5
+6
+6
+2
+2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada operacion necesita dos cosas sobre un intervalo:
+
+\begin{itemize}
+    \item conocer la frecuencia de cada una de solo $9$ categorias;
+    \item aplicar a todo el intervalo la misma rotacion modulo $9$.
+\end{itemize}
+
+Eso es exactamente una consulta de rango + actualizacion lazy.
+
+\textbf{Tecnica:}
+
+Segment Tree con Lazy Propagation.
+
+Cada nodo guarda:
+
+\[
+cnt[0],cnt[1],\ldots,cnt[8],
+\]
+
+donde $cnt[x]$ es la cantidad de teclas con nota $x$ dentro del
+segmento.
+
+Para consultar un intervalo, sumamos componente a componente los nueve
+contadores.
+
+La nota elegida es:
+
+\[
+f=\max\{x:cnt[x]=\max_j cnt[j]\}.
+\]
+
+Para actualizar todo el nodo con un desplazamiento $f$, no tocamos cada
+tecla. Solo rotamos el arreglo:
+
+\[
+newCnt[(x+f)\bmod9]=cnt[x].
+\]
+
+El lazy del nodo tambien se acumula:
+
+\[
+lazy\leftarrow(lazy+f)\bmod9.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Muchas consultas y actualizaciones sobre intervalos.
+    \item El valor de cada posicion pertenece a un alfabeto muy pequeno.
+    \item La consulta pide frecuencias/moda dentro de un rango.
+    \item La actualizacion aplica la misma permutacion a todos los valores del rango.
+    \item ``Pocas categorias + range update'' suele permitir guardar un vector pequeno por nodo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Cada consulta y cada actualizacion visita $O(\log N)$ nodos y cada nodo
+procesa solo $9$ valores:
+
+\[
+O(9Q\log N)=O(Q\log N).
+\]
+
+Memoria:
+
+\[
+O(9N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Segment Tree con histogramas, Lazy Propagation con permutaciones y
+actualizaciones ciclicas de categorias.

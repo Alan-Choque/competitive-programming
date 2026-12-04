@@ -1,0 +1,208 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+Tenemos una string $A$ de longitud
+
+\[
+N\le10^5
+\]
+
+y un conjunto de hasta $M\le10^4$ strings cuya longitud total es como
+maximo $10^5$.
+
+Para cada rotacion ciclica $B_i$ de $A$, definimos su puntuacion como
+la mayor longitud de una substring de $B_i$ que tambien aparezca como
+substring de alguna string del conjunto.
+
+Debemos encontrar la menor puntuacion entre todas las rotaciones de
+$A$.
+
+\textbf{Entrada:}
+
+$N$, $M$, la string $A$ y las $M$ strings del conjunto.
+
+\textbf{Salida:}
+
+La menor puntuacion posible entre las $N$ rotaciones ciclicas.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+7 3
+acmicpc
+acm
+icpc
+maratona
+
+Salida:
+3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Primero olvidamos las rotaciones.
+
+Construimos una estructura que responda, para cada posicion de una
+cadena, cual es la mayor substring que termina ahi y aparece en alguna
+de las strings del conjunto.
+
+Un Suffix Automaton construido sobre todas las strings permite calcular
+eso en tiempo lineal.
+
+Despues convertimos las rotaciones en ventanas de longitud $N$ sobre:
+
+\[
+A+A.
+\]
+
+Solo necesitamos las primeras $2N-1$ posiciones.
+
+\textbf{Paso 1: longest match por posicion.}
+
+Sea
+
+\[
+L[e]
+\]
+
+la mayor longitud de una substring que:
+
+\begin{itemize}
+    \item termina en la posicion $e$ de $A+A$;
+    \item aparece como substring de alguna string del conjunto $S$.
+\end{itemize}
+
+Construimos un Suffix Automaton de todas las strings de $S$, separadas
+por un caracter que nunca aparece en las consultas.
+
+Luego recorremos $A+A$ manteniendo el estado actual del automata y
+obtenemos todos los valores $L[e]$.
+
+\textbf{Paso 2: comprobar una longitud $X$.}
+
+Queremos saber si \textbf{todas} las rotaciones contienen alguna
+substring valida de longitud $X$.
+
+Si:
+
+\[
+L[e]\ge X,
+\]
+
+existe una substring valida de longitud $X$ que termina en $e$ y
+empieza en:
+
+\[
+t=e-X+1.
+\]
+
+Una rotacion que empieza en $s$ corresponde a la ventana:
+
+\[
+[s,s+N-1].
+\]
+
+Esa ventana contiene completamente la substring $[t,e]$ si:
+
+\[
+s\le t
+\]
+
+y
+
+\[
+e\le s+N-1.
+\]
+
+Por tanto, esa ocurrencia cubre todos los comienzos de rotacion:
+
+\[
+e-N+1
+\le
+s
+\le
+e-X+1.
+\]
+
+Intersectamos con:
+
+\[
+0\le s\le N-1.
+\]
+
+Cada ocurrencia genera asi un intervalo de comienzos de rotaciones para
+los cuales existe una substring valida de longitud $X$.
+
+Con un arreglo de diferencias marcamos todos esos intervalos.
+
+Si los $N$ comienzos quedan cubiertos, entonces:
+
+\[
+\min_i score(B_i)\ge X.
+\]
+
+\textbf{Paso 3: Binary Search.}
+
+La propiedad anterior es monotona:
+
+\begin{itemize}
+    \item si todas las rotaciones contienen una substring valida de
+    longitud $X$, tambien contienen una de cualquier longitud menor;
+    \item si falla para $X$, tambien falla para cualquier longitud mayor.
+\end{itemize}
+
+Buscamos por binary search el mayor $X$ que cubre todas las rotaciones.
+
+Ese $X$ es exactamente la menor puntuacion pedida.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pregunta por substrings comunes contra muchas strings.
+    \item La longitud total del diccionario es acotada $\rightarrow$
+    Suffix Automaton.
+    \item Rotaciones ciclicas $\rightarrow$ trabajar sobre $A+A$.
+    \item ``Existe una substring de longitud al menos $X$'' suele ser
+    monotono y habilita Binary Search.
+    \item Una ocurrencia afecta un intervalo completo de ventanas
+    $\rightarrow$ difference array.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Construir el Suffix Automaton:
+
+\[
+O\left(\sum |S_i|\right).
+\]
+
+Calcular $L[e]$ sobre $A+A$:
+
+\[
+O(N).
+\]
+
+Cada comprobacion del binary search:
+
+\[
+O(N).
+\]
+
+Total:
+
+\[
+O\left(\sum |S_i|+N\log N\right).
+\]
+
+Memoria:
+
+\[
+O\left(\sum |S_i|+N\right).
+\]
+
+\textbf{Problemas relacionados:}
+
+Suffix Automaton, longest common substring, cyclic strings y cobertura
+de ventanas mediante intervalos.

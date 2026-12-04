@@ -1,0 +1,77 @@
+\textbf{Rating estimado:} 1100
+
+\textbf{Enunciado resumido:}
+
+Dos jugadores construyen una secuencia creciente. El primero empieza diciendo $1$ o $2$.
+Luego se alternan y cada jugador debe sumar $1$ o $2$ al ultimo numero dicho.
+Quien diga exactamente $N$ gana.
+
+$N$ puede tener hasta $100$ digitos.
+Determinar si el primer jugador debe comenzar con $1$, con $2$, o si no puede forzar una victoria.
+
+\textbf{Entrada:}
+
+Un entero $N$, con $3\le N\le10^{100}$.
+
+\textbf{Salida:}
+
+$1$, $2$ o $0$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+9
+
+Salida:
+0
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Juego de sustraccion con movimientos $+1$ y $+2$.
+Las posiciones perdedoras aparecen periodicamente modulo $3$.
+
+\textbf{Tecnica:}
+
+Despues de que el primer jugador dice $s\in\{1,2\}$, le toca al segundo con distancia
+
+\[
+d=N-s
+\]
+
+hasta el objetivo.
+
+Para el jugador que tiene el turno, una distancia multiplo de $3$ es perdedora: cualquier movimiento deja una distancia congruente con $1$ o $2$, y el rival puede devolverla a multiplo de $3$.
+
+Por tanto el primer jugador quiere elegir $s$ tal que
+
+\[
+N-s\equiv0\pmod3.
+\]
+
+Entonces:
+
+\[
+N\bmod3=
+\begin{cases}
+1 &\Rightarrow s=1,\\
+2 &\Rightarrow s=2,\\
+0 &\Rightarrow \text{imposible ganar}.
+\end{cases}
+\]
+
+Como $N$ tiene hasta $100$ digitos, calculamos el resto modulo $3$ directamente sobre la cadena.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Juego de dos jugadores con el mismo conjunto pequeno de movimientos.
+    \item No hay azar ni informacion oculta.
+    \item Las posiciones ganadoras/perdedoras forman un patron modular.
+    \item El numero es gigantesco pero solo necesitamos un resto pequeno.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(|N|)$ tiempo y $O(1)$ memoria.

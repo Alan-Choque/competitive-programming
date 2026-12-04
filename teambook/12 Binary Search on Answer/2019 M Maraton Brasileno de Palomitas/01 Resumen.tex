@@ -1,0 +1,85 @@
+\textbf{Rating estimado: 1300}
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ bolsas de palomitas colocadas en una fila. La bolsa $i$ contiene $P_i$ palomitas.
+
+El equipo tiene $C$ competidores. Cada competidor debe comer una secuencia contigua de bolsas, aunque puede recibir una secuencia vacia. Una bolsa no puede dividirse entre varios competidores.
+
+Cada competidor puede comer como maximo $T$ palomitas por segundo y todos comen en paralelo. Hay que minimizar el tiempo necesario para terminar todas las bolsas.
+
+\textbf{Entrada:}
+
+$1 \le N,C \le 10^5$, $1 \le T \le 50$ y $1 \le P_i \le 10^4$.
+
+\textbf{Salida:}
+
+La cantidad minima entera de segundos necesaria para comer todas las palomitas.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 3 4
+5 8 3 10 7
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+En vez de intentar construir directamente la particion optima, fijamos una respuesta candidata $S$: ``¿es posible terminar en como maximo $S$ segundos?''.
+
+En $S$ segundos, cada competidor puede comer como maximo
+\[
+L=S\cdot T
+\]
+palomitas.
+
+Ahora el problema se convierte en decidir si el arreglo puede dividirse en como maximo $C$ segmentos contiguos, cada uno con suma a lo sumo $L$.
+
+La factibilidad es monotona:
+\begin{itemize}
+    \item si podemos terminar en $S$ segundos, tambien podemos terminar en cualquier tiempo mayor;
+    \item si no podemos terminar en $S$ segundos, ningun tiempo menor puede funcionar.
+\end{itemize}
+
+Por eso existe una frontera y podemos buscar el menor $S$ valido con Binary Search on Answer.
+
+\textbf{Tecnica:}
+
+Binary Search on Answer + greedy de particion.
+
+Para comprobar un tiempo $S$ recorremos las bolsas de izquierda a derecha y llenamos al competidor actual tanto como sea posible sin superar $S\cdot T$.
+
+Cuando la siguiente bolsa ya no cabe, comenzamos el segmento del siguiente competidor. Este greedy minimiza la cantidad de segmentos necesarios para una capacidad fija, porque cortar antes nunca permite usar menos segmentos.
+
+Si alguna bolsa individual tiene mas de $S\cdot T$ palomitas, la respuesta candidata es imposible inmediatamente.
+
+La funcion \texttt{ok(S)} es verdadera si el greedy necesita como maximo $C$ segmentos.
+
+\textbf{Senales para reconocerlo:}
+\begin{itemize}
+    \item Se pide minimizar el maximo tiempo/carga de varios trabajadores que trabajan en paralelo.
+    \item Los elementos deben conservar su orden y cada trabajador recibe un segmento contiguo.
+    \item Para una capacidad fija, verificar factibilidad es mucho mas facil que construir directamente el optimo.
+    \item Al aumentar el tiempo disponible, una solucion imposible nunca vuelve a hacerse imposible: aparece monotonicidad.
+    \item Frases como ``menor tiempo posible'', ``capacidad maxima por persona'' y ``dividir en a lo sumo $C$ grupos'' son senales clasicas de Binary Search on Answer.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Cada chequeo cuesta $O(N)$. La respuesta esta entre $0$ y
+\[
+\left\lceil\frac{\sum P_i}{T}\right\rceil,
+\]
+por lo que la complejidad total es
+\[
+O\left(N\log\frac{\sum P_i}{T}\right)
+\]
+tiempo y $O(1)$ memoria adicional.
+
+\textbf{Problemas relacionados:}
+
+2018 G -- Gasolina tambien busca el menor tiempo factible, pero su chequeo usa Max Flow en vez de greedy. Es un excelente ejemplo de que en Binary Search on Answer la parte importante es separar ``buscar la respuesta'' de ``comprobar una respuesta candidata''.

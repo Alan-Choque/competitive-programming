@@ -1,0 +1,125 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+Un album necesita $N$ figuritas para completarse.
+
+Cada paquete contiene una cantidad aleatoria uniforme de figuritas entre
+$A$ y $B$, inclusive. Todas las figuritas son iguales y los paquetes son
+independientes.
+
+Calcular el numero esperado de paquetes que debemos comprar hasta
+acumular al menos $N$ figuritas.
+
+\textbf{Entrada:}
+
+\[
+1\le N\le10^6,\qquad
+0\le A\le B\le10^6,\qquad B>0.
+\]
+
+\textbf{Salida:}
+
+El valor esperado, con error absoluto o relativo de como maximo
+$10^{-5}$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+40 0 2
+
+Salida:
+40.33333
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+El estado solo necesita recordar cuantas figuritas faltan.
+
+Sea
+
+\[
+E[r]
+\]
+
+el numero esperado de paquetes adicionales cuando faltan $r$ figuritas,
+con
+
+\[
+E[0]=0.
+\]
+
+Si $A>0$:
+
+\[
+E[r]
+=
+1+
+\frac{1}{B-A+1}
+\sum_{k=A}^{B}E[\max(0,r-k)].
+\]
+
+Esto es una DP donde cada estado depende de un intervalo continuo de
+estados anteriores.
+
+\textbf{Caso especial $A=0$:}
+
+Existe la posibilidad de comprar un paquete con cero figuritas, asi que
+la ecuacion contiene al propio $E[r]$:
+
+\[
+E[r]
+=
+1+
+\frac{
+E[r]+\sum_{k=1}^{B}E[\max(0,r-k)]
+}{B+1}.
+\]
+
+Despejando:
+
+\[
+E[r]
+=
+\frac{
+B+1+\sum_{k=1}^{B}E[\max(0,r-k)]
+}{B}.
+\]
+
+\textbf{Tecnica:}
+
+Expected Value DP + Prefix Sums / Sliding Window.
+
+Para calcular la suma de un rango de valores anteriores usamos un
+arreglo de prefijos:
+
+\[
+pref[i]=E[1]+\cdots+E[i].
+\]
+
+Entonces cada transicion se calcula en $O(1)$ en lugar de recorrer hasta
+$B-A+1$ resultados posibles del paquete.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pregunta ``en promedio cuantos pasos hasta llegar a una meta''.
+    \item Cada paso agrega una cantidad aleatoria independiente.
+    \item El estado natural es la distancia restante a la meta.
+    \item La transicion es un promedio sobre un intervalo grande.
+    \item Si existe una transicion que deja el estado igual, hay que despejar $E[state]$.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N)
+\]
+
+tiempo y $O(N)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+DP de esperanza, hitting time y optimizacion de transiciones por
+prefix sums.

@@ -1,0 +1,54 @@
+\textbf{Mapa rapido: algoritmos sobre arboles}
+
+Un arbol tiene una propiedad decisiva: entre dos vertices existe exactamente un camino simple.
+
+Eso permite convertir muchos problemas globales en informacion de subarboles o caminos.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Pregunta} & \textbf{Tecnica candidata} \\
+\hline
+Suma/tamano/informacion de subarbol & DFS de subarbol \\
+Convertir subarbol a intervalo & Euler Tour \\
+Ancestros / subir $k$ niveles & Binary Lifting \\
+LCA y distancias entre vertices & LCA + Binary Lifting \\
+Optimizar combinando hijos & Tree DP \\
+Mantener frecuencias/mapas por subarbol & Small-to-Large \\
+Consultas/updates sobre caminos & HLD + Segment/Fenwick \\
+Estado que cambia al entrar y debe revertirse & DFS + Rollback \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿La consulta es sobre un subarbol?
+    -> Euler Tour + estructura de rango
+
+¿Pregunta ancestros/distancia entre muchos pares?
+    -> LCA / Binary Lifting
+
+¿Cada hijo aporta una respuesta que se combina?
+    -> Tree DP
+
+¿Necesito mapas/frecuencias de todo el subarbol?
+    -> Small-to-Large
+
+¿La consulta es sobre un camino u-v y hay muchas?
+    -> HLD
+
+¿El estado representa el camino raiz-u y cambia durante DFS?
+    -> Rollback
+\end{verbatim}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2017 I -- Imposto Real: suma de demanda por subarbol y contribucion por arista.
+\item 2018 L -- Linhas de Metro: LCA + interseccion de caminos.
+\item 2019 D -- Denuncia Premiada: Tree DP sobre ramas.
+\item 2022 L -- Listando caminos tediosos: small-to-large sobre frecuencias de colores.
+\item 2023 C -- Caminhada na Montanha: DFS + LIS con rollback.
+\end{itemize}

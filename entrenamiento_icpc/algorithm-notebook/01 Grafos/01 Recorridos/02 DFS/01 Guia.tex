@@ -1,0 +1,92 @@
+\textbf{Que resuelve}
+
+DFS explora profundamente un grafo antes de retroceder.
+
+Es una herramienta base para:
+\begin{itemize}
+\item componentes conexas;
+\item detectar ciclos;
+\item recorrer arboles;
+\item calcular subarboles;
+\item tiempos de entrada/salida;
+\item puentes y puntos de articulacion;
+\item SCC;
+\item topological sort;
+\item muchas Tree DP.
+\end{itemize}
+
+\textbf{Alarmas para reconocerlo}
+
+\begin{itemize}
+\item ``recorrer toda la componente'';
+\item ``subarbol de un nodo'';
+\item ``ancestro/descendiente'';
+\item ``detectar ciclos'';
+\item queremos procesar hijos y luego combinar respuestas.
+\end{itemize}
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{Dos momentos importantes}
+
+En muchos problemas de arbol:
+\begin{itemize}
+\item al \textbf{entrar} a $u$: aplicar el estado de $u$;
+\item al \textbf{salir} de $u$: revertirlo o combinar hijos.
+\end{itemize}
+
+Esto aparece en DFS con rollback.
+
+\textbf{DFS recursivo vs iterativo}
+
+La version recursiva es muy limpia, pero una cadena de $10^5$ o $10^6$ vertices puede causar stack overflow.
+
+Para competencias:
+\begin{itemize}
+\item si $N$ es pequeno/moderado, recursion suele ser comoda;
+\item si el grafo puede ser una cadena larga, considerar DFS iterativo.
+\end{itemize}
+
+\textbf{Deteccion de ciclo en no dirigido}
+
+Al visitar $u$:
+\begin{itemize}
+\item ignorar la arista hacia el padre;
+\item si encontramos un vecino ya visitado que no es el padre, existe ciclo.
+\end{itemize}
+
+\textbf{Deteccion de ciclo en dirigido}
+
+Usar tres estados:
+\begin{verbatim}
+0 = no visitado
+1 = dentro de la recursion actual
+2 = terminado
+\end{verbatim}
+
+Una arista hacia un nodo con estado 1 es una back-edge y confirma un ciclo.
+
+\textbf{Cuando NO usarlo}
+
+Si se pide distancia minima en grafo no ponderado, BFS es mas natural.
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item \textbf{2019 D -- Denuncia Premiada}: Tree DP procesando hijos desde abajo hacia arriba.
+\item \textbf{2023 C -- Caminhada na Montanha}: DFS + LIS con rollback sobre el camino raiz--nodo.
+\item \textbf{2022 H -- Habilitando el movimiento}: SCC; DFS es parte estructural del algoritmo.
+\end{itemize}
+
+\textbf{Ejercicio minimo de reconocimiento}
+
+Dado un arbol con un valor en cada vertice, calcular la suma de valores de cada subarbol.
+
+Pista: DFS; despues de procesar hijos:
+\[
+sub[u] = value[u] + \sum sub[v].
+\]

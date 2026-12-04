@@ -1,0 +1,59 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+El jugador comienza con $100$ sbecs.
+
+Hay $C\le100$ cajas en un orden fijo. La caja $i$ contiene un valor
+entero $V_i$, que puede ser negativo.
+
+En cada ronda el jugador puede terminar y quedarse con su saldo actual,
+o abrir la siguiente caja y sumar $V_i$.
+
+No se pueden saltar cajas.
+
+Debemos determinar la mayor premiacion posible conociendo todos los
+valores de antemano.
+
+\textbf{Patron escondido:}
+
+Toda estrategia posible consiste en abrir exactamente las primeras $k$
+cajas, para algun $0\le k\le C$.
+
+Si
+
+\[
+prefix_k=V_1+\cdots+V_k,
+\]
+
+el saldo es
+
+\[
+100+prefix_k.
+\]
+
+Por tanto:
+
+\[
+ans=100+\max_{0\le k\le C}prefix_k,
+\]
+
+considerando $prefix_0=0$ porque podemos detenernos sin abrir ninguna
+caja.
+
+\textbf{Tecnica:}
+
+Barrido lineal / maximo prefix sum.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Solo podemos continuar o detenernos.
+    \item No se permiten saltos ni reordenamientos.
+    \item Toda solucion es un prefijo.
+    \item ``Elegir donde parar'' $\rightarrow$ maximo prefix sum.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(C)$ tiempo y $O(1)$ memoria.

@@ -1,0 +1,67 @@
+\textbf{Que resuelve}
+
+Segment Tree mantiene informacion asociativa sobre intervalos.
+
+Ejemplos:
+\begin{itemize}
+\item suma;
+\item minimo;
+\item maximo;
+\item gcd;
+\item cantidad de elementos;
+\item maximo subarray;
+\item histogramas pequenos.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Construccion:
+\[
+O(N).
+\]
+
+Update puntual:
+\[
+O(\log N).
+\]
+
+Range query:
+\[
+O(\log N).
+\]
+
+Memoria:
+\[
+O(N)
+\]
+(normalmente se reserva $4N$).
+
+\textbf{Condicion algebraica}
+
+Necesitamos una operacion que permita combinar dos segmentos:
+\[
+info(l,r)=merge(info(l,m),info(m+1,r)).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas queries y updates;
+\item la respuesta de un intervalo se obtiene combinando respuestas de subintervalos;
+\item Prefix/Fenwick no tiene suficiente flexibilidad.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2020 M -- Metralhadora} usa una estructura tipo Segment Tree para localizar/reportar elementos relevantes dentro de intervalos.
+
+\textbf{Otro ejemplo}
+
+\textbf{2017 A -- Acordes intergalacticos} usa una version mucho mas potente: cada nodo guarda nueve frecuencias y hay Lazy Propagation.
+
+\textbf{Regla mental}
+
+Antes de escribir un Segment Tree, preguntar:
+\begin{quote}
+¿Fenwick o Prefix Sum ya resuelven esto de manera mas simple?
+\end{quote}

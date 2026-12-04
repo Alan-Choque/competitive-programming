@@ -1,0 +1,79 @@
+\textbf{Que cambia}
+
+Tenemos un tipo de objeto:
+
+\[
+(weight,value,count).
+\]
+
+Puede usarse como maximo:
+
+\[
+count
+\]
+veces.
+
+No es 0/1 ni ilimitado.
+
+\textbf{Solucion simple}
+
+Repetir el objeto $count$ veces y hacer 0/1 Knapsack:
+
+\[
+O(count\cdot W)
+\]
+por tipo.
+
+Puede ser demasiado lento.
+
+\textbf{Binary Splitting}
+
+Descomponer:
+
+\[
+count
+\]
+
+en potencias de dos:
+
+\[
+1,2,4,8,\ldots,\text{resto}.
+\]
+
+Cada grupo se convierte en un objeto 0/1:
+
+\[
+(weight\cdot take,\ value\cdot take).
+\]
+
+Cantidad de objetos generados:
+
+\[
+O(\log count).
+\]
+
+\textbf{Complejidad}
+
+Aproximadamente:
+
+\[
+O\left(
+W\sum_i\log count_i
+\right).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item cantidad limitada de cada tipo;
+\item capacidad moderada;
+\item repetir objetos uno por uno seria demasiado.
+\end{itemize}
+
+\textbf{Comparacion}
+
+\begin{itemize}
+\item 0/1: capacidad descendente;
+\item unbounded: capacidad ascendente;
+\item bounded: binary splitting + 0/1, o monotonic queue para casos mas exigentes.
+\end{itemize}

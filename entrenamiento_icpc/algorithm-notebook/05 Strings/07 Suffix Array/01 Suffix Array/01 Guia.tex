@@ -1,0 +1,74 @@
+\textbf{Que resuelve}
+
+Suffix Array ordena lexicograficamente todos los sufijos de una cadena.
+
+Si:
+\[
+sa[i]=p,
+\]
+el sufijo:
+\[
+s[p..]
+\]
+es el $i$-esimo en orden lexicografico.
+
+\textbf{Usos}
+
+\begin{itemize}
+\item ordenar sufijos;
+\item buscar patrones con binary search;
+\item contar substrings distintas;
+\item combinar con LCP;
+\item consultas lexicograficas.
+\end{itemize}
+
+\textbf{Construccion O(N log N)}
+
+La plantilla usa doubling.
+
+En fase $k$ conocemos clases de equivalencia de substrings de longitud:
+\[
+2^k.
+\]
+
+Para pasar a:
+\[
+2^{k+1},
+\]
+ordenamos pares de clases.
+
+\textbf{Complejidad}
+
+Con counting sort por clases:
+\[
+O(N\log N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item todos los sufijos;
+\item orden lexicografico global;
+\item muchas consultas de patrones;
+\item necesitamos LCP masivo.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2024 C -- Couple of BipBop [avanzado]}.
+
+Combina:
+\begin{itemize}
+\item Suffix Array;
+\item LCP;
+\item Monotonic Stack.
+\end{itemize}
+
+Aunque el problema completo queda en el bloque avanzado, Suffix Array se conserva como algoritmo generico.
+
+\textbf{No usar si}
+
+Para un unico pattern matching:
+KMP/Z es mucho mas corto.
+
+Para todas las substrings distintas, Suffix Automaton tambien puede ser mas natural dependiendo del problema.

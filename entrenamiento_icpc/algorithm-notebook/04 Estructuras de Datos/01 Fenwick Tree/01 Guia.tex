@@ -1,0 +1,74 @@
+\textbf{Que resuelve}
+
+Fenwick Tree (BIT) mantiene prefix sums dinamicos.
+
+Operaciones:
+\begin{itemize}
+\item sumar \texttt{delta} a una posicion;
+\item consultar suma del prefijo $[1..i]$;
+\item obtener suma de rango por diferencia de prefijos.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Update:
+\[
+O(\log N).
+\]
+
+Query:
+\[
+O(\log N).
+\]
+
+Memoria:
+\[
+O(N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item updates puntuales;
+\item sumas de rango/prefijo;
+\item conteo de frecuencias;
+\item inversion count;
+\item sweep line con eventos.
+\end{itemize}
+
+\textbf{Conteo de inversiones}
+
+Procesamos valores de izquierda a derecha.
+
+Para $a[i]$, queremos cuantos anteriores son mayores.
+
+Si usamos frecuencias:
+\[
+\#mayores
+=
+i - \#(\le a[i]).
+\]
+
+Necesitamos coordinate compression si los valores son grandes.
+
+\textbf{Fenwick vs Segment Tree}
+
+Fenwick:
+\begin{itemize}
+\item mas corto;
+\item menos memoria;
+\item excelente para sumas/frecuencias.
+\end{itemize}
+
+Segment Tree:
+\begin{itemize}
+\item mas flexible;
+\item permite min/max/gcd y estructuras complejas por nodo.
+\end{itemize}
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item \textbf{2018 C -- Cortador de Pizza}: el numero de cruces se convierte en conteo de inversiones con Fenwick.
+\item \textbf{2021 N -- Na Trave}: sweep line + Fenwick.
+\end{itemize}

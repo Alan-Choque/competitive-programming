@@ -1,0 +1,122 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+La familia real forma un arbol.
+
+Inicialmente solo existe la persona $1$ y esta viva.
+
+Se procesan hasta $10^5$ eventos cronologicos:
+
+\begin{itemize}
+    \item \texttt{1 x}: la persona $x$ tiene un nuevo hijo; el nuevo
+    miembro recibe el siguiente identificador disponible;
+    \item \texttt{2 x}: la persona $x$ muere.
+\end{itemize}
+
+El orden de sucesion se obtiene recorriendo el arbol en preorder:
+
+\begin{itemize}
+    \item padre antes que hijos;
+    \item entre hermanos, el mayor antes que el menor.
+\end{itemize}
+
+Despues de cada muerte debemos imprimir la primera persona viva en ese
+orden.
+
+\textbf{Patron escondido:}
+
+Intentar mantener dinamicamente el preorder parece complicado porque
+cada nacimiento inserta un nodo dentro del subarbol de su padre.
+
+Pero todos los eventos son conocidos de antemano.
+
+Podemos construir primero el arbol \textbf{final}.
+
+Como cada nuevo hijo siempre es el mas joven, agregar hijos futuros no
+cambia el orden relativo entre personas que ya habian nacido.
+
+Por tanto, si calculamos el preorder del arbol final y luego ignoramos a
+las personas que todavia no nacieron, obtenemos exactamente el orden de
+sucesion valido en cualquier instante historico.
+
+\textbf{Tecnica:}
+
+Procesamiento offline + DFS preorder + \texttt{set}.
+
+\textbf{Primera pasada:}
+
+Leemos todos los eventos y construimos el arbol final.
+
+En cada nacimiento creamos el siguiente identificador y lo agregamos al
+final de la lista de hijos del padre.
+
+Guardamos tambien que identificador fue creado por cada evento.
+
+\textbf{Segunda etapa:}
+
+Ejecutamos DFS preorder sobre el arbol final y calculamos:
+
+\[
+ord[v]=\text{posicion de }v\text{ en preorder}.
+\]
+
+Tambien guardamos el inverso:
+
+\[
+who[ord[v]]=v.
+\]
+
+\textbf{Replay de eventos:}
+
+Mantenemos en un \texttt{set<int>} las posiciones preorder de todas las
+personas que ya nacieron y siguen vivas.
+
+Inicialmente:
+
+\[
+\{ord[1]\}.
+\]
+
+En un nacimiento insertamos la posicion del nuevo hijo.
+
+En una muerte eliminamos:
+
+\[
+ord[x].
+\]
+
+El monarca actual siempre es:
+
+\[
+who[*alive.begin()].
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Estructura dinamica cuyo orden depende de inserciones.
+    \item Los eventos completos se conocen antes de responder.
+    \item Las inserciones preservan el orden relativo de elementos anteriores.
+    \item Construir el estado final offline puede convertir un orden dinamico en indices estaticos.
+    \item Luego solo queda mantener el minimo elemento activo.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Construccion y DFS:
+
+\[
+O(Q).
+\]
+
+Replay con \texttt{set}:
+
+\[
+O(Q\log Q).
+\]
+
+\textbf{Problemas relacionados:}
+
+Offline processing, Euler/preorder indices y mantenimiento dinamico del
+primer elemento activo.

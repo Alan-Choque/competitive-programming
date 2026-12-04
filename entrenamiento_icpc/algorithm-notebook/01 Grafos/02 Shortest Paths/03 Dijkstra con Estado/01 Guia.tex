@@ -1,0 +1,84 @@
+\textbf{Patron}
+
+Muchas veces el vertice original no contiene suficiente informacion para decidir si una ruta parcial es valida.
+
+Entonces ampliamos:
+\[
+estado=(vertice, informacion\ adicional).
+\]
+
+Y ejecutamos shortest path sobre ese grafo de estados.
+
+\textbf{Alarmas}
+
+La ruta debe cumplir algo como:
+\begin{itemize}
+\item cantidad par/impar de aristas;
+\item costo modulo $K$;
+\item combustible restante;
+\item llave/mascara de objetos recogidos;
+\item ultimo color usado;
+\item fase/direccion/modo actual.
+\end{itemize}
+
+\textbf{Ejemplo: paridad}
+
+Queremos llegar de 1 a $N$ usando una cantidad par de aristas.
+
+Estado:
+\[
+(u,p),\qquad p\in\{0,1\}.
+\]
+
+Al usar cualquier arista:
+\[
+(u,p)\to(v,p\oplus1).
+\]
+
+Inicio:
+\[
+(1,0).
+\]
+
+Objetivo:
+\[
+(N,0).
+\]
+
+\textbf{Complejidad}
+
+Si el estado extra tiene $K$ valores:
+\[
+O((NK+MK)\log(NK)).
+\]
+
+La tecnica solo es buena si $K$ es pequeno.
+
+\textbf{Como pensar}
+
+No preguntar ``como modifico Dijkstra''.
+
+Preguntar:
+\begin{quote}
+¿Que informacion del pasado necesito conocer para decidir correctamente el futuro?
+\end{quote}
+
+Esa informacion debe formar parte del estado.
+
+\textbf{Error comun}
+
+Guardar informacion que no es necesaria y explotar el numero de estados.
+
+Intentar comprimir el historial al minimo suficiente.
+
+\textbf{Referencia Maratona}
+
+\textbf{2015 A -- Mania de Par}.
+
+El camino debe pagar un numero par de peajes/aristas. La solucion duplica cada ciudad:
+\begin{itemize}
+\item copia par;
+\item copia impar.
+\end{itemize}
+
+Luego usa Dijkstra normal sobre el grafo duplicado.

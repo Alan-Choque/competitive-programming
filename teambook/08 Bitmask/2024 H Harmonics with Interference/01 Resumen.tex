@@ -1,0 +1,185 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Arthur envia dos secuencias binarias:
+
+\begin{itemize}
+    \item un mensaje $M$;
+    \item una secuencia de control $N$.
+\end{itemize}
+
+Interpretadas como numeros binarios, la transmision original satisface:
+
+\[
+M\bmod N=0.
+\]
+
+Durante la transmision algunos bits pueden perderse. Un bit conocido se
+recibe como \texttt{0} o \texttt{1}, y un bit perdido se recibe como
+\texttt{*}.
+
+Recibimos las cadenas $M'$ y $N'$ y debemos reconstruir
+\textbf{cualquier} mensaje $M$ compatible con los bits conocidos para el
+que exista alguna completacion de $N'$ que divida a $M$.
+
+Limites importantes:
+
+\[
+1\le |M'|\le500,
+\qquad
+1\le |N'|\le16.
+\]
+
+Entre ambas cadenas hay como maximo:
+
+\[
+16
+\]
+
+caracteres \texttt{*}.
+
+Ademas, $N'$ contiene por lo menos un bit conocido igual a $1$, por lo
+que el divisor nunca puede ser cero.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+101**
+11
+
+Salida:
+10101
+\end{verbatim}
+
+Una completacion posible es:
+
+\[
+10101_2=21,
+\qquad
+11_2=3,
+\]
+
+y:
+
+\[
+21\bmod3=0.
+\]
+
+\textbf{Patron escondido:}
+
+El mensaje puede tener hasta $500$ bits, pero la cantidad total de
+informacion desconocida es muy pequena:
+
+\[
+S\le16.
+\]
+
+Por eso no debemos hacer una DP sobre los $500$ bits ni usar Big
+Integer. Enumeramos directamente todas las asignaciones de los
+asteriscos:
+
+\[
+2^S\le65536.
+\]
+
+\textbf{Tecnica:}
+
+Enumeracion de Bitmask + modulo de un numero binario grande.
+
+Numeramos todos los \texttt{*} de $M'$ y $N'$ desde $0$ hasta $S-1$.
+
+Para cada:
+
+\[
+mask\in[0,2^S),
+\]
+
+el bit asignado al asterisco $i$ es:
+
+\[
+(mask>>i)\&1.
+\]
+
+\textbf{Paso 1: construir el divisor.}
+
+Como $|N'|\le16$, el numero representado por $N$ cabe en un entero.
+
+Lo construimos de izquierda a derecha:
+
+\[
+divisor=(divisor<<1)+bit.
+\]
+
+\textbf{Paso 2: calcular $M\bmod N$ sin construir M.}
+
+M puede tener $500$ bits, pero solo necesitamos su resto.
+
+Empezamos con:
+
+\[
+rem=0.
+\]
+
+Al leer un nuevo bit $b$:
+
+\[
+rem=(2\cdot rem+b)\bmod divisor.
+\]
+
+Al terminar, si:
+
+\[
+rem=0,
+\]
+
+la asignacion es valida. Reconstruimos solamente el mensaje $M$ y lo
+imprimimos.
+
+\textbf{Por que no necesitamos Big Integer:}
+
+Si ya conocemos el resto del prefijo anterior, agregar un nuevo bit
+produce:
+
+\[
+nuevo=2\cdot anterior+b.
+\]
+
+Tomar modulo en cada paso conserva exactamente el mismo resto que
+obtendriamos construyendo el numero completo.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item El objeto completo es enorme, pero hay muy pocas incognitas.
+    \item Hay como maximo $15$--$20$ decisiones binarias.
+    \item Enumerar $2^S$ configuraciones puede ser mas simple que una DP.
+    \item Numero gigante + solo interesa divisibilidad
+    $\rightarrow$ calcular el modulo digito por digito.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(2^S(|M|+|N|)).
+\]
+
+En el peor caso:
+
+\[
+2^{16}\cdot516
+\]
+
+operaciones simples.
+
+Memoria:
+
+\[
+O(|M|+|N|).
+\]
+
+\textbf{Que debo aprender:}
+
+No dejarse intimidar por $500$ bits cuando el verdadero parametro
+exponencial es solamente la cantidad de \texttt{*}.

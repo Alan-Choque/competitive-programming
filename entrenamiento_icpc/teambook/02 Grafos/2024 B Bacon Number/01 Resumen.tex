@@ -1,0 +1,75 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le100$ peliculas y hasta $M\le10^6$ actores.
+
+Para cada pelicula conocemos los actores que participaron en ella.
+Cada consulta da dos actores $x$ e $y$ y pide construir alguna cadena
+
+\[
+x,\ f_1,\ a_2,\ f_2,\ldots,f_{k-1},y
+\]
+
+donde cada par de actores consecutivos haya participado juntos en la
+pelicula intermedia.
+
+Si no existe ninguna conexion, imprimir $-1$.
+
+La suma total de apariciones de actores en peliculas es como maximo
+$10^6$.
+
+\textbf{Patron escondido:}
+
+El grafo bipartito actor--pelicula puede tener hasta $10^6$ actores,
+pero solo existen $100$ peliculas.
+
+Por lo tanto conviene comprimir toda la conectividad a un grafo cuyos
+vertices son las peliculas.
+
+Si dos peliculas comparten un actor, podemos conectarlas y guardar ese
+actor como testigo.
+
+\textbf{Tecnica:}
+
+Para cada actor guardamos la primera pelicula en la que aparece.
+
+Cuando vuelve a aparecer en otra pelicula, conectamos ambas peliculas
+usando ese actor como testigo. Esto es suficiente para conectar todas
+las peliculas en las que aparece el mismo actor.
+
+El grafo comprimido tiene como maximo $100$ vertices y
+$\binom{100}{2}$ aristas distintas.
+
+Precalculamos con BFS un camino entre cada par de peliculas.
+
+Para una consulta $(x,y)$:
+
+\begin{itemize}
+    \item si alguno no aparece en ninguna pelicula, no hay solucion;
+    \item tomamos una pelicula que contiene a $x$ y una que contiene a $y$;
+    \item reconstruimos un camino entre esas peliculas;
+    \item cada arista del camino nos da un actor que participo en ambas.
+\end{itemize}
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Grafo bipartito con un lado enorme y el otro muy pequeno.
+    \item Solo importa conectividad/camino, no todos los vertices intermedios.
+    \item Una entidad compartida puede usarse como testigo de una arista comprimida.
+    \item Muchas consultas y solo $100$ grupos/peliculas.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Construccion $O(\sum n_i + N^2)$.
+
+Precalculo de caminos $O(N(N+E))$.
+
+Cada consulta tarda $O(N)$ solo por la reconstruccion de la salida.
+
+\textbf{Problemas relacionados:}
+
+Compresion de grafos bipartitos, projection graphs y reconstruccion de
+caminos con testigos.

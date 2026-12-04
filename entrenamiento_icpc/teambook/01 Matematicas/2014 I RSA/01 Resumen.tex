@@ -1,0 +1,65 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Se entrega una clave publica RSA $(N,E)$ y un mensaje cifrado $C$.
+
+La clave fue construida con dos primos impares $p$ y $q$:
+
+\[
+N=pq,
+\qquad
+\phi(N)=(p-1)(q-1).
+\]
+
+El exponente secreto $D$ es el inverso multiplicativo de $E$ modulo $\phi(N)$. El mensaje original es
+
+\[
+M=C^D \bmod N.
+\]
+
+Se pide romper RSA y recuperar $M$.
+
+\textbf{Entrada:}
+
+Tres enteros $N,E,C$, con $15 \le N \le 10^9$ y $1 \le E,C < N$.
+
+\textbf{Salida:}
+
+El mensaje original $M$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+1073 71 436
+
+Salida:
+726
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La seguridad de RSA depende de que factorizar $N$ sea dificil. Aqui $N \le 10^9$, por lo que podemos factorizarlo directamente en $O(\sqrt N)$.
+
+\textbf{Tecnica:}
+
+\begin{enumerate}
+    \item Factorizar $N$ para obtener $p$ y $q$.
+    \item Calcular $\phi(N)=(p-1)(q-1)$.
+    \item Obtener $D=E^{-1}\pmod{\phi(N)}$ con Euclides extendido.
+    \item Calcular $C^D\bmod N$ con exponenciacion binaria.
+\end{enumerate}
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Aparecen producto de primos y funcion $\phi$.
+    \item Se necesita resolver $ax \equiv 1 \pmod m$.
+    \item Se pide una potencia con exponente grande modulo $N$.
+    \item Si $N$ es pequeno, intentar factorizar antes de buscar una idea sofisticada.
+\end{itemize}
+
+\textbf{Complejidad:} $O(\sqrt N + \log D)$.
+
+\textbf{Patrones reutilizables:} factorizacion, totiente de Euler, inverso modular, Euclides extendido y exponenciacion binaria.

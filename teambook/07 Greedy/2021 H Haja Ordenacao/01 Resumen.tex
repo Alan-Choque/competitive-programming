@@ -1,0 +1,127 @@
+\textbf{Rating estimado:} 1000
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^5$ bloques en una secuencia.
+
+Cada bloque tiene:
+
+\begin{itemize}
+    \item un numero distinto entre $1$ y $N$;
+    \item un color entre $1$ y $K$.
+\end{itemize}
+
+En una operacion podemos intercambiar dos bloques si tienen el mismo
+color.
+
+Debemos decidir si es posible ordenar toda la secuencia de forma
+creciente:
+
+\[
+1,2,\ldots,N.
+\]
+
+\textbf{Patron escondido:}
+
+Los bloques de colores diferentes nunca pueden intercambiarse.
+
+Por tanto, para cada color, el conjunto de posiciones ocupadas por ese
+color es \textbf{invariante}.
+
+Un bloque con numero $x$ debe terminar exactamente en la posicion $x$.
+
+Entonces, si el bloque $x$ tiene color $c$, la posicion $x$ debe
+pertenecer al conjunto de posiciones que pueden ser ocupadas por
+bloques de color $c$.
+
+Equivalentemente:
+
+\[
+colorDelBloque(x)
+=
+colorDeLaPosicion(x),
+\]
+
+donde \texttt{colorDeLaPosicion(x)} es el color del bloque que ocupa
+inicialmente la posicion $x$.
+
+\textbf{Tecnica:}
+
+Invariante por componentes / verificacion directa.
+
+Mientras leemos la entrada guardamos:
+
+\[
+posColor[i]
+=
+\text{color del bloque que esta inicialmente en la posicion }i,
+\]
+
+y:
+
+\[
+valueColor[x]
+=
+\text{color del bloque cuyo numero es }x.
+\]
+
+La secuencia puede ordenarse si y solo si:
+
+\[
+posColor[i]=valueColor[i]
+\]
+
+para todo:
+
+\[
+1\le i\le N.
+\]
+
+Otra forma equivalente es, para cada color, ordenar:
+
+\begin{itemize}
+    \item las posiciones donde aparece ese color;
+    \item los numeros escritos en los bloques de ese color;
+\end{itemize}
+
+y comprobar que ambos conjuntos sean iguales.
+
+\textbf{Por que es suficiente:}
+
+Dentro de un mismo color podemos intercambiar cualquier par de bloques,
+por lo que podemos realizar cualquier permutacion de los bloques de ese
+color sobre las posiciones reservadas a ese color.
+
+Si los conjuntos de posiciones y numeros coinciden, colocamos cada
+numero $x$ en su posicion $x$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Solo se permiten swaps entre elementos de la misma categoria.
+    \item Antes de simular swaps, identificar que posiciones puede
+    alcanzar cada categoria.
+    \item Swaps arbitrarios dentro de una categoria permiten cualquier
+    permutacion interna.
+    \item Ordenar toda la permutacion se reduce a comparar conjuntos
+    invariantes.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N)
+\]
+
+tiempo y:
+
+\[
+O(N)
+\]
+
+memoria.
+
+\textbf{Problemas relacionados:}
+
+Permutaciones bajo swaps restringidos, componentes de intercambio y
+verificacion por invariantes.

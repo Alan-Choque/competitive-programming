@@ -1,0 +1,52 @@
+\textbf{Que resuelve}
+
+Monotonic Stack encuentra relaciones de ``siguiente/anterior mayor o menor'' en tiempo lineal.
+
+Ejemplos:
+\begin{itemize}
+\item siguiente mayor a la derecha;
+\item anterior menor;
+\item largest rectangle in histogram;
+\item contribucion de cada elemento como minimo/maximo de subarrays.
+\end{itemize}
+
+\textbf{Idea}
+
+La pila mantiene indices cuyos valores estan en orden monotono.
+
+Para siguiente mayor:
+\begin{itemize}
+\item mientras $a[i]$ sea mayor que el valor del indice en el tope, $i$ es su siguiente mayor;
+\item sacar esos indices;
+\item insertar $i$.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Cada indice entra y sale como maximo una vez:
+\[
+O(N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``primer elemento a la derecha mayor que...'';
+\item ``hasta donde se extiende mientras todos son >= x'';
+\item histogramas;
+\item subarrays donde un elemento actua como minimo/maximo.
+\end{itemize}
+
+\textbf{Estricto vs no estricto}
+
+Decidir cuidadosamente si debemos sacar con:
+\[
+<
+,\le,>,\ge.
+\]
+
+Los duplicados cambian el resultado.
+
+\textbf{Referencia Maratona}
+
+No conservamos un ejemplo principal de monotonic stack puro. Se incluye porque es un patron frecuente de Regional y su implementacion es muy corta.

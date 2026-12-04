@@ -1,0 +1,54 @@
+\textbf{Que resuelve}
+
+Un grafo es bipartito si podemos separar sus vertices en dos grupos de modo que cada arista conecte grupos distintos.
+
+Equivalentemente, podemos colorear cada nodo con:
+
+\[
+color[u]\in\{0,1\}
+\]
+
+y exigir para toda arista $(u,v)$:
+
+\[
+color[u]\ne color[v].
+\]
+
+\textbf{Caracterizacion clave}
+
+Un grafo es bipartito si y solo si \textbf{no contiene ningun ciclo impar}.
+
+\textbf{Algoritmo}
+
+Para cada componente no visitada:
+
+\begin{enumerate}
+\item asignar color 0 a un nodo;
+\item BFS/DFS;
+\item cada vecino recibe color opuesto;
+\item si encontramos una arista cuyos extremos tienen el mismo color, no es bipartito.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item dividir personas en dos grupos incompatibles;
+\item restricciones ``u y v deben ser diferentes'';
+\item alternancia;
+\item detectar ciclo impar;
+\item matching bipartito requiere primero reconocer dos lados.
+\end{itemize}
+
+\textbf{Componentes desconectadas}
+
+Hay que iniciar BFS/DFS desde \textbf{cada} nodo sin color.
+
+\textbf{Referencia}
+
+Este patron complementa el bloque de BFS/DFS y Matching. Debe estar como ficha propia porque la señal ``dos grupos con conflictos'' aparece constantemente en ICPC.

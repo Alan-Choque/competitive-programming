@@ -1,0 +1,84 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+Se recibe una formula CNF con $M$ clausulas y $N$ variables.
+Cada clausula tiene como maximo tres literales.
+Una asignacion es valida si en cada clausula hay exactamente $1$ o $3$
+literales verdaderos.
+
+Si existe alguna asignacion valida, imprimir la lexicograficamente maxima,
+donde \texttt{T} es mayor que \texttt{F}. Si no existe, imprimir
+\texttt{impossible}.
+
+\textbf{Entrada:}
+
+$1\le M,N\le2000$, seguidos por las $M$ clausulas.
+
+\textbf{Salida:}
+
+Una cadena de $N$ caracteres \texttt{T/F}, o \texttt{impossible}.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+1 1
+(x1 or x1 or not x1)
+
+Salida:
+F
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+En una clausula de tamano como maximo $3$, pedir exactamente $1$ o $3$
+literales verdaderos equivale a pedir una cantidad \textbf{impar} de
+literales verdaderos.
+
+Por tanto, cada clausula es una ecuacion XOR.
+Si $x_i=1$ significa que la variable es verdadera, entonces un literal
+negado vale $1\oplus x_i$.
+
+Asi, cada clausula se transforma en
+
+\[
+\bigoplus x_i = 1\oplus(\#\text{negaciones}\bmod2).
+\]
+
+Las apariciones repetidas de una misma variable se cancelan de dos en dos.
+
+\textbf{Tecnica:}
+
+Eliminacion Gaussiana sobre $GF(2)$ usando bitsets.
+
+Ademas necesitamos la solucion lexicograficamente maxima.
+Procesamos los pivotes desde $x_N$ hacia $x_1$.
+De este modo, al reconstruir desde $x_1$ hacia $x_N$, toda variable libre
+puede fijarse en $1$ sin perjudicar ninguna decision lexicograficamente
+anterior; las variables pivote quedan determinadas por las anteriores.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Solo importa si una cantidad es par o impar.
+    \item Restricciones expresables mediante XOR.
+    \item Muchas ecuaciones booleanas simultaneas.
+    \item Variables repetidas se cancelan modulo $2$.
+    \item Se pide existencia, numero de soluciones o una asignacion extrema.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Con bitsets, aproximadamente
+
+\[
+O\left(MN\frac{N}{64}\right)
+\]
+
+tiempo y $O(MN/64)$ memoria.
+
+\textbf{Problemas hermanos:}
+
+2015 L -- Loteria y 2020 K -- Ka entre Nos.
+Los tres esconden un sistema lineal binario detras de condiciones de paridad.

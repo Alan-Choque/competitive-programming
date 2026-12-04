@@ -1,0 +1,137 @@
+\textbf{Rating estimado:} 1900
+
+\textbf{Enunciado resumido:}
+
+Tenemos $N\le10^5$ triangulos que forman un poligono. La construccion
+garantiza que cada triangulo nuevo se pega exactamente por un lado a
+un triangulo anterior.
+
+Sea $L$ el conjunto de todos los segmentos que aparecen como lados de
+algun triangulo.
+
+Queremos seleccionar un subconjunto de triangulos de area total minima
+tal que \textbf{cada segmento de $L$ siga perteneciendo al menos a un
+triangulo seleccionado}.
+
+\textbf{Entrada:}
+
+$N$ y, para cada triangulo, las coordenadas enteras de sus tres
+vertices.
+
+\textbf{Salida:}
+
+Area minima posible con exactamente una cifra decimal.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4
+0 0 0 10 10 0
+10 10 0 10 10 0
+10 10 0 10 0 20
+10 10 20 0 10 0
+
+Salida:
+150.0
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Creamos el grafo dual:
+
+\begin{itemize}
+    \item cada triangulo es un vertice;
+    \item dos triangulos son adyacentes si comparten un lado.
+\end{itemize}
+
+Por la forma en la que se construye el poligono, este grafo dual es un
+\textbf{arbol}.
+
+Un lado compartido por dos triangulos debe quedar cubierto por al menos
+uno de ellos. Esto es exactamente una condicion de \emph{Vertex Cover}
+sobre las aristas del arbol dual.
+
+Ademas, un lado de frontera pertenece a un unico triangulo. Por tanto,
+todo triangulo que tenga algun lado de frontera esta
+\textbf{forzado a ser seleccionado}.
+
+En el dual, un triangulo tiene un lado de frontera si su grado es menor
+que $3$.
+
+\textbf{Tecnica:}
+
+Weighted Vertex Cover sobre arbol con vertices forzados.
+
+Sea $w_v$ el doble del area del triangulo $v$.
+
+Definimos:
+
+\[
+dp[v][1]
+\]
+
+= costo minimo del subarbol si seleccionamos $v$,
+
+y
+
+\[
+dp[v][0]
+\]
+
+= costo minimo si no seleccionamos $v$.
+
+Si seleccionamos $v$:
+
+\[
+dp[v][1]
+=
+w_v+
+\sum_{u\ hijo}
+\min(dp[u][0],dp[u][1]).
+\]
+
+Si no seleccionamos $v$, cada hijo debe estar seleccionado para cubrir
+la arista $(v,u)$:
+
+\[
+dp[v][0]
+=
+\sum_{u\ hijo}dp[u][1].
+\]
+
+Pero si $deg(v)<3$, entonces $v$ posee un lado de frontera y no puede
+eliminarse:
+
+\[
+dp[v][0]=+\infty.
+\]
+
+Trabajamos con el doble del area para usar solo enteros y al final
+imprimimos el resultado dividido entre $2$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Objetos pegados uno a uno forman naturalmente un arbol dual.
+    \item Cada restriccion pertenece a uno o dos objetos.
+    \item Si pertenece a dos, ``elegir al menos uno'' sugiere Vertex Cover.
+    \item Si pertenece a uno solo, ese objeto queda forzado.
+    \item Costos por vertice + arbol $\rightarrow$ Tree DP.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Construir el dual cuesta $O(N\log N)$ usando un mapa de lados
+(o $O(N)$ esperado con hashing).
+
+La DP cuesta
+
+\[
+O(N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Weighted Vertex Cover en arbol, Tree DP y grafos duales de
+triangulaciones.

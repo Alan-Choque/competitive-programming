@@ -1,0 +1,75 @@
+\textbf{Que resuelve}
+
+Max Flow envia la mayor cantidad posible desde una fuente $S$ hasta un sumidero $T$ respetando capacidades de aristas.
+
+\textbf{Modelo}
+
+Cada arista tiene:
+\[
+0\le flow(u,v)\le cap(u,v).
+\]
+
+En vertices internos se conserva flujo:
+\[
+\text{flujo que entra}=\text{flujo que sale}.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item oferta/demanda;
+\item capacidades;
+\item ``cuantas unidades pueden pasar'';
+\item asignar recursos a destinos con limites;
+\item seleccionar elementos sujetos a incompatibilidades/capacidades;
+\item matching bipartito puede verse como flow.
+\end{itemize}
+
+\textbf{Dinic}
+
+Repite:
+\begin{enumerate}
+\item BFS para construir el grafo por niveles.
+\item DFS para enviar flujo solo por aristas que avanzan un nivel.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+Cota general:
+\[
+O(V^2E).
+\]
+
+En muchos grafos de competencia, especialmente redes bipartitas, funciona mucho mejor en la practica.
+
+\textbf{Modelado bipartito clasico}
+
+Fuente $\to$ elementos del lado izquierdo:
+capacidad 1.
+
+Aristas izquierda $\to$ derecha:
+capacidad 1 o infinita segun el problema.
+
+Derecha $\to$ sumidero:
+capacidad 1 o demanda.
+
+\textbf{Referencia Maratona}
+
+\textbf{2018 G -- Gasolina}.
+
+Para un limite de tiempo $X$:
+\begin{itemize}
+\item fuente $\to$ refinerias con capacidad de stock;
+\item refineria $\to$ estacion si la ruta tarda $\le X$;
+\item estacion $\to$ sumidero con capacidad igual a demanda.
+\end{itemize}
+
+El check de Binary Search es:
+\[
+maxflow = \text{demanda total}.
+\]
+
+\textbf{Error comun}
+
+No confundir capacidad de la arista con costo.  
+Max Flow puro no minimiza costo monetario. Para eso existe Min-Cost Max-Flow.

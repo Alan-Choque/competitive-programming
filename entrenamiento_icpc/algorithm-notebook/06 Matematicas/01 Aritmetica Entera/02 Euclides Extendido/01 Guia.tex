@@ -1,0 +1,67 @@
+\textbf{Que resuelve}
+
+Euclides Extendido encuentra enteros $x,y$ tales que:
+\[
+ax+by=gcd(a,b).
+\]
+
+\textbf{Uso principal: inverso modular}
+
+Queremos:
+\[
+ax\equiv1\pmod m.
+\]
+
+Esto equivale a:
+\[
+ax+my=1.
+\]
+
+Existe inverso si y solo si:
+\[
+gcd(a,m)=1.
+\]
+
+Entonces el coeficiente $x$ es un inverso de $a$ modulo $m$.
+
+\textbf{Uso adicional}
+
+Ecuaciones diofanticas:
+\[
+ax+by=c.
+\]
+
+Tienen solucion si:
+\[
+gcd(a,b)\mid c.
+\]
+
+\textbf{Complejidad}
+
+\[
+O(\log \min(a,b)).
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2014 I -- RSA}.
+
+Despues de factorizar:
+\[
+\phi(N)=(p-1)(q-1),
+\]
+se necesita:
+\[
+D=E^{-1}\pmod{\phi(N)}.
+\]
+
+Se obtiene con Euclides Extendido.
+
+\textbf{Error comun}
+
+El coeficiente $x$ puede ser negativo.
+
+Normalizar:
+\[
+x=(x\bmod m+m)\bmod m.
+\]

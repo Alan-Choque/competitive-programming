@@ -1,0 +1,93 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ hombres y $N$ mujeres en dos circulos. Inicialmente la persona $i$ de un circulo esta frente a la persona $i$ del otro.
+
+Se realizan exactamente $K$ movimientos, alternando el circulo que gira. En cada movimiento se debe cambiar a una rotacion distinta de la actual. Al terminar, todas las parejas deben tener la misma suma de edades modulo $M$.
+
+Contar cuantas secuencias de $K$ movimientos producen una configuracion final valida, modulo $10^9+7$.
+
+\textbf{Entrada:}
+
+$N,M,K$, seguido de los arreglos de edades $A$ y $B$ de longitud $N$.
+
+\textbf{Salida:}
+
+Numero de danzas validas modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+5 10 2
+3 4 1 7 6
+4 7 1 2 5
+
+Respuesta: 3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Una rotacion completa de un circulo solo cambia el \textbf{desplazamiento relativo} entre ambos arreglos. Por lo tanto solo existen $N$ configuraciones posibles.
+
+Para un desplazamiento fijo, queremos que
+
+\[
+A_i+B_{i+r}\equiv C \pmod M
+\]
+
+para todo $i$. Restando ecuaciones consecutivas desaparece la constante $C$.
+
+Definimos los arreglos circulares de diferencias
+
+\[
+D_A[i]=A_{i+1}-A_i \pmod M,
+\]
+
+\[
+D_B[i]=B_{i+1}-B_i \pmod M.
+\]
+
+Una rotacion es valida exactamente cuando una rotacion de $D_A$ coincide con $-D_B$. Esto se puede encontrar con KMP sobre $D_A+D_A$.
+
+\textbf{Tecnica:}
+
+KMP + recurrencia de 2 estados + Matrix Exponentiation.
+
+Despues de conocer las rotaciones finales validas, solo necesitamos contar cuantas secuencias de $K$ movimientos terminan en cada rotacion.
+
+Por simetria, todas las rotaciones no nulas tienen el mismo numero de formas. Sea:
+
+\begin{itemize}
+    \item $f(k,0)$: formas de terminar en la rotacion inicial;
+    \item $f(k,1)$: formas de terminar en una rotacion no inicial especifica.
+\end{itemize}
+
+Entonces
+
+\[
+f(k,0)=(N-1)f(k-1,1),
+\]
+
+\[
+f(k,1)=f(k-1,0)+(N-2)f(k-1,1).
+\]
+
+Con $f(0,0)=1$ y $f(0,1)=0$. La recurrencia se eleva a $K$ con una matriz $2\times2$.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Dos secuencias circulares y se permiten rotaciones.
+    \item Se exige que una expresion sea igual para todas las posiciones.
+    \item Restar posiciones consecutivas elimina una constante desconocida.
+    \item $K$ es enorme, pero despues de explotar simetria quedan muy pocos estados.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N+\log K)$ tiempo y $O(N)$ memoria.
+
+\textbf{Patrones relacionados:}
+
+Matching ciclico, arreglos de diferencias, KMP sobre una secuencia duplicada y recurrencias pequenas con exponente enorme.

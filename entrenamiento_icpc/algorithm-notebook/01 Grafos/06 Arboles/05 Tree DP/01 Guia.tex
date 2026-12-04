@@ -1,0 +1,66 @@
+\textbf{Que es}
+
+Tree DP aparece cuando la respuesta de un nodo se construye combinando las respuestas de sus hijos.
+
+\textbf{Patron general}
+
+Enraizar el arbol.
+
+Para cada $u$:
+\[
+dp[u] = combine(dp[v_1],dp[v_2],\ldots).
+\]
+
+\textbf{Estados tipicos}
+
+\begin{itemize}
+\item $dp[u][0/1]$: tomar/no tomar $u$;
+\item mejor respuesta si la arista hacia el padre se usa/no se usa;
+\item cantidad de selecciones dentro del subarbol;
+\item mejor camino descendente;
+\item costo si $u$ esta cubierto/no cubierto.
+\end{itemize}
+
+\textbf{Ejemplo clasico: Vertex Cover en arbol}
+
+\[
+dp[u][1] = cost[u] + \sum_v \min(dp[v][0],dp[v][1]).
+\]
+
+Si no tomamos $u$, cada hijo debe tomarse:
+\[
+dp[u][0] = \sum_v dp[v][1].
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item arbol;
+\item decisiones locales por nodo;
+\item subarboles independientes una vez fijado el estado del padre;
+\item ``tomar/no tomar'', ``cubierto/no cubierto'', ``conectado/no conectado''.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Muchos Tree DP son:
+\[
+O(N\cdot estados).
+\]
+
+\textbf{Referencias Maratona}
+
+\begin{itemize}
+\item \textbf{2019 D -- Denuncia Premiada}: calcular la mejor cadena descendente y separar ramas alternativas.
+\item \textbf{2022 G -- Geometria Triangular}: el grafo dual es un arbol y el problema se vuelve Weighted Vertex Cover con vertices forzados.
+\end{itemize}
+
+\textbf{Regla mental}
+
+Antes de inventar una DP grande, preguntar:
+
+\begin{quote}
+¿Que informacion necesita mi padre sobre este subarbol para tomar decisiones?
+\end{quote}
+
+Esa informacion debe definir los estados.

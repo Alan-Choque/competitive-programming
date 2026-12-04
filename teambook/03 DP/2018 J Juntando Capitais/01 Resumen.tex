@@ -1,0 +1,146 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le100$ ciudades en el plano y las primeras $K<10$ son
+capitales.
+
+Podemos construir una arista entre cualquier par de ciudades; su costo
+es la distancia Euclidiana.
+
+Debemos conectar todas las capitales con costo total minimo.
+
+Restriccion adicional:
+
+\[
+\deg(capital)=1.
+\]
+
+Las ciudades que no son capitales pueden usarse libremente como puntos
+intermedios.
+
+\textbf{Entrada:}
+
+$N$, $K$ y las coordenadas de las $N$ ciudades.
+
+\textbf{Salida:}
+
+Costo minimo con cinco decimales.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+6 4
+-20 10
+-20 -10
+20 10
+20 -10
+-10 0
+10 0
+
+Salida:
+76.56854
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Es una variante de \emph{Steiner Tree} con pocos terminales.
+
+Las capitales son los terminales, pero no pueden funcionar como
+vertices internos porque su grado debe ser exactamente $1$.
+
+Como $K<10$, podemos hacer DP por subconjuntos de capitales.
+
+\textbf{Tecnica:}
+
+Solo las ciudades no capitales pueden ser vertices de union.
+
+Sea
+
+\[
+dp[mask][v]
+\]
+
+el costo minimo de una red conexa que conecta todas las capitales de
+\texttt{mask} y cuya componente construida llega a la ciudad no capital
+$v$.
+
+\textbf{Base.}
+
+Para una unica capital $i$:
+
+\[
+dp[1<<i][v]=dist(i,v).
+\]
+
+Esto conecta la capital como una hoja, respetando grado $1$.
+
+\textbf{Fusion de subconjuntos.}
+
+Si duas redes se encuentran en el mismo vertice $v$:
+
+\[
+dp[mask][v]
+=
+\min_{sub\subset mask}
+\left(
+dp[sub][v]+dp[mask\setminus sub][v]
+\right).
+\]
+
+\textbf{Mover la raiz.}
+
+Despues de fusionar, podemos extender la red desde una ciudad no capital
+$u$ hasta otra $v$:
+
+\[
+dp[mask][v]
+=
+\min_u
+\left(
+dp[mask][u]+dist(u,v)
+\right).
+\]
+
+Como el grafo es completo y el costo es distancia Euclidiana, la arista
+directa $u-v$ nunca es peor que pasar por varias ciudades; por isso una
+sola relajacion sobre todos los pares es suficiente.
+
+Al final:
+
+\[
+\min_v dp[(1<<K)-1][v].
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Hay muchos vertices posibles, pero muy pocos terminales importantes.
+    \item Se quiere conectar todos los terminales con costo minimo.
+    \item Se permiten vertices intermedios opcionales.
+    \item $K<10$ sugiere $2^K$ o $3^K$.
+    \item La estructura recuerda al Steiner Tree clasico de Dreyfus--Wagner.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $R=N-K$ la cantidad de ciudades no capitales.
+
+Las fusiones cuestan aproximadamente
+
+\[
+O(3^K R)
+\]
+
+y las relajaciones:
+
+\[
+O(2^K R^2).
+\]
+
+Con $K\le9$ y $R\le97$ es perfectamente viable.
+
+\textbf{Problemas relacionados:}
+
+Steiner Tree, Dreyfus--Wagner y DP por subconjuntos de terminales.

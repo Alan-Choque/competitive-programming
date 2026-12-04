@@ -1,0 +1,93 @@
+\textbf{Rating estimado:} 800
+
+\textbf{Enunciado resumido:}
+
+Se da una cadena binaria de letras:
+
+\[
+s\in\{a,b\}^N,
+\qquad
+1\le N\le10^5.
+\]
+
+Un tramo es monotono si todos sus caracteres son iguales.
+
+Un tramo monotono es maximal si no puede extenderse a izquierda ni a
+derecha manteniendo el mismo caracter.
+
+Debemos contar cuantas apariciones del caracter \texttt{a} pertenecen a
+tramos monotonos maximales de longitud al menos $2$.
+
+\textbf{Entrada:}
+
+$N$ y la cadena $s$.
+
+\textbf{Salida:}
+
+Cantidad total de letras \texttt{a} que pertenecen a bloques maximales
+de \texttt{a} con longitud al menos $2$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+10
+aababaaabb
+
+Salida:
+5
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La palabra ``maximal'' solo significa que debemos separar la cadena en
+\textbf{runs} o bloques de caracteres iguales.
+
+Por ejemplo:
+
+\[
+aababbbaaa
+\]
+
+se divide en:
+
+\[
+aa\ |\ b\ |\ a\ |\ bbb\ |\ aaa.
+\]
+
+Solo interesan los bloques de \texttt{a} cuya longitud es al menos $2$.
+
+\textbf{Tecnica:}
+
+Run-Length Encoding / scan lineal.
+
+Recorremos la cadena agrupando caracteres consecutivos iguales.
+
+Para cada bloque:
+
+\begin{itemize}
+    \item si el caracter es \texttt{a};
+    \item y su longitud es al menos $2$;
+\end{itemize}
+
+sumamos toda su longitud a la respuesta.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Aparecen ``segmentos maximales de caracteres iguales''.
+    \item La informacion relevante es la longitud de cada run.
+    \item No hace falta guardar substrings ni usar estructuras avanzadas.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O(N)
+\]
+
+tiempo y $O(1)$ memoria adicional.
+
+\textbf{Problemas relacionados:}
+
+Run-Length Encoding, bloques maximales y compresion de strings.

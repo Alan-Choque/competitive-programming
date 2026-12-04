@@ -1,0 +1,70 @@
+\textbf{Que resuelve}
+
+Convex Hull encuentra el poligono convexo minimo que contiene todos los puntos.
+
+Intuitivamente:
+\begin{quote}
+los puntos que quedan visibles si envolvemos el conjunto con una banda elastica.
+\end{quote}
+
+\textbf{Algoritmo: Monotonic Chain}
+
+\begin{enumerate}
+\item ordenar puntos por $(x,y)$;
+\item construir hull inferior;
+\item construir hull superior;
+\item usar cross product para eliminar giros incorrectos.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+Ordenar:
+\[
+O(N\log N).
+\]
+
+Construccion:
+\[
+O(N).
+\]
+
+Total:
+\[
+O(N\log N).
+\]
+
+\textbf{Colineales}
+
+La condicion:
+\begin{verbatim}
+cross <= 0
+\end{verbatim}
+elimina puntos colineales internos y deja solo extremos.
+
+Con:
+\begin{verbatim}
+cross < 0
+\end{verbatim}
+podemos conservar puntos colineales sobre el borde.
+
+Elegir segun el problema.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item puntos extremos;
+\item cerca/perimetro minimo que contiene puntos;
+\item diametro del conjunto;
+\item puntos con region de Voronoi no acotada;
+\item optimizacion lineal sobre puntos.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2023 G -- Grande Tratado da Bytelandia}.
+
+La propiedad geometrica termina dependiendo de que puntos son extremos; Convex Hull permite identificar esa frontera.
+
+\textbf{Regla mental}
+
+Si solo los puntos ``de afuera'' pueden importar, probar Convex Hull antes de procesar todos los puntos por igual.

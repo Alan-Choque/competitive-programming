@@ -1,0 +1,139 @@
+\textbf{Rating estimado:} 1700
+
+\textbf{Enunciado resumido:}
+
+Tenemos una pizza rectangular y dos tipos de cortes:
+
+\begin{itemize}
+    \item $H$ cortes que van de la borda izquierda a la derecha,
+    monotonicamente en $x$;
+    \item $V$ cortes que van de la borda inferior a la superior,
+    monotonicamente en $y$.
+\end{itemize}
+
+Cada corte se describe solo por las coordenadas donde toca las dos
+bordas opuestas.
+
+Los cortes cumplen:
+
+\begin{itemize}
+    \item dos cortes se intersectan como maximo una vez;
+    \item si se intersectan, realmente se cruzan;
+    \item tres cortes nunca pasan por el mismo punto;
+    \item no hay intersecciones sobre la borda.
+\end{itemize}
+
+Calcular cuantas regiones produce el conjunto completo de cortes.
+
+\textbf{Entrada:}
+
+Las dimensiones de la pizza, $H,V\le10^5$, luego los extremos de los
+cortes horizontales y verticales.
+
+\textbf{Salida:}
+
+Cantidad total de pedazos.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 4
+3 2
+1 2
+2 1
+3 3
+1 1
+2 2
+
+Salida:
+13
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Si agregamos una curva simple que cruza $k$ cortes anteriores, esa curva
+queda dividida en $k+1$ segmentos y crea exactamente $k+1$ nuevas
+regiones.
+
+Por tanto:
+
+\[
+pedazos
+=
+1+\#cortes+\#intersecciones.
+\]
+
+Solo debemos contar intersecciones.
+
+\textbf{Cortes de tipos diferentes:}
+
+Todo corte izquierda--derecha cruza exactamente una vez todo corte
+abajo--arriba.
+
+Por eso aportan:
+
+\[
+H\cdot V
+\]
+
+intersecciones.
+
+\textbf{Cortes del mismo tipo:}
+
+Consideremos dos cortes izquierda--derecha.
+
+Si en la borda izquierda aparecen en el orden
+
+\[
+a<b
+\]
+
+pero en la borda derecha aparecen en el orden contrario, entonces deben
+cruzarse exactamente una vez.
+
+Asi, si ordenamos los cortes por su coordenada de entrada, el numero de
+cruces es exactamente el numero de \textbf{inversiones} de las
+coordenadas de salida.
+
+Lo mismo vale para los cortes abajo--arriba.
+
+\textbf{Tecnica:}
+
+Ordenamiento + Fenwick Tree para contar inversiones.
+
+Para cada familia:
+
+\begin{enumerate}
+    \item ordenar por la coordenada de una borda;
+    \item comprimir las coordenadas de la borda opuesta;
+    \item recorrer en orden y contar cuantos valores anteriores son mayores
+    usando Fenwick.
+\end{enumerate}
+
+Finalmente:
+
+\[
+ans
+=
+1+H+V+H\cdot V+inv_H+inv_V.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Curvas monotonicamente conectando dos bordas opuestas.
+    \item Dos curvas se cruzan si cambia su orden relativo entre las bordas.
+    \item Cambios de orden relativo $\rightarrow$ inversiones.
+    \item Contar inversiones con $10^5$ elementos $\rightarrow$ Fenwick.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+\[
+O((H+V)\log(H+V)).
+\]
+
+\textbf{Problemas relacionados:}
+
+Conteo de inversiones, cruces de segmentos/cables y Fenwick Tree.

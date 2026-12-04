@@ -1,0 +1,106 @@
+\textbf{Rating estimado:} 2300
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ participantes. El participante $i$ empieza a distancia $A_i$
+de la posicion 0.
+
+En la ronda $q$ se dan $c_q,d_q$. Todo participante $i$ con
+
+\[
+\gcd(i,c_q)>1
+\]
+
+retrocede $d_q$ posiciones. Para cada participante debemos encontrar la
+primera ronda en la que la suma de los retrocesos que le afectan alcanza
+al menos $A_i$, o $-1$ si nunca ocurre.
+
+\textbf{Entrada:}
+
+$N,Q\le10^5$, los $A_i\le10^9$, y luego $Q$ pares
+$c_q\le10^5$, $d_q\le10^9$.
+
+\textbf{Salida:}
+
+Para cada $i$, la primera ronda en que llega a 0, o $-1$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+7 6
+10 20 30 40 50 60 70
+2 25
+3 36
+100 42
+5 10
+7 70
+1 1000
+
+Salida:
+-1
+1
+2
+3
+4
+2
+5
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La condicion $\gcd(i,c)>1$ significa que $i$ y $c$ comparten al menos
+un primo.
+
+Para evitar contar varias veces una ronda cuando comparten varios
+primos, usamos inclusion-exclusion sobre los factores primos distintos.
+Para un numero $g>1$:
+
+\[
+1_{g>1}=\sum_{\substack{s\mid g\\s>1\\s\text{ squarefree}}}-\mu(s).
+\]
+
+Asi, una ronda con valor $c$ puede convertirse en actualizaciones sobre
+todos los productos squarefree de sus primos.
+
+\textbf{Tecnica:}
+
+Factorizacion con SPF + inclusion-exclusion + Parallel Binary Search.
+
+Para cada producto squarefree $s$ de primos de $c_q$, actualizamos
+
+\[
+add[s] \mathrel{+}= (-1)^{|S|+1}d_q.
+\]
+
+Para consultar cuanto retrocedio un participante $i$, sumamos
+\texttt{add[s]} para todos los productos squarefree $s$ de los primos
+de $i$.
+
+La cantidad retrocedida es monotona con el numero de ronda. Por eso
+buscamos simultaneamente la primera ronda valida de todos los
+participantes mediante Parallel Binary Search: en cada iteracion
+recorremos las rondas una sola vez y respondemos todos los puntos medios
+correspondientes.
+
+Un numero $\le10^5$ tiene como maximo 6 factores primos distintos, por
+lo que genera como maximo $2^6-1=63$ subconjuntos.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Una actualizacion afecta a $i$ segun $\gcd(i,c)>1$.
+    \item Necesitamos ``comparte al menos un primo'': inclusion-exclusion.
+    \item Para cada elemento se pide el primer instante en que una suma supera un umbral.
+    \item Muchas busquedas binarias sobre el mismo historial: Parallel Binary Search.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea $S(x)=2^{\omega(x)}-1$. La complejidad es aproximadamente
+
+\[
+O\left(\log Q\left(\sum_q S(c_q)+\sum_{i=1}^{N}S(i)\right)\right),
+\]
+
+ademas del sieve. Para valores hasta $10^5$, $S(x)\le63$.

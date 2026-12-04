@@ -1,0 +1,85 @@
+\textbf{Prefix Function}
+
+Para una cadena $s$, definimos:
+\[
+\pi[i]
+=
+\text{longitud del prefijo propio mas largo de }s[0..i]
+\text{ que tambien es sufijo}.
+\]
+
+\textbf{Ejemplo conceptual}
+
+Si:
+\[
+s = \texttt{ababa},
+\]
+en la ultima posicion el prefijo/sufijo mas largo es:
+\[
+\texttt{aba},
+\]
+por lo que:
+\[
+\pi[4]=3.
+\]
+
+\textbf{Complejidad}
+
+\[
+O(N).
+\]
+
+\textbf{KMP}
+
+Para buscar un patron $p$ dentro de texto $t$, podemos procesar:
+\[
+p + \# + t.
+\]
+
+Cuando:
+\[
+\pi[i]=|p|,
+\]
+encontramos una ocurrencia.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item buscar patron exacto;
+\item encontrar todas las ocurrencias;
+\item prefijo que tambien es sufijo;
+\item periodo minimo;
+\item matching ciclico sobre $s+s$.
+\end{itemize}
+
+\textbf{Periodo minimo}
+
+Si:
+\[
+k=n-\pi[n-1]
+\]
+y:
+\[
+n\bmod k=0,
+\]
+entonces $k$ es un periodo de toda la cadena.
+
+\textbf{Matching ciclico}
+
+Para saber si $A$ es rotacion de $B$:
+buscar $A$ dentro de:
+\[
+B+B.
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2025 B -- Baralho Alho} (eliminado del principal por dificultad) usaba matching ciclico dentro de ciclos de una permutacion. KMP/Z era una pieza reusable aunque el problema completo fuera demasiado avanzado.
+
+\textbf{Referencia adicional}
+
+\textbf{2020 D -- Danca da Divisibilidade} tambien utiliza matching ciclico sobre secuencias de diferencias antes de combinarlo con otras tecnicas.
+
+\textbf{Regla mental}
+
+Si el problema parece ``volver hacia atras'' en un patron cuando falla una coincidencia, KMP precomputa exactamente cuanto podemos conservar.

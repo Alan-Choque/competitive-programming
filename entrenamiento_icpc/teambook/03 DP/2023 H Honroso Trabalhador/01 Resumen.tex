@@ -1,0 +1,162 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^6$ trabajos.
+
+El trabajo $i$:
+
+\begin{itemize}
+    \item solo puede comenzarse el dia $\ell_i$;
+    \item puede realizarse hasta el final del dia $r_i$;
+    \item paga $S$ monedas por cada dia trabajado;
+    \item exige pagar un costo fijo $c_i$ para poder comenzarlo.
+\end{itemize}
+
+Una vez iniciado un trabajo podemos abandonarlo al final de cualquier
+dia. Desde el dia siguiente podemos empezar otro trabajo, siempre que
+ese dia sea exactamente su fecha de inicio.
+
+No podemos trabajar en dos empleos al mismo tiempo.
+
+Maximizar el beneficio total.
+
+\textbf{Entrada:}
+
+\[
+1\le N\le10^6,\qquad
+1\le S\le10^9.
+\]
+
+Para cada trabajo se dan $\ell_i,r_i,c_i$.
+
+\textbf{Salida:}
+
+Beneficio maximo posible.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3 3
+1 5 10
+2 10 4
+5 15 1
+
+Salida:
+37
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Todos los trabajos pagan exactamente la misma cantidad $S$ por dia.
+
+Por eso, mientras estamos trabajando, el beneficio crece siempre con la
+misma pendiente. Lo unico que distingue a dos estados activos es:
+
+\begin{itemize}
+    \item una constante base;
+    \item el dia hasta el que ese estado sigue activo.
+\end{itemize}
+
+Supongamos que antes de comenzar el trabajo $i$ tenemos beneficio $P$
+al final del dia $\ell_i-1$.
+
+Despues de pagar $c_i$, mientras sigamos trabajando hasta un dia
+$t\le r_i$, tendremos
+
+\[
+P-c_i+S(t-\ell_i+1).
+\]
+
+Reordenando:
+
+\[
+(B_i)+St,
+\]
+
+donde
+
+\[
+B_i=P-c_i-S(\ell_i-1).
+\]
+
+Asi, cada trabajo genera una funcion lineal de \textbf{la misma
+pendiente $S$}, valida hasta $r_i$.
+
+\textbf{Tecnica:}
+
+Sweep line + DP + Priority Queue.
+
+Procesamos los trabajos por fecha de inicio.
+
+Sea
+
+\[
+d=\ell_i-1.
+\]
+
+Antes de empezar un trabajo ese dia, la mejor ganancia posible es el
+maximo entre:
+
+\begin{enumerate}
+    \item no haber trabajado nunca: $0$;
+    \item una estrategia ya terminada;
+    \item una estrategia todavia activa:
+    \[
+    \max B_j + Sd.
+    \]
+\end{enumerate}
+
+Como todas las estrategias activas tienen la misma pendiente, solo
+necesitamos el mayor $B_j$ entre las que cumplen
+
+\[
+r_j\ge d.
+\]
+
+Mantenemos ese maximo con una priority queue.
+
+Cuando un estado expira, su mejor ganancia final queda congelada en
+
+\[
+B_j+Sr_j,
+\]
+
+y actualiza el mejor beneficio de estrategias ya terminadas.
+
+Para todos los trabajos que comienzan el mismo dia calculamos primero el
+mismo valor $P$ y solo despues los insertamos. Esto evita encadenar dos
+trabajos que empiezan el mismo dia, lo cual no esta permitido.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Muchos intervalos con una fecha exacta de inicio.
+    \item Todos producen la misma ganancia por unidad de tiempo.
+    \item Cambiar de intervalo solo paga un costo fijo.
+    \item El valor de un estado activo es una recta con pendiente comun.
+    \item Rectas con la misma pendiente $\rightarrow$ basta conservar la mejor constante.
+    \item Estados que dejan de ser validos por fecha $\rightarrow$ sweep line / heap.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Ordenar los trabajos cuesta
+
+\[
+O(N\log N).
+\]
+
+Cada trabajo entra y sale de la priority queue como maximo una vez:
+
+\[
+O(N\log N)
+\]
+
+tiempo total y $O(N)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+DP sobre intervalos, sweep line con estados activos y optimizaciones
+donde todas las funciones tienen la misma pendiente.

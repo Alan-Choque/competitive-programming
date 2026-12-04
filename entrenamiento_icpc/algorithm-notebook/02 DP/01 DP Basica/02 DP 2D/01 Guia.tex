@@ -1,0 +1,77 @@
+\textbf{Que es}
+
+Una DP 2D usa dos parametros relevantes.
+
+Ejemplos:
+\begin{itemize}
+\item posicion + capacidad;
+\item fila + columna;
+\item indice izquierdo + indice derecho;
+\item cantidad procesada + recurso usado.
+\end{itemize}
+
+\textbf{Ejemplo de grilla}
+
+Cantidad minima o maxima para llegar a $(i,j)$:
+\[
+dp[i][j] = valor[i][j] + \min(dp[i-1][j],dp[i][j-1]).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item hay dos dimensiones naturales pequenas;
+\item movernos en una grilla monotonicamente;
+\item un parametro representa progreso y otro representa recurso/estado.
+\end{itemize}
+
+\textbf{Memoria}
+
+Una matriz $N\times M$ puede ser demasiado grande.
+
+Si la transicion usa solo la fila anterior:
+\[
+O(NM)\text{ tiempo}
+\]
+pero memoria:
+\[
+O(M).
+\]
+
+\textbf{Version comprimida}
+
+En vez de:
+\begin{verbatim}
+dp[n][m]
+\end{verbatim}
+
+usar:
+\begin{verbatim}
+prev[m], cur[m]
+\end{verbatim}
+
+cuando no necesitamos reconstruir.
+
+\textbf{Referencia Maratona}
+
+\textbf{2016 G -- Go}.
+
+Para cada celda se calcula el mayor cuadrado sin piedras de cierto color:
+\[
+free[i][j] =
+1+\min(
+free[i+1][j],
+free[i][j+1],
+free[i+1][j+1]).
+\]
+
+Es una DP 2D local sobre grilla.
+
+\textbf{Ejercicio minimo}
+
+Dada una grilla con costos positivos, mover solo derecha/abajo desde $(0,0)$ hasta $(H-1,W-1)$ minimizando suma.
+
+Pista:
+\[
+dp[i][j] = cost[i][j] + \min(arriba,izquierda).
+\]

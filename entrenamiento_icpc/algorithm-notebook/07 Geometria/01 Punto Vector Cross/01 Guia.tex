@@ -1,0 +1,76 @@
+\textbf{Punto y vector}
+
+Representamos:
+\[
+P=(x,y).
+\]
+
+La resta:
+\[
+B-A
+\]
+es el vector desde $A$ hacia $B$.
+
+\textbf{Dot Product}
+
+\[
+a\cdot b = a_xb_x+a_yb_y.
+\]
+
+Sirve para:
+\begin{itemize}
+\item angulos;
+\item proyecciones;
+\item saber si dos vectores apuntan en direcciones compatibles;
+\item distancia punto--recta/segmento.
+\end{itemize}
+
+\textbf{Cross Product 2D}
+
+\[
+a\times b = a_xb_y-a_yb_x.
+\]
+
+Para tres puntos:
+\[
+cross(A,B,C)
+=
+(B-A)\times(C-A).
+\]
+
+Interpretacion:
+\begin{itemize}
+\item $>0$: giro antihorario;
+\item $<0$: giro horario;
+\item $=0$: colineales.
+\end{itemize}
+
+\textbf{Area}
+
+El valor absoluto:
+\[
+|cross(A,B,C)|
+\]
+es el doble del area del triangulo.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item izquierda/derecha de una recta;
+\item convexidad;
+\item ordenar por angulo;
+\item interseccion de segmentos;
+\item area.
+\end{itemize}
+
+\textbf{Overflow}
+
+Si coordenadas llegan a $10^9$, productos llegan a $10^{18}$.
+
+Una resta puede duplicar rango, asi que para maxima seguridad usar \texttt{\_\_int128} en cross.
+
+\textbf{Referencia Maratona}
+
+\textbf{2014 C -- Confederacao}.
+
+La posicion de un punto respecto a varias rectas puede codificarse por el signo de cada evaluacion. La region geometrica se convierte en una firma binaria de semiplanos.

@@ -1,0 +1,78 @@
+\textbf{Que resuelve}
+
+Matrix Exponentiation acelera recurrencias lineales cuando el indice/pasos es enorme.
+
+Si el estado evoluciona linealmente:
+\[
+V_{t+1}=T V_t,
+\]
+entonces:
+\[
+V_n=T^nV_0.
+\]
+
+Calculamos $T^n$ con binary exponentiation.
+
+\textbf{Complejidad}
+
+Para una matriz $K\times K$:
+\[
+O(K^3\log N).
+\]
+
+Si $K$ es pequeno y $N$ llega a $10^9$ o $10^{18}$, suele ser excelente.
+
+\textbf{Fibonacci}
+
+\[
+F_n=F_{n-1}+F_{n-2}.
+\]
+
+Estado:
+\[
+V_n=
+\begin{bmatrix}
+F_n\\
+F_{n-1}
+\end{bmatrix}.
+\]
+
+Transicion:
+\[
+\begin{bmatrix}
+1&1\\
+1&0
+\end{bmatrix}.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item cantidad de pasos enorme;
+\item pocos estados;
+\item transicion no cambia con el tiempo;
+\item recurrencia lineal de orden pequeno;
+\item contar caminos de longitud exactamente $K$ en un grafo pequeno.
+\end{itemize}
+
+\textbf{Adjacency Matrix}
+
+Si $A[i][j]$ es la cantidad de transiciones de $i$ a $j$, entonces:
+\[
+(A^K)[s][t]
+\]
+es la cantidad de caminatas de longitud exactamente $K$ de $s$ a $t$.
+
+\textbf{Referencias Maratona}
+
+\textbf{2014 F -- Teletransporte}:
+hay pocos estados (naves), pero $L$ pasos enormes. La respuesta es una entrada de $A^L$.
+
+\textbf{2019 K -- Keep Calm y Vende Globos}:
+una DP sobre franja produce una recurrencia lineal constante; $N$ llega a $10^9$, asi que se exponentia una matriz pequena.
+
+\textbf{No usar si}
+
+Si $N$ solo llega a $10^5$, una DP lineal puede ser mas simple.
+
+Si la transicion cambia arbitrariamente con $t$, una unica matriz fija no basta.

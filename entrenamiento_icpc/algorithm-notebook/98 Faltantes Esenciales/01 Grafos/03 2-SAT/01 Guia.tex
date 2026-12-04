@@ -1,0 +1,102 @@
+\textbf{Que resuelve}
+
+Tenemos variables booleanas:
+
+\[
+x_1,\ldots,x_N
+\]
+
+y clausulas con exactamente dos literales:
+
+\[
+(a\lor b).
+\]
+
+Queremos saber si existe una asignacion que satisfaga todas.
+
+\textbf{Implicaciones}
+
+La clausula:
+
+\[
+(a\lor b)
+\]
+
+es equivalente a:
+
+\[
+\neg a\Rightarrow b
+\]
+
+y:
+
+\[
+\neg b\Rightarrow a.
+\]
+
+Construimos un grafo de implicaciones con:
+
+\[
+2N
+\]
+vertices, uno por cada literal.
+
+\textbf{Condicion de satisfacibilidad}
+
+Despues de calcular SCC:
+
+\[
+x_i
+\]
+y
+\[
+\neg x_i
+\]
+
+no pueden pertenecer a la misma SCC.
+
+Si pertenecen:
+
+\[
+\text{imposible}.
+\]
+
+\textbf{Complejidad}
+
+\[
+O(N+M).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item variables booleanas;
+\item cada restriccion relaciona como maximo dos literales;
+\item ``al menos uno de A/B'';
+\item ``si A entonces B'';
+\item ``A y B no pueden ocurrir juntos''.
+\end{itemize}
+
+\textbf{Transformaciones utiles}
+
+``A implica B'':
+
+\[
+\neg A\lor B.
+\]
+
+``No ambos A y B'':
+
+\[
+\neg A\lor\neg B.
+\]
+
+``Exactamente uno'':
+
+\[
+(A\lor B)\land(\neg A\lor\neg B).
+\]
+
+\textbf{Referencia}
+
+Ya tenemos SCC en Grafos. 2-SAT es una de sus aplicaciones mas importantes y merece una ficha separada.

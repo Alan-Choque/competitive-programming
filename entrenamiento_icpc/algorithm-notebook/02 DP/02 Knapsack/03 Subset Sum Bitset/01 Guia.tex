@@ -1,0 +1,58 @@
+\textbf{Problema}
+
+Dado un conjunto de valores positivos, determinar que sumas pueden formarse usando cada elemento como maximo una vez.
+
+\textbf{DP clasica}
+
+\[
+possible[s]=true
+\]
+si existe un subconjunto con suma $s$.
+
+Transicion:
+\[
+possible' = possible \lor (possible \ll x).
+\]
+
+\textbf{Bitset}
+
+Cuando la suma maxima $S$ es moderada, una implementacion con bits procesa muchas posiciones a la vez.
+
+Conceptualmente:
+\begin{verbatim}
+bits |= bits << x;
+\end{verbatim}
+
+\textbf{Complejidad}
+
+La version booleana normal:
+\[
+O(NS).
+\]
+
+Con bitset:
+aproximadamente
+\[
+O\left(\frac{NS}{wordsize}\right).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item solo importa si una suma existe;
+\item todos los pesos son enteros no negativos;
+\item suma total alrededor de $10^5$--$10^6$.
+\end{itemize}
+
+\textbf{Si N es pequeno y S enorme}
+
+Si:
+\[
+N\le40
+\]
+pero valores enormes:
+Meet in the Middle puede ser mejor.
+
+\textbf{Referencia Maratona}
+
+No hay una ficha principal pura de Subset Sum. Se conserva esta version porque el cambio de complejidad con bitset es muy reusable.

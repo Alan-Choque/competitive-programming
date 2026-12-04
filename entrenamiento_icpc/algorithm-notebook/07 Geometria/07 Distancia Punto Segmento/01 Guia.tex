@@ -1,0 +1,55 @@
+\textbf{Problema}
+
+Distancia desde un punto $P$ a un segmento $AB$.
+
+\textbf{Proyeccion}
+
+Vector:
+\[
+v=B-A,
+\qquad
+w=P-A.
+\]
+
+Parametro:
+\[
+t=\frac{w\cdot v}{v\cdot v}.
+\]
+
+\begin{itemize}
+\item $t<0$: punto mas cercano es $A$.
+\item $t>1$: punto mas cercano es $B$.
+\item $0\le t\le1$: punto mas cercano es la proyeccion sobre la recta.
+\end{itemize}
+
+\textbf{Punto proyectado}
+
+\[
+Q=A+t(B-A).
+\]
+
+Distancia:
+\[
+|P-Q|.
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item distancia a carretera/segmento;
+\item circulo toca segmento;
+\item punto mas cercano en una arista.
+\end{itemize}
+
+\textbf{Floating point}
+
+Aqui suele ser natural usar:
+\[
+long\ double.
+\]
+
+Para comparaciones exactas de orientacion, seguir usando cross entero cuando sea posible.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema puro de proyeccion punto--segmento. Se incluye como primitiva basica.

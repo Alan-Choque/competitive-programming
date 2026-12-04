@@ -1,0 +1,77 @@
+\textbf{Mapa rapido: Two Pointers y Sliding Window}
+
+Estas tecnicas funcionan cuando podemos mover uno o dos indices sin necesidad de retroceder demasiado.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+Ventana de longitud fija & Sliding Window fija \\
+Subarray mas largo/corto con condicion monotona & Sliding Window variable \\
+A lo sumo $K$ distintos & Two Pointers + frecuencias \\
+Exactamente $K$ distintos & $atMost(K)-atMost(K-1)$ \\
+Dos numeros en arreglo ordenado & Two Pointers izquierda/derecha \\
+Fusionar dos arreglos ordenados & Merge con dos punteros \\
+Procesar intervalos ordenados & Two Pointers / Sweep simple \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿La respuesta es un subarray contiguo?
+    -> pensar Sliding Window
+
+¿Al extender r la condicion solo puede empeorar?
+    -> mover l mientras sea invalida
+
+¿Todos los valores son no negativos y hay limite de suma?
+    -> Sliding Window suele funcionar
+
+¿Hay negativos?
+    -> cuidado: la monotonicidad puede romperse
+
+¿Arreglo ordenado y buscamos par con suma X?
+    -> l++, r--
+
+¿Dos secuencias ordenadas?
+    -> merge con dos punteros
+\end{verbatim}
+
+\textbf{Regla principal}
+
+Sliding Window necesita una propiedad monotona respecto a mover los extremos.
+
+Ejemplo valido:
+\[
+\text{suma}\le X
+\]
+si todos los valores son no negativos.
+
+Al extender la derecha, la suma no disminuye.
+
+Si la ventana deja de ser valida, mover la izquierda hacia delante puede restaurarla.
+
+\textbf{Contraejemplo con negativos}
+
+Con valores negativos, al extender la ventana la suma puede disminuir.
+
+Entonces una estrategia de dos punteros puede perder soluciones.
+
+En esos casos considerar:
+\begin{itemize}
+\item prefix sums;
+\item mapa;
+\item binary search;
+\item monotonic deque;
+\item otras estructuras.
+\end{itemize}
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2020 L -- Lavaspar: ventana deslizante + frecuencias/anagramas.
+\item 2023 I -- Investigando Zeros e Uns: no necesita Two Pointers; usa prefix parity. Sirve como contraste: no todo subarray se resuelve con sliding window.
+\end{itemize}

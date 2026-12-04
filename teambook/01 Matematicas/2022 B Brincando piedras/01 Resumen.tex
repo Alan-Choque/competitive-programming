@@ -1,0 +1,80 @@
+\textbf{Rating estimado:} 2200
+
+\textbf{Enunciado resumido:}
+
+Alice y Bob juegan Nim con exactamente tres montones. El tamano del
+monton $i$ se elige uniforme e independientemente en $[L_i,R_i]$.
+Alice mueve primero y ambos juegan optimamente.
+
+Calcular la probabilidad de que Alice gane, modulo $10^9+7$.
+
+\textbf{Entrada:}
+
+Seis enteros $L_1,R_1,L_2,R_2,L_3,R_3$, con
+$1\le L_i\le R_i\le 10^9$.
+
+\textbf{Salida:}
+
+La probabilidad de victoria de Alice modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+4 4 8 8 12 12
+
+Salida:
+0
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+En Nim una posicion es perdedora si y solo si el XOR de todos los
+montones es cero. Por tanto, no necesitamos analizar jugadas: debemos
+contar triples $(a,b,c)$ dentro de tres intervalos tales que
+
+\[
+a\oplus b\oplus c=0.
+\]
+
+\textbf{Tecnica:}
+
+Digit DP binaria + inclusion-exclusion de intervalos.
+
+Definimos $F(X,Y,Z)$ como la cantidad de triples
+$0\le a\le X$, $0\le b\le Y$, $0\le c\le Z$ con XOR cero.
+Procesamos los bits de mayor a menor manteniendo tres estados de
+``tight''. Elegidos los bits de $a$ y $b$, el bit de $c$ queda forzado:
+
+\[
+c_b=a_b\oplus b_b.
+\]
+
+La cantidad de triples perdedores dentro de los tres intervalos se
+obtiene con inclusion-exclusion usando $R_i$ y $L_i-1$.
+
+Si $T=(R_1-L_1+1)(R_2-L_2+1)(R_3-L_3+1)$ y $P$ es el numero de
+posiciones perdedoras, la respuesta es
+
+\[
+(T-P)\,T^{-1}\pmod{10^9+7}.
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Juego de Nim con rangos aleatorios para los montones.
+    \item Se pide probabilidad, pero la condicion ganadora es XOR.
+    \item Valores de hasta $10^9$: contar por bits, no enumerar.
+    \item Restricciones por intervalos + propiedad bit a bit: pensar en Digit DP.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(\log \max R_i)$ estados por cada una de las 8 combinaciones de
+inclusion-exclusion; en la practica, $O(30)$.
+
+\textbf{Problemas hermanos:}
+
+2018 B -- Bolinhas de Gude: otro juego imparcial donde la combinacion
+de componentes se decide mediante XOR/Grundy.

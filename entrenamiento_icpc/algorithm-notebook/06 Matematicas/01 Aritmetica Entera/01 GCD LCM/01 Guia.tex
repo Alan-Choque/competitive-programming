@@ -1,0 +1,75 @@
+\textbf{GCD}
+
+\[
+gcd(a,b)
+\]
+es el mayor entero positivo que divide a ambos.
+
+Euclides:
+\[
+gcd(a,b)=gcd(b,a\bmod b).
+\]
+
+\textbf{Complejidad}
+
+\[
+O(\log \min(a,b)).
+\]
+
+\textbf{LCM}
+
+\[
+lcm(a,b)=\frac{a}{gcd(a,b)}\cdot b.
+\]
+
+Dividir antes de multiplicar reduce riesgo de overflow.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item divisor comun;
+\item fraccion irreducible;
+\item coprimos:
+\[
+gcd(a,b)=1;
+\]
+\item periodos que deben coincidir;
+\item puntos enteros en segmentos;
+\item normalizar una direccion $(dx,dy)$.
+\end{itemize}
+
+\textbf{Periodo conjunto}
+
+Si un evento ocurre cada $a$ y otro cada $b$, vuelven a coincidir cada:
+\[
+lcm(a,b).
+\]
+
+\textbf{Geometria entera}
+
+El segmento entre dos puntos enteros con desplazamiento $(dx,dy)$ contiene puntos enteros intermedios si:
+\[
+gcd(|dx|,|dy|)>1.
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2017 C -- Cigarras periodicas} usa LCM para sincronizar periodos.
+
+\textbf{2018 A -- Slackline [avanzado]} convierte ``sin puntos enteros intermedios'' en:
+\[
+gcd(|dx|,|dy|)=1.
+\]
+
+\textbf{Error comun}
+
+Calcular:
+\begin{verbatim}
+a * b / gcd(a,b)
+\end{verbatim}
+puede overflowear antes de dividir.
+
+Preferir:
+\begin{verbatim}
+a / gcd(a,b) * b
+\end{verbatim}

@@ -1,0 +1,75 @@
+\textbf{Rating estimado:} 1800
+
+\textbf{Enunciado resumido:}
+
+Hay $M$ vertices ocultos, cada uno rotulado con un primo distinto
+
+\[
+p_1<p_2<\cdots<p_M.
+\]
+
+Tambien hay $N$ vertices visibles. El valor $c_i$ de un vertice visible es el producto de los primos de los vertices ocultos conectados a el, respetando la multiplicidad de las aristas.
+
+Se conocen todos los valores $c_i$ y la estructura del multigrafo, pero se perdieron los primos $p_i$. Recuperarlos en orden.
+
+\textbf{Entrada:}
+
+$M,N,K$, los $N$ productos $c_i$, y luego las $K$ aristas distintas con su multiplicidad.
+
+\textbf{Salida:}
+
+Los $M$ primos originales en orden creciente.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+4 3 4
+15 16 13
+2 1 1
+3 1 1
+1 2 4
+4 3 1
+
+Respuesta: 2 3 5 13
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada $c_i$ esta formado \textbf{unicamente} por los primos desconocidos. Ademas, todo vertice oculto tiene al menos una arista, por lo que cada primo $p_j$ aparece como factor de al menos un $c_i$.
+
+Por lo tanto,
+
+\[
+\{p_1,\ldots,p_M\}
+=
+\bigcup_i \{\text{factores primos de }c_i\}.
+\]
+
+La estructura completa del grafo ni siquiera es necesaria si disponemos de una factorizacion suficientemente rapida.
+
+\textbf{Tecnica usada en el codigo:}
+
+Miller--Rabin determinista para primalidad de 64 bits + Pollard Rho para factorizacion.
+
+Factorizamos cada $c_i$, insertamos sus factores primos en un conjunto y finalmente los imprimimos ordenados.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Valores observados son productos de variables que sabemos que son primas.
+    \item Cada primo oculto aparece por lo menos una vez.
+    \item Solo se pide recuperar el conjunto de primos, no las multiplicidades exactas de cada producto.
+    \item Parte de la entrada puede ser informacion redundante.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Pollard Rho tiene complejidad esperada muy baja para los limites del problema ($c_i<10^{15}$). La memoria adicional es pequena.
+
+\textbf{Alternativa oficial:}
+
+Tambien puede explotarse la estructura del grafo y recorrer los posibles divisores primos una sola vez, dividiendo simultaneamente los productos conectados.
+
+\textbf{Patrones relacionados:}
+
+Factorizacion de 64 bits, recuperar variables primas desde productos y detectar informacion redundante en el input.

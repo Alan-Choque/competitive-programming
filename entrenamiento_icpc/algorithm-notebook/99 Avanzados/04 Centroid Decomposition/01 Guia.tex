@@ -1,0 +1,100 @@
+\textbf{Que resuelve}
+
+Centroid Decomposition descompone un arbol en otro arbol de profundidad:
+
+\[
+O(\log N).
+\]
+
+Un \textbf{centroide} es un nodo cuya eliminacion deja componentes de tamaño como maximo:
+
+\[
+N/2.
+\]
+
+\textbf{Idea}
+
+\begin{enumerate}
+\item encontrar centroide del arbol/componente;
+\item marcarlo como eliminado;
+\item repetir recursivamente en cada componente restante.
+\end{enumerate}
+
+\textbf{Por que sirve}
+
+Cada nodo pertenece a:
+
+\[
+O(\log N)
+\]
+
+niveles de centroides.
+
+Podemos guardar informacion relativa a sus centroid ancestors.
+
+\textbf{Problema clasico}
+
+Mantener nodos ``rojos'' en un arbol y responder:
+
+\[
+\min_{r\ rojo}dist(u,r).
+\]
+
+Para cada nodo $u$, guardamos:
+
+\[
+(c,dist(u,c))
+\]
+
+para todos sus centroid ancestors.
+
+Update rojo:
+
+\[
+best[c]
+=
+\min(best[c],dist(u,c)).
+\]
+
+Query:
+
+\[
+ans
+=
+\min_c
+(best[c]+dist(u,c)).
+\]
+
+\textbf{Complejidad}
+
+Build:
+
+\[
+O(N\log N).
+\]
+
+Update/query:
+
+\[
+O(\log N)
+\]
+
+con las distancias ya guardadas.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item arbol;
+\item muchas queries dinamicas de distancia;
+\item una query depende de nodos activos/marcados globalmente;
+\item HLD no da naturalmente la combinacion necesaria.
+\end{itemize}
+
+\textbf{No usar si}
+
+Si las queries son simples sobre caminos/subarboles:
+HLD, Euler Tour o Fenwick suelen ser mas naturales.
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal de Centroid Decomposition. Se incluye como herramienta avanzada de arboles por su patron extremadamente reconocible.

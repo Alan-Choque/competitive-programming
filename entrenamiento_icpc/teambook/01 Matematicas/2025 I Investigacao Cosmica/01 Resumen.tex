@@ -1,0 +1,63 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Se visitan $N$ estrellas en orden. Estrellas consecutivas estan alineadas horizontal o verticalmente. Alrededor de la estrella $i$ se usa una orbita circular de radio entero $R_i\ge1$.
+
+Para pasar inmediatamente de una orbita a la siguiente, las dos circunferencias consecutivas deben tocarse, de modo que si $D_i$ es la distancia entre las estrellas $i$ e $i+1$,
+\[
+R_i+R_{i+1}=D_i.
+\]
+
+Encontrar el mayor valor posible de $R_1$, o $-1$ si no existe una configuracion valida.
+
+\textbf{Entrada:}
+
+$N\le10^5$ y las coordenadas de las estrellas.
+
+\textbf{Salida:}
+
+El maximo $R_1$ valido.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+3
+0 0
+4 0
+4 4
+
+Respuesta: 3
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Una cadena de ecuaciones alternantes convierte todas las variables en funciones lineales de una unica variable.
+
+\textbf{Tecnica:}
+
+De
+\[
+R_{i+1}=D_i-R_i
+\]
+se deduce que cada radio tiene la forma
+\[
+R_i=s_iR_1+c_i,\qquad s_i\in\{+1,-1\}.
+\]
+
+Cada restriccion $R_i\ge1$ se transforma en una cota inferior o superior sobre $R_1$. Recorremos todas las estrellas acumulando el intervalo valido de $R_1$.
+
+Si el intervalo queda vacio, la mision es imposible. En caso contrario, la respuesta es su extremo superior.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Variables consecutivas relacionadas por una ecuacion simple.
+    \item Todas las variables pueden expresarse usando la primera.
+    \item El signo alterna en cada transicion.
+    \item Maximizar una variable sujeto a desigualdades lineales: mantener un intervalo factible.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo y $O(1)$ memoria adicional.

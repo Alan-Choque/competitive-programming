@@ -1,0 +1,71 @@
+\textbf{Que es}
+
+Dado un Suffix Array:
+\[
+sa[0],sa[1],\ldots,sa[n-1],
+\]
+el LCP Array guarda:
+
+\[
+lcp[i]
+=
+LCP(s[sa[i]..],s[sa[i+1]..]).
+\]
+
+Es decir, longitud del prefijo comun entre sufijos vecinos en el orden lexicografico.
+
+\textbf{Kasai}
+
+Calcula todos los LCP en:
+\[
+O(N).
+\]
+
+\textbf{Por que baja solo uno}
+
+Si dos sufijos tienen un prefijo comun de longitud $k$, al avanzar una posicion el siguiente LCP candidato es al menos:
+\[
+k-1.
+\]
+
+Eso permite evitar recomparar desde cero.
+
+\textbf{Usos}
+
+\begin{itemize}
+\item substring repetido mas largo;
+\item cantidad de substrings distintas;
+\item LCP de sufijos con RMQ sobre el LCP Array;
+\item agrupaciones de sufijos similares.
+\end{itemize}
+
+\textbf{Substrings distintas}
+
+Total de substrings:
+\[
+\frac{N(N+1)}2.
+\]
+
+Duplicadas introducidas por sufijos vecinos:
+\[
+\sum lcp[i].
+\]
+
+Entonces:
+\[
+distinct
+=
+\frac{N(N+1)}2-\sum lcp[i].
+\]
+
+\textbf{Referencia Maratona}
+
+\textbf{2024 C -- Couple of BipBop [avanzado]} utiliza Suffix Array + LCP como parte central de la estructura.
+
+\textbf{Regla mental}
+
+Suffix Array da el orden.
+
+LCP dice cuanto comparten los vecinos.
+
+Muchas preguntas sobre substrings aparecen al combinar ambos.

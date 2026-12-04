@@ -1,0 +1,54 @@
+\textbf{Que resuelve}
+
+Rotating Calipers explota que un poligono ya es convexo para mover dos punteros alrededor del borde sin reiniciar busquedas.
+
+Aplicaciones:
+\begin{itemize}
+\item diametro: par de puntos mas alejados;
+\item ancho minimo;
+\item antipodales;
+\item rectangulo envolvente minimo.
+\end{itemize}
+
+\textbf{Diametro de un conjunto de puntos}
+
+Primero:
+\[
+ConvexHull.
+\]
+
+El par mas lejano siempre esta en el hull.
+
+Luego rotating calipers encuentra el diametro en:
+\[
+O(H),
+\]
+donde $H$ es el numero de vertices del hull.
+
+Total desde puntos arbitrarios:
+\[
+O(N\log N).
+\]
+
+\textbf{Idea}
+
+Para una arista $(i,i+1)$, mover $j$ mientras el area:
+\[
+|cross(P_i,P_{i+1},P_{j+1})|
+\]
+aumente respecto a $j$.
+
+La monotonicidad sobre poligonos convexos evita volver atras.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item poligono convexo;
+\item par mas lejano;
+\item dos punteros que recorren ciclicamente el borde;
+\item optimizacion entre elementos ``antipodales''.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal cuyo nucleo sea rotating calipers. Se incluye como extension natural de Convex Hull y patron regional clasico.

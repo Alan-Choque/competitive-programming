@@ -1,0 +1,62 @@
+\textbf{Rating estimado:} 1100
+
+\textbf{Enunciado resumido:}
+
+Dado un arreglo binario de longitud $N$, contar cuantos subarreglos
+contienen una cantidad impar de unos.
+
+\textbf{Entrada:}
+
+$N\le 10^5$ y $N$ valores $b_i\in\{0,1\}$.
+
+\textbf{Salida:}
+
+Cantidad de subarreglos cuya suma es impar.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+0 1 0
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+La paridad de un subarreglo $[l,r]$ es la diferencia XOR entre
+dos prefijos.
+
+Si $P_i$ es la paridad de la cantidad de unos en el prefijo
+$1\ldots i$, entonces el subarreglo $[l,r]$ tiene cantidad impar
+de unos exactamente cuando
+
+\[
+P_r \ne P_{l-1}.
+\]
+
+Por eso basta contar cuantos prefijos tienen paridad 0 y cuantos
+tienen paridad 1.
+
+Mientras recorremos el arreglo, si el prefijo actual tiene
+paridad $p$, todos los prefijos anteriores con paridad $p\oplus1$
+forman un subarreglo valido.
+
+\textbf{Tecnica:}
+
+Prefix parity / prefix XOR.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se cuentan subarreglos.
+    \item La condicion depende solo de paridad.
+    \item Aparecen suma impar/par, XOR o modulo pequeno.
+    \item Pensar en pares de prefijos en lugar de enumerar intervalos.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N)$ tiempo y $O(1)$ memoria adicional.

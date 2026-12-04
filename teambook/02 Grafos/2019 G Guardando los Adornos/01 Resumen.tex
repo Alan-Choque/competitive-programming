@@ -1,0 +1,67 @@
+\textbf{Rating estimado:} 2100
+
+\textbf{Enunciado resumido:}
+
+Hay $N$ adornos y $N$ posiciones. Para cada adorno $i$ y posicion $j$ se da una confianza $a_{i,j}$ entre 1 y 100.
+Cada adorno debe ocupar una posicion distinta.
+La confianza total de una asignacion es
+\[
+\prod_{i=1}^{N} a_{i,p_i}.
+\]
+Se pide imprimir una permutacion que maximice ese producto.
+
+\textbf{Entrada:}
+
+$1 \le N \le 100$ y una matriz $N\times N$ de valores positivos.
+
+\textbf{Salida:}
+
+El orden de los adornos en las posiciones 1 a $N$ para alguna asignacion optima.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+3
+1 15 37
+42 8 25
+77 2 1
+
+Una salida optima:
+3 1 2
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Cada adorno debe emparejarse con exactamente una posicion y cada posicion recibe exactamente un adorno: es un matching perfecto bipartito.
+
+El objetivo es multiplicativo, pero como todos los valores son positivos,
+\[
+\max \prod a_{i,p_i}
+\quad\Longleftrightarrow\quad
+\max \sum \log(a_{i,p_i}).
+\]
+
+Asi obtenemos un problema clasico de asignacion de peso maximo.
+
+\textbf{Tecnica:}
+
+Hungarian Algorithm sobre una matriz de costos $-\log(a_{i,j})$.
+
+Para evitar overflow nunca construimos el producto. El codigo usa precision decimal alta para hacer robustas las comparaciones entre productos muy cercanos.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Hay $N$ objetos y $N$ lugares.
+    \item Cada objeto debe elegir un lugar distinto.
+    \item Existe un beneficio/costo para cada pareja $(i,j)$.
+    \item Se quiere optimizar la suma o, tras aplicar logaritmos, un producto.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N^3)$ tiempo y $O(N^2)$ memoria.
+
+\textbf{Problemas hermanos:}
+
+Assignment Problem, matching bipartito de peso maximo y Hungarian Algorithm.

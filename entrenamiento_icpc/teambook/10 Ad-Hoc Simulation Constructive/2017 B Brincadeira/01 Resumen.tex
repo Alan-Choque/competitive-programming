@@ -1,0 +1,354 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Tenemos un registro de desplazamiento con retroalimentacion lineal
+(LFSR) de:
+
+\[
+2\le N\le30
+\]
+
+bits.
+
+Su estado inicial, interpretado como un numero binario, es:
+
+\[
+A_0.
+\]
+
+Antes de cada pulso, el estado completo del registro se interpreta como
+el siguiente numero de una secuencia infinita:
+
+\[
+A_0,A_1,A_2,\ldots
+\]
+
+Para producir el siguiente estado:
+
+\begin{itemize}
+    \item calculamos el XOR de los bits indicados como \emph{taps};
+    \item ese bit entra por la posicion mas significativa;
+    \item todos los demas bits se desplazan una posicion hacia el bit
+    menos significativo.
+\end{itemize}
+
+El bit $0$ siempre es un tap.
+
+Nos dan ademas:
+
+\[
+1\le X,Y\le10^6.
+\]
+
+Debemos encontrar un intervalo contiguo:
+
+\[
+A_I+A_{I+1}+\cdots+A_F
+\]
+
+que cumpla:
+
+\[
+F-I+1\ge Y
+\]
+
+y:
+
+\[
+(A_I+\cdots+A_F)\bmod X=0.
+\]
+
+Entre todas las soluciones debemos minimizar primero $F$ y, si hay
+empate, minimizar $I$.
+
+\textbf{Ejemplo:}
+
+Con el LFSR del enunciado:
+
+\[
+A_0=169,\quad
+A_1=212,\quad
+A_2=106,\quad
+A_3=53,\ldots
+\]
+
+Si:
+
+\[
+X=169,\qquad Y=1,
+\]
+
+el primer elemento por si solo ya sirve:
+
+\[
+169\bmod169=0.
+\]
+
+Por eso la respuesta es:
+
+\[
+0\ 0.
+\]
+
+\textbf{Que se pide realmente:}
+
+El LFSR solamente genera los numeros.
+
+La parte importante del problema es encontrar un subarreglo cuya suma
+sea divisible por $X$.
+
+Eso es una senal clasica para usar:
+
+\[
+\boxed{\text{suma de prefijos modulo }X}
+\]
+
+\textbf{Patron escondido:}
+
+Definimos:
+
+\[
+P_0=0
+\]
+
+y:
+
+\[
+P_k=
+(A_0+A_1+\cdots+A_{k-1})\bmod X.
+\]
+
+Entonces la suma del intervalo:
+
+\[
+[I,F]
+\]
+
+es divisible por $X$ si y solo si:
+
+\[
+P_{F+1}=P_I.
+\]
+
+Porque:
+
+\[
+A_I+\cdots+A_F
+=
+P_{F+1}-P_I
+\]
+
+antes de tomar modulo.
+
+Por tanto ya no buscamos directamente una suma divisible.
+
+Buscamos:
+
+\[
+\boxed{\text{dos prefijos con el mismo residuo}}
+\]
+
+cuya distancia sea al menos $Y$.
+
+\textbf{Por que guardar la primera aparicion de cada residuo:}
+
+Para cada:
+
+\[
+r\in[0,X-1]
+\]
+
+guardamos:
+
+\[
+first[r]
+=
+\text{primer indice de prefijo donde aparece }r.
+\]
+
+Cuando calculamos un nuevo prefijo $P_k=r$, si $r$ ya aparecio y:
+
+\[
+k-first[r]\ge Y,
+\]
+
+entonces tenemos la solucion:
+
+\[
+I=first[r],
+\qquad
+F=k-1.
+\]
+
+Guardar la \textbf{primera} aparicion es exactamente lo que queremos:
+para un mismo $F$, produce el menor $I$ posible y tambien maximiza la
+longitud disponible para cumplir $Y$.
+
+\textbf{Como respetar el desempate:}
+
+Generamos la secuencia en orden:
+
+\[
+A_0,A_1,A_2,\ldots
+\]
+
+Por tanto examinamos:
+
+\[
+F=0,1,2,\ldots
+\]
+
+en ese orden.
+
+La primera vez que encontramos una solucion, su $F$ es automaticamente
+el minimo posible.
+
+Y como para cada residuo conservamos la primera aparicion, tambien
+obtenemos el menor $I$ para ese $F$.
+
+\textbf{Principio del palomar:}
+
+Solo existen:
+
+\[
+X
+\]
+
+residuos posibles para los prefijos.
+
+Como tenemos infinitos prefijos, algun residuo aparece infinitas veces.
+Por tanto existen dos apariciones del mismo residuo separadas por una
+distancia de al menos $Y$.
+
+Asi que, para la secuencia infinita del problema, una solucion termina
+existiendo.
+
+\textbf{Simular el LFSR con bits:}
+
+Guardamos todo el registro en un entero de 32 bits:
+
+\[
+state.
+\]
+
+Construimos una mascara:
+
+\[
+tapMask
+\]
+
+con un bit $1$ en cada posicion que participa en la retroalimentacion.
+
+El nuevo bit es la paridad de:
+
+\[
+state\ \&\ tapMask.
+\]
+
+En C++ podemos calcularla con:
+
+\[
+\texttt{\_\_builtin\_parity(state \& tapMask)}.
+\]
+
+Luego:
+
+\[
+state>>=1
+\]
+
+y colocamos el nuevo bit en la posicion:
+
+\[
+N-1.
+\]
+
+\textbf{Tecnica principal:}
+
+Ad-Hoc + Prefix Sums modulo $X$ + Pigeonhole Principle + simulacion
+bitwise de un LFSR.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se pide una subcadena/subarreglo con suma divisible por $X$.
+    \item Solo importa la suma modulo $X$.
+    \item Dos prefijos con el mismo modulo producen un intervalo
+    divisible.
+    \item Se requiere el primer intervalo segun su extremo derecho:
+    procesar la secuencia de izquierda a derecha.
+    \item Para desempatar por el extremo izquierdo, guardar la primera
+    aparicion de cada residuo.
+    \item Una secuencia aparentemente complicada puede ser solo la fuente
+    de datos; el patron real puede estar en los prefijos.
+\end{itemize}
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Un sensor genera una secuencia infinita de lecturas enteras.
+
+Queremos el primer instante $F$ para el que exista un bloque de al menos
+$Y$ lecturas consecutivas cuya energia total sea multiplo de $X$.
+
+Aunque la forma de generar las lecturas cambie completamente, la
+solucion sigue siendo:
+
+\[
+\text{prefijos modulo }X
++
+\text{primera aparicion de cada residuo}.
+\]
+
+\textbf{Trampa comun:}
+
+Intentar probar todos los inicios $I$ para cada final $F$.
+
+Eso seria cuadratico.
+
+Otra trampa es guardar la \textbf{ultima} aparicion de un residuo.
+Aqui necesitamos una longitud minima $Y$ y, en caso de empate, el menor
+$I$. Por eso debemos conservar la primera aparicion.
+
+Tambien hay que recordar que $A_i$ es el estado \textbf{antes} de aplicar
+el siguiente pulso del LFSR.
+
+\textbf{Complejidad:}
+
+Sea $F^*$ el extremo derecho de la primera solucion.
+
+Con la retroalimentacion implementada mediante mascara de bits, cada
+estado y cada prefijo se procesan en:
+
+\[
+O(1).
+\]
+
+Por tanto el tiempo es:
+
+\[
+O(F^*+X).
+\]
+
+La memoria utilizada para las primeras apariciones es:
+
+\[
+O(X).
+\]
+
+\textbf{Que debo aprender:}
+
+Cuando veas:
+
+\[
+\text{``suma de un intervalo divisible por X''}
+\]
+
+piensa inmediatamente en:
+
+\[
+P_r=P_l\pmod X.
+\]
+
+Este patron aparece constantemente en ICPC aunque la secuencia venga
+disfrazada detras de una simulacion complicada.

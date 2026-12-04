@@ -1,0 +1,85 @@
+\textbf{Rating estimado:} 1600
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le 50$ cajas con pesos distintos. Se deben escoger exactamente $K$ cajas y la suma de sus pesos debe pertenecer al intervalo $[A,B]$.
+
+Los pesos tienen una propiedad muy fuerte: entre dos cajas cualesquiera, la mas pesada pesa al menos el doble que la mas liviana.
+
+Contar cuantos subconjuntos validos existen.
+
+\textbf{Entrada:}
+
+$N,K$, los $N$ pesos y el intervalo $[A,B]$.
+
+\textbf{Salida:}
+
+Cantidad de subconjuntos de exactamente $K$ cajas cuya suma esta en $[A,B]$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+6 3
+14 70 3 1 6 31
+10 74
+
+Respuesta: 11
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Despues de ordenar los pesos,
+
+\[
+w_0<w_1<\cdots<w_{N-1},
+\]
+
+la condicion de duplicacion implica una propiedad supercreciente:
+
+\[
+w_i>\sum_{j<i}w_j.
+\]
+
+Esto destruye la dificultad normal de Subset Sum.
+
+\textbf{Tecnica:}
+
+Contar primero
+
+\[
+F(W)=\#\{S:|S|=K,\ \sum S\le W\}.
+\]
+
+La respuesta es
+
+\[
+F(B)-F(A-1).
+\]
+
+Procesamos las cajas de mayor a menor. Si $w_i>W$, esa caja no puede ser elegida.
+
+Si $w_i\le W$, podemos separar los subconjuntos en dos grupos:
+
+\begin{itemize}
+    \item Los que no usan $w_i$: cualquier eleccion de las cajas mas livianas cabe automaticamente, por lo que agregamos $\binom{i}{k}$.
+    \item Los que usan $w_i$: restamos $w_i$ del limite, disminuimos $k$ y continuamos.
+\end{itemize}
+
+Nunca abrimos dos ramas recursivas; una rama se cuenta directamente con combinatoria.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Parece Subset Sum, pero los valores crecen extremadamente rapido.
+    \item Cada elemento es mayor que la suma de todos los anteriores.
+    \item Se pide contar subconjuntos de cardinalidad fija con suma acotada.
+    \item Una rama del backtracking puede representar \emph{todos} los subconjuntos restantes.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N\log N+N^2)$ incluyendo ordenamiento y precomputo de binomiales. Con $N\le50$ es inmediato.
+
+\textbf{Patrones relacionados:}
+
+Secuencias supercrecientes, conteo combinatorio y ``rank'' de subconjuntos por suma.

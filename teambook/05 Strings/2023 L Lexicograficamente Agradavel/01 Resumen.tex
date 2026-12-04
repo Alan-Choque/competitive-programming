@@ -1,0 +1,149 @@
+\textbf{Rating estimado:} 1100
+
+\textbf{Enunciado resumido:}
+
+Se da una string $S$ de longitud
+
+\[
+1\le |S|\le10^5
+\]
+
+y un entero
+
+\[
+1\le K<|S|.
+\]
+
+En una operacion podemos elegir una posicion $i$ y permutar:
+
+\[
+S_i \leftrightarrow S_{i+K}.
+\]
+
+Podemos realizar cualquier cantidad de operaciones.
+
+Debemos construir la string lexicograficamente minima alcanzable.
+
+\textbf{Entrada:}
+
+La string $S$ y el entero $K$.
+
+\textbf{Salida:}
+
+La menor string lexicografica que puede obtenerse.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+njoab
+2
+
+Salida:
+banjo
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Las operaciones no mezclan posiciones arbitrarias.
+
+Desde una posicion $i$ solo podemos movernos entre indices:
+
+\[
+i,\ i+K,\ i+2K,\ldots
+\]
+
+y tambien hacia atras mediante swaps inversos.
+
+Por tanto, dos posiciones pueden intercambiar informacion si y solo si
+tienen el mismo residuo modulo $K$:
+
+\[
+i\equiv j\pmod K.
+\]
+
+Cada clase de residuos forma una componente conexa independiente.
+
+Como las posiciones de una misma componente estan conectadas mediante
+swaps adyacentes dentro de esa cadena, podemos realizar
+\textbf{cualquier permutacion} de sus caracteres.
+
+\textbf{Tecnica:}
+
+Componentes por residuo modulo $K$ + sorting.
+
+Para cada residuo:
+
+\[
+r=0,1,\ldots,K-1
+\]
+
+recogemos los caracteres ubicados en:
+
+\[
+r,\ r+K,\ r+2K,\ldots
+\]
+
+y los ordenamos de menor a mayor.
+
+Para minimizar lexicograficamente la string completa, colocamos el menor
+caracter disponible de esa componente en su posicion mas temprana, el
+segundo menor en la siguiente, etc.
+
+Equivalentemente:
+
+\begin{enumerate}
+    \item para cada clase modulo $K$, extraer sus caracteres;
+    \item ordenar la lista;
+    \item escribirlos nuevamente en las mismas posiciones, en orden
+    creciente.
+\end{enumerate}
+
+\textbf{Por que es optimo:}
+
+Las componentes son independientes: ninguna operacion mueve un caracter
+a una posicion de otro residuo.
+
+Dentro de una componente podemos permutar libremente.
+
+Por tanto, en la primera posicion de esa componente conviene colocar el
+menor caracter posible; despues, en la segunda, el menor de los
+restantes, y asi sucesivamente.
+
+Esta eleccion greedy produce la menor string lexicografica global.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Solo se permiten swaps entre posiciones cuya diferencia es fija.
+    \item Preguntar que elementos pueden llegar a una posicion antes de
+    simular operaciones.
+    \item Las posiciones se separan naturalmente por congruencia modulo $K$.
+    \item Si una componente permite swaps entre vecinos de una cadena,
+    entonces permite cualquier permutacion.
+    \item Minimizar lexicograficamente con permutacion libre dentro de
+    componentes $\rightarrow$ ordenar cada componente.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Si ordenamos cada componente:
+
+\[
+O(N\log N)
+\]
+
+en total.
+
+Como solo hay letras minusculas, tambien puede hacerse en:
+
+\[
+O(N+26K)
+\]
+
+usando frecuencias por componente.
+
+\textbf{Problemas relacionados:}
+
+Swaps restringidos, componentes de posiciones, clases de congruencia y
+construcciones lexicograficamente minimas.

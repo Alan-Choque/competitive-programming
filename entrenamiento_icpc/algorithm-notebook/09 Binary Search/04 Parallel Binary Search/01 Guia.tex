@@ -1,0 +1,72 @@
+\textbf{Que resuelve}
+
+Tenemos muchas entidades.
+
+Cada entidad $i$ busca el primer instante:
+\[
+t_i
+\]
+en el que una propiedad monotona se vuelve verdadera.
+
+Podriamos hacer un Binary Search independiente por entidad.
+
+Problema:
+cada check necesita reconstruir/procesar el mismo historial de actualizaciones.
+
+Parallel Binary Search agrupa todos los puntos medios y procesa el historial compartido una vez por ronda.
+
+\textbf{Patron}
+
+Para cada entidad mantenemos:
+\[
+lo[i],hi[i].
+\]
+
+Mientras exista alguna busqueda activa:
+\begin{enumerate}
+\item calcular:
+\[
+mid_i=(lo_i+hi_i)/2;
+\]
+\item agrupar entidades por $mid_i$;
+\item resetear la estructura;
+\item recorrer eventos $1..Q$ una sola vez;
+\item al llegar a $q$, responder todas las entidades cuyo mid es $q$;
+\item actualizar su intervalo de busqueda.
+\end{enumerate}
+
+\textbf{Complejidad}
+
+Aproximadamente:
+\[
+O((Q\cdot update + N\cdot query)\log Q).
+\]
+
+La gran ventaja es no repetir todo el historial por cada entidad.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item para cada elemento queremos ``primer momento en que...'';
+\item la propiedad es monotona en el tiempo;
+\item hay muchas entidades;
+\item todas observan el mismo conjunto de actualizaciones/eventos.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+\textbf{2022 M -- Maraton de Rayuela [avanzado]}.
+
+Cada participante necesita encontrar la primera ronda en la que el retroceso acumulado alcanza su distancia inicial.
+
+La respuesta de cada participante es monotona respecto a la ronda.
+
+Las mismas rondas afectan a todos, por lo que Parallel Binary Search permite compartir el recorrido de actualizaciones.
+
+\textbf{No usar si}
+
+Si cada check es $O(1)$ y las entidades no comparten trabajo costoso, Binary Search individual puede ser mas simple.
+
+\textbf{Nivel}
+
+Tecnica avanzada, pero muy reusable cuando aparece el patron exacto.

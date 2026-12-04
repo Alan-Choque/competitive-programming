@@ -1,0 +1,110 @@
+\textbf{Rating estimado:} 1500
+
+\textbf{Enunciado resumido:}
+
+Tenemos un tablero $N\times N$, con $N\le500$.
+
+Hay $P$ piedras negras y $P$ blancas.
+
+Un cuadrado pertenece a negras si contiene al menos una piedra negra y
+ninguna blanca. Analogamente para blancas.
+
+Contar cuantos subcuadrados pertenecen a cada jugador.
+
+\textbf{Entrada:}
+
+$N$, $P$, luego las posiciones de las piedras negras y despues las
+blancas.
+
+\textbf{Salida:}
+
+Cantidad de cuadrados de negras y de blancas.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 5
+1 3
+2 3
+2 4
+4 1
+5 3
+1 5
+2 1
+3 5
+4 4
+5 1
+
+Salida:
+12 10
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Fijemos una celda $(i,j)$ como esquina superior izquierda.
+
+Si el cuadrado de lado $k$ ya contiene una piedra de cierto color,
+todos los cuadrados mayores con la misma esquina tambien la contienen.
+
+Por eso basta conocer, para cada color, el mayor cuadrado que empieza
+en $(i,j)$ y todavia \textbf{no contiene} ese color.
+
+\textbf{Tecnica:}
+
+DP de cuadrados vacios.
+
+Sea $freeBlack[i][j]$ el mayor lado de un cuadrado con esquina
+$(i,j)$ que no contiene piedra negra.
+
+Si $(i,j)$ tiene una piedra negra:
+
+\[
+freeBlack[i][j]=0.
+\]
+
+En caso contrario:
+
+\[
+freeBlack[i][j]
+=
+1+\min(
+freeBlack[i+1][j],
+freeBlack[i][j+1],
+freeBlack[i+1][j+1]
+).
+\]
+
+Calculamos lo mismo para blancas, recorriendo desde abajo-derecha.
+
+Para una esquina fija, los cuadrados de negras tienen lados
+
+\[
+freeBlack+1,\ldots,freeWhite.
+\]
+
+Por tanto aportan
+
+\[
+\max(0,freeWhite-freeBlack).
+\]
+
+Para blancas es simetrico.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se cuentan todos los cuadrados de una grilla.
+    \item Para una esquina fija existe una propiedad monotona con el tamano.
+    \item ``Mayor cuadrado sin obstaculo'' suele usar min de derecha, abajo y diagonal.
+    \item Evitar enumerar los $O(N^3)$ cuadrados cuando una DP $O(N^2)$ basta.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(N^2)$ tiempo y $O(N^2)$ memoria.
+
+\textbf{Problemas relacionados:}
+
+Largest empty square, DP de grilla y conteo usando umbrales monotonos.
+

@@ -1,0 +1,220 @@
+\textbf{Rating estimado:} 2500
+
+\textbf{Enunciado resumido:}
+
+La prision esta formada por $N\le2\cdot10^5$ poligonos convexos.
+
+Los muros de poligonos distintos nunca se intersectan, aunque un
+poligono puede estar completamente dentro de otro.
+
+La suma total de vertices es como maximo:
+
+\[
+6\cdot10^5.
+\]
+
+Michael y Lincoln pueden ser colocados en cualesquiera dos puntos
+distintos del plano que no esten sobre muros.
+
+Michael debe:
+
+\begin{enumerate}
+    \item llegar hasta Lincoln;
+    \item despues escapar hacia la region exterior.
+\end{enumerate}
+
+Brad elige las posiciones de ambos para maximizar el minimo numero total
+de muros que Michael necesita escalar.
+
+Calcular ese valor.
+
+\textbf{Ejemplo:}
+
+En el segundo ejemplo hay dos cuadrados anidados y la respuesta es:
+
+\[
+4.
+\]
+
+\textbf{Patron escondido 1: los poligonos forman una familia laminar.}
+
+Como dos fronteras nunca se intersectan, para cualquier par de poligonos
+solo pueden ocurrir tres cosas:
+
+\begin{itemize}
+    \item son disjuntos;
+    \item el primero contiene completamente al segundo;
+    \item el segundo contiene completamente al primero.
+\end{itemize}
+
+Por tanto podemos construir un \textbf{arbol de contencion}:
+
+\begin{itemize}
+    \item la raiz representa la region exterior;
+    \item cada poligono es hijo del poligono minimo que lo contiene;
+    \item entrar/salir por una arista del arbol equivale a escalar
+    exactamente un muro.
+\end{itemize}
+
+Cada nodo del arbol representa una region no vacia del plano.
+
+\textbf{Patron escondido 2: el problema final es puramente de arbol.}
+
+Sean $u$ y $v$ las regiones donde Brad coloca a Michael y Lincoln.
+
+Michael cruza:
+
+\[
+dist(u,v)
+\]
+
+muros para llegar a Lincoln.
+
+Luego, desde la region $v$ hasta el exterior cruza:
+
+\[
+depth(v)
+\]
+
+muros.
+
+Por tanto:
+
+\[
+cost(u,v)=dist(u,v)+depth(v).
+\]
+
+Para un $v$ fijo, Brad colocaria a Michael en la region mas lejana de
+$v$:
+
+\[
+\max_u cost(u,v)
+=
+depth(v)+ecc(v),
+\]
+
+donde $ecc(v)$ es la excentricidad del nodo.
+
+En un arbol, si $A$ y $B$ son los extremos de un diametro:
+
+\[
+ecc(v)=
+\max(
+dist(v,A),
+dist(v,B)
+).
+\]
+
+Entonces la respuesta es:
+
+\[
+\boxed{
+\max_v
+\left(
+depth(v)+
+\max(dist(v,A),dist(v,B))
+\right)
+}
+\]
+
+incluyendo tambien la region exterior como posible posicion.
+
+\textbf{Construccion eficiente del arbol de contencion:}
+
+No podemos probar inclusion poligono contra poligono.
+
+Usamos un sweep line vertical.
+
+Para cada poligono elegimos uno de sus vertices mas a la izquierda.
+Justo antes de alcanzar esa coordenada $x$, el poligono todavia no ha
+entrado al barrido, y ese punto pertenece exactamente a la region de su
+padre.
+
+Mantenemos en un \texttt{set} todas las aristas no verticales que
+intersectan la linea vertical del barrido, ordenadas por altura.
+
+Para el vertice izquierdo $(x,y)$ buscamos la arista activa
+inmediatamente debajo.
+
+Sea esa arista dirigida originalmente como:
+
+\[
+P\rightarrow Q
+\]
+
+siguiendo el orden antihorario del poligono.
+
+Como el interior de un poligono queda siempre a la izquierda de cada
+arista dirigida:
+
+\begin{itemize}
+    \item si
+    \[
+    Q_x-P_x>0,
+    \]
+    el interior esta por encima de la arista. La region inmediatamente
+    encima pertenece a ese mismo poligono;
+    \item si
+    \[
+    Q_x-P_x<0,
+    \]
+    el interior esta por debajo. La region inmediatamente encima es la
+    region del padre de ese poligono.
+\end{itemize}
+
+Esto determina el padre del nuevo poligono.
+
+Las aristas verticales pueden ignorarse: no estan activas en ningun
+intervalo abierto de coordenadas $x$.
+
+\textbf{Comparaciones exactas:}
+
+Las coordenadas llegan a $10^9$.
+
+Para ordenar aristas calculamos su altura como una fraccion racional y
+comparamos productos cruzados usando \texttt{\_\_int128}; no usamos
+\texttt{double}.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Poligonos cerrados que no se intersectan pero pueden anidarse.
+    \item La geometria induce una jerarquia de contencion.
+    \item Cruzar una frontera equivale a subir/bajar una arista de esa
+    jerarquia.
+    \item Despues de construir el containment tree, olvidar por completo
+    las coordenadas.
+    \item Maxima distancia desde un nodo en un arbol $\rightarrow$
+    extremos del diametro.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Sea
+
+\[
+E=\sum_i k_i\le6\cdot10^5.
+\]
+
+Ordenar los eventos y mantener el sweep line cuesta:
+
+\[
+O(E\log E).
+\]
+
+El procesamiento del arbol cuesta:
+
+\[
+O(N).
+\]
+
+Memoria:
+
+\[
+O(E+N).
+\]
+
+\textbf{Problemas relacionados:}
+
+Containment tree, laminar polygons, point location por sweep line,
+diametro y excentricidad de arboles.

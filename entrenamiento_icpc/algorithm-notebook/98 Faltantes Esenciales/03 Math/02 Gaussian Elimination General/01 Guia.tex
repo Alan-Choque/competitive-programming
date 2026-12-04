@@ -1,0 +1,76 @@
+\textbf{Que resuelve}
+
+Sistemas lineales:
+
+\[
+Ax=b.
+\]
+
+Ya tenemos Gaussian Elimination sobre GF(2).
+
+Esta ficha cubre la version general sobre un campo, especialmente modulo un primo.
+
+\textbf{Modulo primo}
+
+Trabajamos modulo:
+
+\[
+P.
+\]
+
+Para normalizar el pivote:
+
+\[
+row \leftarrow row\cdot pivot^{-1}\pmod P.
+\]
+
+Como $P$ es primo:
+
+\[
+pivot^{-1}
+=
+pivot^{P-2}\pmod P.
+\]
+
+\textbf{Resultado posible}
+
+\begin{itemize}
+\item sin solucion;
+\item una solucion unica;
+\item infinitas soluciones.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Para $N$ ecuaciones y $M$ variables:
+
+\[
+O(NM\min(N,M)).
+\]
+
+Caso cuadrado:
+
+\[
+O(N^3).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ecuaciones lineales simultaneas;
+\item variables reales/modulares;
+\item recuperar coeficientes;
+\item conteos/modulos con restricciones lineales.
+\end{itemize}
+
+\textbf{Floating point}
+
+Sobre reales:
+
+\begin{itemize}
+\item usar \texttt{long double};
+\item pivoting parcial;
+\item comparar contra epsilon.
+\end{itemize}
+
+La plantilla incluida usa modulo primo porque evita errores numericos y es comun en CP.

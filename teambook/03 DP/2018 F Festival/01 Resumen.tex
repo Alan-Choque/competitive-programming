@@ -1,0 +1,131 @@
+\textbf{Rating estimado:} 2000
+
+\textbf{Enunciado resumido:}
+
+Un festival tiene $N\le10$ escenarios y como maximo $1000$ shows en
+total.
+
+Cada show tiene:
+
+\begin{itemize}
+    \item escenario;
+    \item instante de inicio;
+    \item instante de fin;
+    \item beneficio.
+\end{itemize}
+
+Debemos elegir shows sin superposicion de horarios, asistir al menos a
+un show de \textbf{cada escenario}, y maximizar el beneficio total.
+
+Si es imposible visitar todos los escenarios, imprimir $-1$.
+
+Dos shows son compatibles si uno termina exactamente cuando el otro
+empieza.
+
+\textbf{Entrada:}
+
+Para cada escenario se dan sus shows $(inicio,fin,beneficio)$.
+
+\textbf{Salida:}
+
+Maximo beneficio posible usando al menos un show de cada escenario.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+3
+4 1 10 100 20 30 90 40 50 95 80 100 90
+1 40 50 13
+2 9 29 231 30 40 525
+
+Salida:
+859
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+Sin la condicion de visitar todos los escenarios, seria el clasico
+\emph{Weighted Interval Scheduling}.
+
+La condicion extra solo necesita recordar que escenarios ya fueron
+visitados.
+
+Como $N\le10$, ese conjunto cabe en una mascara de bits.
+
+\textbf{Tecnica:}
+
+Ordenamos todos los shows por tiempo de finalizacion.
+
+Para cada show $i$ precalculamos
+
+\[
+prev_i=
+\#\{\text{shows que terminan antes o exactamente en }start_i\}.
+\]
+
+Definimos
+
+\[
+dp[i][mask]
+\]
+
+como el maximo beneficio usando solamente los primeros $i$ shows y
+habiendo visitado exactamente los escenarios contenidos en
+\texttt{mask}.
+
+Para el show $i$ tenemos dos opciones:
+
+\begin{itemize}
+    \item no tomarlo:
+    \[
+    dp[i+1][mask]\gets dp[i][mask];
+    \]
+    \item tomarlo:
+    \[
+    dp[i+1][mask\cup\{stage_i\}]
+    \gets
+    \max(
+    dp[i+1][mask\cup\{stage_i\}],
+    dp[prev_i][mask]+value_i).
+    \]
+\end{itemize}
+
+Usar $dp[prev_i]$ garantiza que ningun show elegido se superpone con el
+actual.
+
+La respuesta es
+
+\[
+dp[M][2^N-1].
+\]
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Intervalos con inicio, fin y beneficio.
+    \item Se quiere maximizar peso sin solapamientos.
+    \item Existe una condicion adicional sobre un conjunto pequeno de categorias.
+    \item ``Visitar al menos uno de cada tipo'' + $N\le10$ sugiere bitmask.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+Si $S$ es la cantidad total de shows:
+
+\[
+O(S\log S + S2^N)
+\]
+
+tiempo y
+
+\[
+O(S2^N)
+\]
+
+memoria.
+
+\textbf{Problemas relacionados:}
+
+Weighted Interval Scheduling, DP de intervalos ordenados y bitmask de
+categorias.

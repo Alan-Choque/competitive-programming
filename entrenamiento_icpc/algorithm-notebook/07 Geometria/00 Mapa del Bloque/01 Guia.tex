@@ -1,0 +1,75 @@
+\textbf{Mapa rapido: Geometria}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situacion} & \textbf{Tecnica candidata} \\
+\hline
+Izquierda/derecha de una recta & Cross Product / Orientacion \\
+Dos segmentos se intersectan & Orientaciones + bounding \\
+Area de triangulo/poligono & Cross / Shoelace \\
+Punto dentro de poligono & Ray Casting / Winding \\
+Puntos extremos de un conjunto & Convex Hull \\
+Diametro de poligono convexo & Rotating Calipers \\
+Distancia punto--recta/segmento & Proyeccion vectorial \\
+Interseccion de circulos / discos & Distancias al cuadrado \\
+Obstaculos geometricos conectados & Geometria + DSU \\
+Muchos eventos ordenados por coordenada & Sweep Line \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Decision de 10 segundos}
+
+\begin{verbatim}
+¿Solo importa izquierda/derecha?
+    -> cross product
+
+¿Segmentos?
+    -> orientaciones
+
+¿Poligono?
+    area -> shoelace
+    punto dentro -> ray casting
+
+¿Muchos puntos y queremos "los de afuera"?
+    -> convex hull
+
+¿Poligono ya convexo y queremos pares extremos?
+    -> rotating calipers
+
+¿Discos se tocan y forman barrera?
+    -> geometria + DSU
+\end{verbatim}
+
+\textbf{Regla principal}
+
+Evitar pendientes:
+\[
+m=\frac{y_2-y_1}{x_2-x_1}
+\]
+porque introduce division, verticales y floating point.
+
+Preferir vectores y producto cruzado.
+
+\textbf{Enteros primero}
+
+Si las coordenadas son enteras, muchas decisiones geometricas pueden hacerse exactamente con:
+\[
+\texttt{long long}
+\]
+o:
+\[
+\texttt{\_\_int128}
+\]
+para productos grandes.
+
+\textbf{Referencias principales del teambook Maratona}
+
+\begin{itemize}
+\item 2014 C -- Confederacao: firmas respecto de semiplanos.
+\item 2019 A -- Arte Valiosa: discos que se conectan $\Rightarrow$ DSU.
+\item 2022 C -- Cortes con Laser: geometria transformada a una grilla/regiones.
+\item 2023 G -- Grande Tratado da Bytelandia: puntos extremos / Convex Hull.
+\item 2018 A -- Slackline [avanzado]: geometria entera + gcd de desplazamientos.
+\end{itemize}

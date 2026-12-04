@@ -1,0 +1,56 @@
+\textbf{Rating estimado:} 2400
+
+\textbf{Enunciado resumido:}
+
+En un torneo $(A,B)$ cada jugador sigue jugando mientras tenga menos de $A$ victorias y menos de $B$ derrotas. Solo se enfrentan jugadores con el mismo marcador $(i,j)$ y todos deben poder emparejarse en cada ronda.
+
+Dado $A,B\le10^{18}$, hallar el menor numero inicial de jugadores que hace posible todo el torneo. Imprimirlo modulo $10^9+7$.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+3 3
+
+Respuesta: 16
+\end{verbatim}
+
+\textbf{Patron escondido:}
+
+El numero de jugadores que llega al estado $(i,j)$ es una fraccion binomial del total inicial. Para poder emparejarlos, ese numero debe ser par. Por tanto, el problema es completamente una pregunta sobre la valuacion $v_2$.
+
+\textbf{Tecnica:}
+
+Si inicialmente hay $N$ jugadores, antes de que un estado sea terminal, la cantidad con $i$ victorias y $j$ derrotas es
+\[
+P(i,j)=N\frac{\binom{i+j}{i}}{2^{i+j}}.
+\]
+
+Necesitamos $P(i,j)$ par para todo $0\le i<A$, $0\le j<B$. Si $t=v_2(N)$,
+\[
+t \ge i+j-v_2\!\left(\binom{i+j}{i}\right)+1.
+\]
+
+Luego el menor $N$ es una potencia de dos:
+\[
+N=2^{\max\limits_{i,j}\left(i+j-v_2\left(\binom{i+j}{i}\right)+1\right)}.
+\]
+
+Por Kummer,
+\[
+v_2\!\left(\binom{i+j}{i}\right)=\operatorname{popcount}(i)+\operatorname{popcount}(j)-\operatorname{popcount}(i+j).
+\]
+
+Aunque $A,B$ son enormes, solo es necesario revisar una pequena zona cerca de $(A-1,B-1)$: la contribucion de la valuacion crece apenas $O(\log(A+B))$, mientras que alejarse reduce $i+j$ linealmente. Con los limites dados, revisar los ultimos 130 valores de cada coordenada es suficiente.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Un proceso divide repetidamente grupos exactamente por la mitad.
+    \item Aparecen cantidades de la forma $\binom nk/2^n$.
+    \item Se exige que una cantidad sea par o divisible por una potencia de dos.
+    \item Pensar en $v_2$, formula de Legendre o Kummer/popcount.
+\end{itemize}
+
+\textbf{Complejidad:}
+
+$O(130^2\log(A+B))$, esencialmente constante.

@@ -1,0 +1,87 @@
+\textbf{Que resuelve}
+
+Heavy-Light Decomposition (HLD) transforma consultas sobre caminos de un arbol en pocas consultas sobre intervalos.
+
+Sirve para:
+\begin{itemize}
+\item suma/min/max sobre camino $u$--$v$;
+\item updates puntuales;
+\item updates de rango sobre caminos;
+\item combinar con Segment Tree/Fenwick.
+\end{itemize}
+
+\textbf{Idea}
+
+Para cada nodo elegimos un \textbf{heavy child}: el hijo con mayor subarbol.
+
+Las aristas heavy forman cadenas.
+
+Cada vez que saltamos de una cadena a otra mediante una arista light, el tamano del subarbol cae al menos a la mitad.
+
+Por tanto, cualquier camino atraviesa:
+\[
+O(\log N)
+\]
+cadenas.
+
+\textbf{Numeracion}
+
+Los vertices de una misma heavy chain reciben posiciones consecutivas.
+
+Entonces un fragmento de camino dentro de una cadena se vuelve un intervalo:
+\[
+[pos[head],pos[u]].
+\]
+
+\textbf{Consulta camino u-v}
+
+Mientras sus heads sean diferentes:
+\begin{itemize}
+\item subir el nodo cuya head es mas profunda;
+\item consultar el intervalo correspondiente;
+\item saltar al padre de la head.
+\end{itemize}
+
+Cuando comparten head, queda una sola consulta de intervalo.
+
+\textbf{Complejidad}
+
+Con Segment Tree:
+\[
+O(\log^2 N)
+\]
+por consulta de camino.
+
+Puede reducirse en algunos casos, pero $O(\log^2N)$ es la plantilla estandar.
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item muchas consultas sobre caminos de un arbol;
+\item updates entre consultas;
+\item la informacion del camino es asociativa: suma, min, max, xor, etc.
+\end{itemize}
+
+\textbf{Cuando NO usarlo}
+
+\begin{itemize}
+\item Si solo necesitamos LCA/distancia: HLD es exceso.
+\item Si las consultas son solo de subarbol: Euler Tour suele ser mas simple.
+\item Si no hay updates y la operacion permite una solucion offline mas simple, considerar esa opcion.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+El problema \textbf{2018 H -- Hipotese Policial} usaba HLD, pero fue eliminado del teambook principal por longitud y dificultad.
+
+Por eso conservamos HLD como \textbf{algoritmo generico}, no como codigo especifico de ese problema.
+
+\textbf{Ejercicio minimo de reconocimiento}
+
+Arbol con un valor en cada nodo. Operaciones:
+\begin{itemize}
+\item cambiar el valor de un nodo;
+\item consultar la suma de valores sobre el camino $u$--$v$.
+\end{itemize}
+
+Pista: HLD + Segment Tree/Fenwick.

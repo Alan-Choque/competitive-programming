@@ -1,0 +1,69 @@
+\textbf{Patron}
+
+Supongamos:
+\[
+dp[i]=cost[i]+\min_{j\in[i-K,i-1]}dp[j].
+\]
+
+La transicion correcta es $O(K)$ por estado:
+\[
+O(NK).
+\]
+
+Pero necesitamos solamente el minimo de una ventana deslizante.
+
+Podemos mantenerlo con una \textbf{deque monotona}.
+
+\textbf{Idea}
+
+La deque guarda indices con:
+\[
+dp[q_1]\le dp[q_2]\le\cdots.
+\]
+
+Antes de calcular $dp[i]$:
+\begin{itemize}
+\item quitar del frente indices fuera de la ventana;
+\item el frente contiene el minimo.
+\end{itemize}
+
+Despues:
+\begin{itemize}
+\item quitar del fondo mientras su valor sea peor que $dp[i]$;
+\item insertar $i$.
+\end{itemize}
+
+\textbf{Complejidad}
+
+Cada indice entra y sale como maximo una vez:
+\[
+O(N).
+\]
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item DP pide min/max de las ultimas $K$ posiciones;
+\item ventana de indices continua;
+\item no es suma: prefix sums no ayudan.
+\end{itemize}
+
+\textbf{Eleccion de estructura}
+
+\begin{itemize}
+\item suma de ventana $\Rightarrow$ prefix/window sum;
+\item min/max de ventana $\Rightarrow$ monotonic deque;
+\item valores arbitrarios con insert/delete $\Rightarrow$ multiset/heap con lazy.
+\end{itemize}
+
+\textbf{Referencia Maratona}
+
+No conservamos un problema principal donde esta optimizacion aparezca de forma limpia. Se incluye como patron esencial para convertir DP $O(NK)$ en $O(N)$.
+
+\textbf{Ejercicio minimo}
+
+Para llegar a $i$ podemos saltar desde cualquiera de las ultimas $K$ posiciones y pagar $cost[i]$.
+
+Encontrar costo minimo hasta $N$.
+
+Pista: DP + monotonic deque.

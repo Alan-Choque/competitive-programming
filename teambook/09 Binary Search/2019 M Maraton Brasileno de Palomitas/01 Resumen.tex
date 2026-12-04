@@ -1,0 +1,293 @@
+\textbf{Rating estimado:} 1300
+
+\textbf{Enunciado resumido:}
+
+Hay $N\le10^5$ bolsas de palomitas colocadas en una fila.
+
+La bolsa $i$ contiene:
+
+\[
+P_i
+\]
+
+palomitas.
+
+El equipo tiene:
+
+\[
+C\le10^5
+\]
+
+competidores y cada competidor puede comer como maximo:
+
+\[
+T\le50
+\]
+
+palomitas por segundo.
+
+Cada competidor debe recibir un segmento \textbf{contiguo} de bolsas.
+Algunos competidores pueden no recibir ninguna bolsa.
+
+Cada bolsa debe ser consumida completamente por un unico competidor.
+
+Todos comen al mismo tiempo.
+
+Debemos encontrar el menor numero entero de segundos necesario para
+terminar todas las palomitas.
+
+\textbf{Entrada:}
+
+\[
+1\le N,C\le10^5,
+\qquad
+1\le T\le50.
+\]
+
+Despues se dan:
+
+\[
+P_1,P_2,\ldots,P_N,
+\]
+
+con:
+
+\[
+1\le P_i\le10^4.
+\]
+
+\textbf{Salida:}
+
+El menor tiempo entero posible.
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+Entrada:
+5 3 4
+5 8 3 10 7
+
+Salida:
+4
+\end{verbatim}
+
+\textbf{Que se pide realmente:}
+
+Debemos dividir el arreglo en como maximo $C$ segmentos contiguos.
+
+Cada segmento sera asignado a un competidor.
+
+Como todos comen en paralelo, el tiempo total queda determinado por el
+competidor que reciba mas palomitas.
+
+Por tanto buscamos minimizar:
+
+\[
+\max(\text{suma de cada segmento}).
+\]
+
+Como cada competidor come $T$ palomitas por segundo, si la mayor suma
+asignada es $X$, el tiempo necesario es:
+
+\[
+\left\lceil\frac{X}{T}\right\rceil.
+\]
+
+\textbf{Patron escondido:}
+
+En lugar de construir directamente la particion optima, fijamos un
+tiempo candidato:
+
+\[
+S.
+\]
+
+En $S$ segundos, cada competidor puede comer como maximo:
+
+\[
+LIMIT=S\cdot T.
+\]
+
+Entonces la pregunta se convierte en:
+
+\begin{quote}
+¿Es posible dividir el arreglo en como maximo $C$ segmentos contiguos,
+cada uno con suma como maximo $LIMIT$?
+\end{quote}
+
+Esa propiedad es monotona:
+
+\begin{itemize}
+    \item si $S$ segundos son suficientes, cualquier tiempo mayor tambien
+    sera suficiente;
+    \item si $S$ segundos no son suficientes, cualquier tiempo menor
+    tampoco sera suficiente.
+\end{itemize}
+
+Eso permite usar Binary Search sobre la respuesta.
+
+\textbf{Tecnica principal:}
+
+Binary Search on Answer + greedy para comprobar factibilidad.
+
+\textbf{Como comprobar un tiempo S:}
+
+Definimos:
+
+\[
+LIMIT=S\cdot T.
+\]
+
+Recorremos las bolsas de izquierda a derecha.
+
+Mantenemos la suma del segmento actual.
+
+Si:
+
+\[
+current+P_i\le LIMIT,
+\]
+
+agregamos la bolsa al competidor actual.
+
+Si no cabe, comenzamos un nuevo segmento:
+
+\[
+groups++.
+\]
+
+Si en algun momento:
+
+\[
+groups>C,
+\]
+
+el tiempo $S$ no sirve.
+
+Tambien, si alguna bolsa individual cumple:
+
+\[
+P_i>LIMIT,
+\]
+
+el tiempo es imposible inmediatamente.
+
+\textbf{Por que el greedy del check es correcto:}
+
+Para un limite fijo, queremos usar la menor cantidad posible de
+segmentos.
+
+Nunca conviene cerrar un segmento mientras el siguiente elemento todavia
+cabe.
+
+Si lo cerramos antes, dejamos mas elementos para los segmentos
+posteriores y nunca reducimos la cantidad total de segmentos.
+
+Por eso, llenar cada segmento todo lo posible produce el minimo numero
+de competidores necesarios para ese limite.
+
+\textbf{Binary Search:}
+
+Un limite superior seguro es imaginar que un solo competidor consume
+todas las palomitas:
+
+\[
+HI=
+\left\lceil
+\frac{\sum_iP_i}{T}
+\right\rceil.
+\]
+
+Buscamos el primer valor $S$ para el que \texttt{possible(S)} sea
+verdadero.
+
+\textbf{Senales para reconocerlo:}
+
+\begin{itemize}
+    \item Se quiere minimizar el mayor costo entre varios grupos.
+    \item El arreglo debe dividirse en segmentos contiguos.
+    \item Para un limite fijo podemos comprobar factibilidad en tiempo
+    lineal.
+    \item La factibilidad es monotona.
+    \item ``Si puedo con X, tambien puedo con cualquier valor mayor''
+    $\rightarrow$ Binary Search on Answer.
+\end{itemize}
+
+\textbf{Ejemplo moderno equivalente con otra historia:}
+
+Tenemos una secuencia de archivos que deben copiarse a varios discos.
+
+Cada disco debe recibir un bloque contiguo de archivos y tiene una
+capacidad maxima $X$.
+
+Queremos encontrar la menor capacidad $X$ que permita repartir todos
+los archivos usando como maximo $C$ discos.
+
+Es exactamente la misma estructura.
+
+\textbf{Trampa comun:}
+
+Hacer Binary Search sobre la suma maxima por segmento pero olvidar que
+la respuesta pedida esta en \textbf{segundos}.
+
+Aqui el limite real de palomitas por competidor es:
+
+\[
+S\cdot T.
+\]
+
+Otra trampa es intentar balancear los segmentos manualmente. Para un
+limite fijo, basta el greedy de tomar el segmento mas largo que no
+supere el limite.
+
+\textbf{Complejidad:}
+
+Cada comprobacion cuesta:
+
+\[
+O(N).
+\]
+
+La busqueda binaria realiza:
+
+\[
+O(\log(\sum P_i))
+\]
+
+comprobaciones.
+
+Total:
+
+\[
+O(N\log \sum P_i).
+\]
+
+Memoria adicional:
+
+\[
+O(1)
+\]
+
+ademas del arreglo de entrada.
+
+\textbf{Que debo aprender:}
+
+El patron principal es:
+
+\[
+\text{minimizar el maximo}
+\]
+
+junto con:
+
+\[
+\text{check monotono en }O(N)
+\]
+
+lo que suele indicar Binary Search sobre la respuesta.
+
+Este problema es un ejemplo directo del patron clasico:
+
+\[
+\text{Split Array Largest Sum / Painter's Partition}.
+\]

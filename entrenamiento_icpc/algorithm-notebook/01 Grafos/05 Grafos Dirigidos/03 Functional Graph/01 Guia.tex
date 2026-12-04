@@ -1,0 +1,72 @@
+\textbf{Que es}
+
+Un Functional Graph es un grafo dirigido donde cada vertice tiene exactamente una arista saliente.
+
+Equivale a una funcion:
+\[
+f(v)=siguiente\ vertice.
+\]
+
+\textbf{Estructura fundamental}
+
+Cada componente contiene:
+\begin{itemize}
+\item exactamente un ciclo dirigido;
+\item arboles dirigidos que desembocan en ese ciclo.
+\end{itemize}
+
+\textbf{Alarmas}
+
+\begin{itemize}
+\item ``cada persona apunta a exactamente una persona'';
+\item ``desde cada estado existe una unica siguiente posicion'';
+\item aplicar repetidamente una funcion;
+\item preguntas sobre cuando entramos en ciclo;
+\item $f^k(v)$ para $k$ grande.
+\end{itemize}
+
+\textbf{Problemas frecuentes}
+
+\begin{itemize}
+\item detectar ciclo y su longitud;
+\item distancia de un nodo al ciclo;
+\item saber en que nodo estaremos despues de $K$ pasos;
+\item minimo/maximo sobre toda la orbita;
+\item consultas de saltos con Binary Lifting.
+\end{itemize}
+
+\textbf{Binary Lifting sobre funcion}
+
+Precalcular:
+\[
+up[j][v] = f^{2^j}(v).
+\]
+
+Entonces para saltar $K$ veces desde $v$, descomponer $K$ en bits.
+
+Preproceso:
+\[
+O(N\log K).
+\]
+
+Consulta:
+\[
+O(\log K).
+\]
+
+\textbf{Deteccion de ciclos}
+
+Se puede usar estados:
+\begin{verbatim}
+0 = no visitado
+1 = en camino actual
+2 = terminado
+\end{verbatim}
+
+Encontrar una arista hacia estado 1 identifica el ciclo actual.
+
+\textbf{Referencia Maratona}
+
+\textbf{2016 B -- Batata Quente [avanzado]}.
+
+Desde cada posicion existe exactamente un siguiente nodo. La propiedad relevante de cada inicio depende de toda su orbita, y luego se responden muchas consultas sobre los valores precalculados.
